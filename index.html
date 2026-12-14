@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LUHANSK RP — Офіційний вебпортал</title>
   <!-- Tailwind CSS для стилізації та адаптивності -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com">
+</script>
   <!-- React 18 та ReactDOM 18 -->
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js">
+</script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js">
+</script>
   <!-- Babel Standalone для компіляції JSX у браузері -->
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js">
+</script>
   <!-- Supabase JS v2 для хмарної синхронізації стану порталу -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+</script>
   <style>
     /* Базові анімації фону, частинок та сітки порталу */
     .cyber-grid {
@@ -98,7 +103,8 @@
   </style>
 </head>
 <body class="bg-[#07090e] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
-  <div id="root"></div>
+  <div id="root">
+</div>
 
   <script type="text/babel">
     const { useState, useEffect, useMemo, useRef } = React;
@@ -201,7 +207,6 @@
           factions: 'Фракції',
           forum: 'Форум',
           news: 'Новини',
-          help: 'Допомога',
           admin: 'Адмін-панель'
         },
         auth: {
@@ -404,7 +409,6 @@
           factions: 'Фракции',
           forum: 'Форум',
           news: 'Новости',
-          help: 'Помощь',
           admin: 'Админ-панель'
         },
         auth: {
@@ -775,23 +779,45 @@
       const newYearMinutes = Math.floor((newYearMs % 3600000) / 60000);
       const newYearSeconds = Math.floor((newYearMs % 60000) / 1000);
 
-      const KITCHEN_RECIPES = [
-        {id:'pizza',name:'Піца',emoji:'🍕',desc:'Класична піца з сиром і томатами.',items:[['Тісто',35],['Томатний соус',15],['Сир',30],['Помідор',12]],cost:92,sell:135},
-        {id:'burger',name:'Бургер',emoji:'🍔',desc:'Соковитий бургер із сиром.',items:[['Булочка',20],['Котлета',45],['Сир',18],['Салат',8]],cost:91,sell:132},
-        {id:'hotdog',name:'Хот-дог',emoji:'🌭',desc:'Гарячий хот-дог із соусом.',items:[['Булочка',18],['Сосиска',28],['Соус',8]],cost:54,sell:82},
-        {id:'pasta',name:'Паста',emoji:'🍝',desc:'Паста у вершковому соусі.',items:[['Макарони',22],['Вершки',20],['Сир',18]],cost:60,sell:91},
-        {id:'sushi',name:'Суші',emoji:'🍣',desc:'Рисові роли з рибою.',items:[['Рис',18],['Риба',42],['Норі',15]],cost:75,sell:112},
-        {id:'salad',name:'Салат',emoji:'🥗',desc:'Свіжий овочевий салат.',items:[['Огірок',10],['Помідор',12],['Салат',9],['Олія',8]],cost:39,sell:60},
-        {id:'sandwich',name:'Сендвіч',emoji:'🥪',desc:'Сендвіч із сиром і шинкою.',items:[['Хліб',12],['Сир',16],['Шинка',24]],cost:52,sell:79},
-        {id:'pancakes',name:'Млинці',emoji:'🥞',desc:'Домашні млинці.',items:[['Борошно',12],['Молоко',14],['Яйце',9],['Цукор',6]],cost:41,sell:64},
-        {id:'omelet',name:'Омлет',emoji:'🍳',desc:'Омлет із двох яєць.',items:[['Яйця',18],['Молоко',8],['Сир',12]],cost:38,sell:59},
-        {id:'soup',name:'Суп',emoji:'🍲',desc:'Овочевий домашній суп.',items:[['Картопля',10],['Морква',8],['Бульйон',18],['Зелень',6]],cost:42,sell:65},
-        {id:'cake',name:'Торт',emoji:'🎂',desc:'Святковий кремовий торт.',items:[['Борошно',18],['Яйця',14],['Цукор',12],['Вершки',24]],cost:68,sell:103},
-        {id:'donut',name:'Пончик',emoji:'🍩',desc:'Солодкий пончик із глазур’ю.',items:[['Борошно',10],['Цукор',8],['Олія',7],['Глазур',12]],cost:37,sell:58},
-        {id:'dumplings',name:'Пельмені',emoji:'🥟',desc:'Пельмені з м’ясною начинкою.',items:[['Тісто',18],['Фарш',35],['Цибуля',7]],cost:60,sell:92},
-        {id:'steak',name:'Стейк',emoji:'🥩',desc:'Смажений м’ясний стейк.',items:[['М’ясо',65],['Спеції',8],['Олія',7]],cost:80,sell:122},
-        {id:'icecream',name:'Морозиво',emoji:'🍨',desc:'Вершкове морозиво.',items:[['Молоко',15],['Вершки',18],['Цукор',8]],cost:41,sell:63}
+      const INGREDIENTS_RU = {
+        'Тісто':'Тесто','Томатний соус':'Томатный соус','Сир':'Сыр','Помідор':'Помидор','Булочка':'Булочка','Котлета':'Котлета','Салат':'Салат','Сосиска':'Сосиска','Соус':'Соус','Макарони':'Макароны','Вершки':'Сливки','Рис':'Рис','Риба':'Рыба','Норі':'Нори','Огірок':'Огурец','Олія':'Масло','Хліб':'Хлеб','Шинка':'Ветчина','Борошно':'Мука','Молоко':'Молоко','Яйце':'Яйцо','Цукор':'Сахар','Яйця':'Яйца','Картопля':'Картофель','Морква':'Морковь','Бульйон':'Бульон','Зелень':'Зелень','Глазур':'Глазурь','Гірчиця':'Горчица','Фарш':'Фарш','Цибуля':'Лук','М’ясо':'Мясо','Спеції':'Специи','Какао':'Какао','Полуниця':'Клубника','Банан':'Банан','Лимон':'Лимон','Часник':'Чеснок','Перець':'Перец','Гриби':'Грибы','Кукурудза':'Кукуруза','Креветки':'Креветки','Авокадо':'Авокадо','Мед':'Мёд','Яблуко':'Яблоко','Кориця':'Корица'
+      };
+      const RAW_KITCHEN_RECIPES = [
+        {id:'pizza',name:'Піца',nameRu:'Пицца',emoji:'🍕',desc:'Класична піца з сиром і томатами.',descRu:'Классическая пицца с сыром и томатами.',base:[['Тісто',35],['Томатний соус',15],['Сир',30],['Помідор',12],['Гриби',18],['Перець',10]]},
+        {id:'burger',name:'Бургер',nameRu:'Бургер',emoji:'🍔',desc:'Бургер із котлетою, сиром та овочами.',descRu:'Бургер с котлетой, сыром и овощами.',base:[['Булочка',20],['Котлета',45],['Сир',18],['Салат',8],['Помідор',12],['Соус',8]]},
+        {id:'hotdog',name:'Хот-дог',nameRu:'Хот-дог',emoji:'🌭',desc:'Гарячий хот-дог із соусом.',descRu:'Горячий хот-дог с соусом.',base:[['Булочка',18],['Сосиска',28],['Соус',8],['Гірчиця',7],['Цибуля',7]]},
+        {id:'pasta',name:'Паста',nameRu:'Паста',emoji:'🍝',desc:'Паста у вершковому соусі.',descRu:'Паста в сливочном соусе.',base:[['Макарони',22],['Вершки',20],['Сир',18],['Часник',7],['Гриби',18],['Спеції',8]]},
+        {id:'sushi',name:'Суші',nameRu:'Суши',emoji:'🍣',desc:'Рисові роли з рибою та овочами.',descRu:'Рисовые роллы с рыбой и овощами.',base:[['Рис',18],['Риба',42],['Норі',15],['Авокадо',20],['Огірок',10],['Соус',8]]},
+        {id:'salad',name:'Салат',nameRu:'Салат',emoji:'🥗',desc:'Свіжий овочевий салат.',descRu:'Свежий овощной салат.',base:[['Огірок',10],['Помідор',12],['Салат',9],['Олія',8],['Перець',10],['Кукурудза',12]]},
+        {id:'sandwich',name:'Сендвіч',nameRu:'Сэндвич',emoji:'🥪',desc:'Сендвіч із сиром та шинкою.',descRu:'Сэндвич с сыром и ветчиной.',base:[['Хліб',12],['Сир',16],['Шинка',24],['Салат',8],['Помідор',12]]},
+        {id:'pancakes',name:'Млинці',nameRu:'Блины',emoji:'🥞',desc:'Домашні млинці з солодкою начинкою.',descRu:'Домашние блины со сладкой начинкой.',base:[['Борошно',12],['Молоко',14],['Яйце',9],['Цукор',6],['Мед',15],['Полуниця',18]]},
+        {id:'omelet',name:'Омлет',nameRu:'Омлет',emoji:'🍳',desc:'Омлет із сиром та зеленню.',descRu:'Омлет с сыром и зеленью.',base:[['Яйця',18],['Молоко',8],['Сир',12],['Зелень',6],['Помідор',12],['Спеції',8]]},
+        {id:'soup',name:'Суп',nameRu:'Суп',emoji:'🍲',desc:'Овочевий домашній суп.',descRu:'Домашний овощной суп.',base:[['Картопля',10],['Морква',8],['Бульйон',18],['Зелень',6],['Цибуля',7],['Часник',7]]},
+        {id:'cake',name:'Торт',nameRu:'Торт',emoji:'🎂',desc:'Святковий кремовий торт.',descRu:'Праздничный кремовый торт.',base:[['Борошно',18],['Яйця',14],['Цукор',12],['Вершки',24],['Какао',16],['Полуниця',18]]},
+        {id:'donut',name:'Пончик',nameRu:'Пончик',emoji:'🍩',desc:'Солодкий пончик із глазур’ю.',descRu:'Сладкий пончик с глазурью.',base:[['Борошно',10],['Цукор',8],['Олія',7],['Глазур',12],['Мед',15],['Кориця',8]]},
+        {id:'dumplings',name:'Пельмені',nameRu:'Пельмени',emoji:'🥟',desc:'Пельмені з м’ясною начинкою.',descRu:'Пельмени с мясной начинкой.',base:[['Тісто',18],['Фарш',35],['Цибуля',7],['Спеції',8],['Часник',7]]},
+        {id:'steak',name:'Стейк',nameRu:'Стейк',emoji:'🥩',desc:'М’ясний стейк зі спеціями.',descRu:'Мясной стейк со специями.',base:[['М’ясо',65],['Спеції',8],['Олія',7],['Часник',7],['Перець',10]]},
+        {id:'icecream',name:'Морозиво',nameRu:'Мороженое',emoji:'🍨',desc:'Вершкове морозиво з фруктами.',descRu:'Сливочное мороженое с фруктами.',base:[['Молоко',15],['Вершки',18],['Цукор',8],['Полуниця',18],['Банан',12],['Мед',15]]},
+        {id:'shrimp_rice',name:'Рис із креветками',nameRu:'Рис с креветками',emoji:'🍤',desc:'Рисова страва з креветками та овочами.',descRu:'Рисовое блюдо с креветками и овощами.',base:[['Рис',18],['Креветки',48],['Часник',7],['Олія',8],['Перець',10],['Кукурудза',12]]},
+        {id:'apple_pie',name:'Яблучний пиріг',nameRu:'Яблочный пирог',emoji:'🥧',desc:'Пиріг із яблуком та корицею.',descRu:'Пирог с яблоком и корицей.',base:[['Борошно',12],['Яблуко',14],['Яйце',9],['Цукор',8],['Молоко',10],['Кориця',8]]}
       ];
+      const KITCHEN_RECIPES = RAW_KITCHEN_RECIPES.map(recipe => {
+        const items = Array.from({length:16}, (_, index) => recipe.base[index % recipe.base.length]);
+        const cost = items.reduce((sum, item) => sum + item[1], 0);
+        return {...recipe, items, cost, sell: Math.ceil(cost * 1.4)};
+      });
+      const MINI_GAME_RU = {
+        math:{name:'Математический спринт',desc:'Выбери правильный ответ.',question:'Сколько будет 18 + 27?',options:['35','45','55'],answer:'45'},
+        logic:{name:'Логическая загадка',desc:'Найди закономерность.',question:'2, 4, 8, 16, ...',options:['18','24','32'],answer:'32'},
+        capital:{name:'География',desc:'Проверь знание столиц.',question:'Столица Италии?',options:['Милан','Рим','Неаполь'],answer:'Рим'},
+        memory:{name:'Внимательность',desc:'Запомни короткую последовательность.',question:'Какой порядок чисел правильный: 4 — 1 — 7?',options:['4-1-7','4-7-1','1-4-7'],answer:'4-1-7'},
+        word:{name:'Игра слов',desc:'Выбери слово без ошибки.',question:'Какое слово написано правильно?',options:['Ингредиент','Ингридиент','Ингредиентт'],answer:'Ингредиент'},
+        color:{name:'Тест цветов',desc:'Соотнеси название с цветом.',question:'Какого цвета трава?',options:['Синий','Зелёный','Фиолетовый'],answer:'Зелёный'},
+        recipe:{name:'Кулинарный тест',desc:'Проверь знание рецептов.',question:'Что нужно для омлета?',options:['Яйца','Нори','Макароны'],answer:'Яйца'},
+        number:{name:'Числовой ряд',desc:'Найди пропущенное число.',question:'5, 10, 15, __',options:['18','20','25'],answer:'20'},
+        attention:{name:'Внимательный взгляд',desc:'Найди лишний предмет.',question:'Что здесь не является фруктом?',options:['Яблоко','Груша','Морковь'],answer:'Морковь'},
+        general:{name:'Викторина',desc:'Короткий вопрос на общие знания.',question:'Сколько минут в часе?',options:['30','60','100'],answer:'60'}
+      };
       const [kitchenData, setKitchenData] = useState({});
       const kitchenState = kitchenData[currentUserProfile?.uid] || { inventory: [], dishes: [], history: [] };
       const [kitchenBusy, setKitchenBusy] = useState(false);
@@ -813,6 +839,12 @@
       const [selectedKitchenIngredient, setSelectedKitchenIngredient] = useState('');
       const [selectedMiniGame, setSelectedMiniGame] = useState(null);
       const [miniGameAnswer, setMiniGameAnswer] = useState('');
+      const [reactionPhase, setReactionPhase] = useState('idle');
+      const [reactionStartedAt, setReactionStartedAt] = useState(0);
+      const [reactionResult, setReactionResult] = useState(null);
+      const reactionTimerRef = useRef(null);
+      const [numberHuntDone, setNumberHuntDone] = useState(false);
+      const [ownerAddAdminNick, setOwnerAddAdminNick] = useState('');
       const [portalSettings, setPortalSettings] = useState({ announcement: '', maintenanceMode: false, registrationsOpen: true });
       const [ownerAnnouncementDraft, setOwnerAnnouncementDraft] = useState('');
 
@@ -890,6 +922,10 @@
       );
       const [forumTopics, setForumTopics] = useState(() => initialDb.forumTopics || []);
       const [adminLogs, setAdminLogs] = useState(() => initialDb.adminLogs || []);
+      // Ігри, створені власником, зберігаються у спільному знімку порталу.
+      const [customMiniGames, setCustomMiniGames] = useState(() => Array.isArray(initialDb.customMiniGames) ? initialDb.customMiniGames : []);
+      const [customGameForm, setCustomGameForm] = useState({ nameUa: '', nameRu: '', descUa: '', descRu: '', questionUa: '', questionRu: '', options: '', answer: '', reward: 20 });
+      const [activeCustomGame, setActiveCustomGame] = useState(null);
 
       const [toasts, setToasts] = useState([]);
       const addToast = (message, type = 'info') => {
@@ -983,6 +1019,7 @@
               if (Array.isArray(p.adminLogs)) setAdminLogs(p.adminLogs);
               if (p.kitchenData && typeof p.kitchenData === 'object') setKitchenData(p.kitchenData);
               if (p.portalSettings && typeof p.portalSettings === 'object') setPortalSettings(p.portalSettings);
+              if (Array.isArray(p.customMiniGames)) setCustomMiniGames(p.customMiniGames);
 
               writeDb({
                 users: mergedUsersMap,
@@ -996,7 +1033,8 @@
                 forumTopics: Array.isArray(p.forumTopics) ? p.forumTopics : [],
                 adminLogs: Array.isArray(p.adminLogs) ? p.adminLogs : [],
                 kitchenData: p.kitchenData && typeof p.kitchenData === 'object' ? p.kitchenData : (localDb.kitchenData || {}),
-                portalSettings: p.portalSettings && typeof p.portalSettings === 'object' ? p.portalSettings : (localDb.portalSettings || { announcement: '', maintenanceMode: false, registrationsOpen: true })
+                portalSettings: p.portalSettings && typeof p.portalSettings === 'object' ? p.portalSettings : (localDb.portalSettings || { announcement: '', maintenanceMode: false, registrationsOpen: true }),
+                customMiniGames: Array.isArray(p.customMiniGames) ? p.customMiniGames : (localDb.customMiniGames || [])
               });
             }
             setCloudStatus('synced');
@@ -1047,7 +1085,8 @@
           forumTopics,
           adminLogs,
           kitchenData,
-          portalSettings
+          portalSettings,
+          customMiniGames
         };
 
         writeDb(nextSnapshot);
@@ -1076,6 +1115,7 @@
         adminLogs,
         kitchenData,
         portalSettings,
+        customMiniGames,
         supabaseClient
       ]);
 
@@ -1155,6 +1195,7 @@
         particleType: 'sparkles'
       });
       const [newNewsForm, setNewNewsForm] = useState({
+        postType: 'news',
         tagUa: 'ОНОВЛЕННЯ',
         tagRu: 'ОБНОВЛЕНИЕ',
         titleUa: '',
@@ -1221,6 +1262,21 @@
         );
       };
 
+      const claimInteractiveGameReward = (gameId, reward, label) => {
+        const last = currentUserProfile?.miniGameClaims?.[gameId];
+        if (last && Date.now() - new Date(last).getTime() < 86400000) {
+          addToast(lang === 'ua' ? 'Цю гру вже пройдено за останні 24 години.' : 'Эта игра уже пройдена за последние 24 часа.', 'error');
+          return false;
+        }
+        const claims = {...(currentUserProfile.miniGameClaims || {}), [gameId]: new Date().toISOString()};
+        const nextBalance = clampLg(currentUserProfile.balanceLG + reward);
+        updateUserRecord(currentUserProfile.uid, {miniGameClaims: claims, balanceLG: nextBalance});
+        setLgTransactions(prev => [{id:`mini_${gameId}_${Date.now()}`,userId:currentUserProfile.uid,nickname:currentUserProfile.nickname,amount:reward,balanceAfter:nextBalance,reasonUa:`Мінігра: ${label}`,reasonRu:`Мини-игра: ${label}`,createdAt:new Date().toISOString()}, ...prev]);
+        logAdmin(`Нагорода за гру: ${label}`, `Награда за игру: ${label}`, currentUserProfile.nickname);
+        addToast(lang === 'ua' ? `Перемога! +${reward} LG` : `Победа! +${reward} LG`, 'success');
+        return true;
+      };
+
       // Кухня працює з окремим інвентарем кожного акаунта. Дані зберігаються
       // разом зі станом порталу; для захищеної економіки потрібні серверні RPC/RLS.
       const refreshKitchen = () => {
@@ -1257,30 +1313,31 @@
             if (found) found.quantity += 1;
             else inventory.push({ name, quantity: 1 });
             delta = -price;
-            description = `${lang === 'ua' ? 'Купівля інгредієнта' : 'Покупка ингредиента'}: ${name}`;
+            description = `${lang === 'ua' ? 'Купівля інгредієнта' : 'Покупка ингредиента'}: ${lang === 'ua' ? name : (INGREDIENTS_RU[name] || name)}`;
           } else if (action === 'kitchen_cook_recipe') {
             const boardNames = kitchenBoard.map((slot) => slot || '');
             const expected = recipe.items.map(([name]) => name);
             if (boardNames.length !== expected.length || expected.some((name, index) => boardNames[index] !== name)) {
               throw new Error(lang === 'ua' ? 'Розстав інгредієнти на дошці у правильному порядку за рецептом.' : 'Разложи ингредиенты на доске в правильном порядке по рецепту.');
             }
-            const missing = recipe.items.find(([name]) => !(inventory.find((entry) => entry.name === name)?.quantity > 0));
-            if (missing) throw new Error(lang === 'ua' ? `Не вистачає інгредієнта: ${missing[0]}. Спочатку купіть набір.` : `Не хватает ингредиента: ${missing[0]}. Спочатку купіть інгредієнт.`);
-            recipe.items.forEach(([name]) => {
+            const requiredCounts = recipe.items.reduce((acc, [name]) => ({...acc, [name]:(acc[name]||0)+1}), {});
+            const missingName = Object.entries(requiredCounts).find(([name, count]) => (inventory.find((entry) => entry.name === name)?.quantity || 0) < count)?.[0];
+            if (missingName) throw new Error(lang === 'ua' ? `Не вистачає інгредієнта: ${missingName} (потрібно ${requiredCounts[missingName]} шт.).` : `Не хватает ингредиента: ${INGREDIENTS_RU[missingName] || missingName} (нужно ${requiredCounts[missingName]} шт.).`);
+            Object.entries(requiredCounts).forEach(([name, count]) => {
               const entry = inventory.find((item) => item.name === name);
-              entry.quantity -= 1;
+              entry.quantity -= count;
             });
             const dish = dishes.find((entry) => entry.recipeId === recipe.id);
             if (dish) dish.quantity += 1;
             else dishes.push({ recipeId: recipe.id, name: recipe.name, quantity: 1 });
-            description = `${lang === 'ua' ? 'Приготування' : 'Приготовление'}: ${recipe.name}`;
+            description = `${lang === 'ua' ? 'Приготування' : 'Приготовление'}: ${lang === 'ua' ? recipe.name : recipe.nameRu}`;
             setKitchenBoard([]);
           } else if (action === 'kitchen_sell_dish') {
             const dish = dishes.find((entry) => entry.recipeId === recipe.id && entry.quantity > 0);
             if (!dish) throw new Error(lang === 'ua' ? 'Спочатку приготуйте цю страву.' : 'Сначала приготовьте это блюдо.');
             dish.quantity -= 1;
             delta = recipe.sell;
-            description = `${lang === 'ua' ? 'Продаж страви' : 'Продажа блюда'}: ${recipe.name}`;
+            description = `${lang === 'ua' ? 'Продаж страви' : 'Продажа блюда'}: ${lang === 'ua' ? recipe.name : recipe.nameRu}`;
           } else {
             throw new Error('Невідома дія кухні.');
           }
@@ -2041,14 +2098,14 @@
         { id: 'home', label: t.nav.home },
         { id: 'shop', label: t.nav.shop },
         { id: 'kitchen', label: t.nav.kitchen || 'Кухня' },
-        { id: 'minigames', label: 'Мініігри' },
+        { id: 'minigames', label: lang==='ua'?'Мініігри':'Мини-игры' },
         { id: 'bonuses', label: t.nav.bonuses },
         { id: 'rules', label: t.nav.rules },
-        { id: 'factionApp', label: t.nav.factionApp },
         { id: 'licenseApp', label: t.nav.licenseApp },
         { id: 'factions', label: t.nav.factions },
         { id: 'forum', label: t.nav.forum },
         { id: 'news', label: t.nav.news },
+        { id: 'contests', label: lang === 'ua' ? 'Конкурси' : 'Конкурсы' },
         ...(isAdmin ? [{ id: 'admin', label: t.nav.admin }] : [])
       ];
 
@@ -2217,7 +2274,10 @@
                     <div className="text-xs font-bold tracking-[0.25em] text-cyan-300">❄ ЗИМОВИЙ СЕЗОН • LUHANSK RP</div>
                     <h2 className="mt-2 text-2xl sm:text-3xl font-black text-white">{newYearMs <= 0 ? 'З НОВИМ РОКОМ!' : 'До Нового року залишилось'}</h2>
                     {newYearMs > 0 ? <div className="mt-5 grid grid-cols-4 gap-2 sm:gap-4 max-w-xl">
-                      {[['ДНІ',newYearDays],['ГОД',newYearHours],['ХВ',newYearMinutes],['СЕК',newYearSeconds]].map(([label,value]) => <div key={label} className="rounded-2xl border border-white/10 bg-black/25 p-3 text-center"><div className="text-2xl sm:text-4xl font-black tabular-nums text-white">{String(value).padStart(2,'0')}</div><div className="mt-1 text-[10px] font-bold tracking-widest text-cyan-200">{label}</div></div>)}
+                      {[['ДНІ',newYearDays],['ГОД',newYearHours],['ХВ',newYearMinutes],['СЕК',newYearSeconds]].map(([label,value]) => <div key={label} className="rounded-2xl border border-white/10 bg-black/25 p-3 text-center">
+<div className="text-2xl sm:text-4xl font-black tabular-nums text-white">{String(value).padStart(2,'0')}</div>
+<div className="mt-1 text-[10px] font-bold tracking-widest text-cyan-200">{label}</div>
+</div>)}
                     </div> : <p className="mt-3 text-cyan-100">Бажаємо щасливого року та яскравої гри!</p>}
                     <div className="mt-4 text-xs text-slate-400">Часовий пояс вашого пристрою</div>
                   </div>
@@ -2228,8 +2288,8 @@
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {[
                       { id: 'shop', title: t.nav.shop, desc: t.home.secShopDesc, icon: ShoppingBag },
-                      { id: 'kitchen', title: 'Кухня', desc: 'Купуй інгредієнти, готуй та продавай страви.', icon: Sparkles },
-                      { id: 'minigames', title: '10 мініігор', desc: 'Виконуй завдання та заробляй LG.', icon: Award },
+                      { id: 'kitchen', title: lang==='ua'?'Кухня':'Кухня', desc: lang==='ua'?'Купуй інгредієнти, готуй та продавай страви.':'Покупай ингредиенты, готовь и продавай блюда.', icon: Sparkles },
+                      { id: 'minigames', title: lang==='ua'?'Мініігри':'Мини-игры', desc: lang==='ua'?'Грай та заробляй LG.':'Играй и зарабатывай LG.', icon: Award },
                       { id: 'bonuses', title: t.nav.bonuses, desc: t.home.secBonusesDesc, icon: Sparkles },
                       { id: 'licenseApp', title: t.nav.licenseApp, desc: t.home.secLicenseDesc, icon: Award },
                       { id: 'rules', title: t.nav.rules, desc: t.home.secRulesDesc, icon: BookOpen },
@@ -2282,21 +2342,144 @@
             {activePage === 'kitchen' && (
               <div className="space-y-6">
                 <section className="rounded-3xl border border-amber-400/25 bg-gradient-to-r from-[#21172a] to-[#122238] p-6 sm:p-8">
-                  <div className="text-xs font-bold tracking-[0.25em] text-amber-300">LUHANSK RP • КУЛІНАРНА МАЙСТЕРНЯ</div>
-                  <h1 className="mt-2 text-3xl sm:text-4xl font-black text-white">🍳 КУХНЯ</h1>
-                  <p className="mt-2 max-w-2xl text-sm text-slate-300">Купуй кожен інгредієнт окремо, розкладай його по слотах у правильному порядку за рецептом, готуй і продавай страви.</p>
-                  <div className="mt-4 flex flex-wrap gap-3"><button onClick={refreshKitchen} className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold">Оновити інвентар</button><span className="rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-sm">Баланс: {clampLg(currentUserProfile.balanceLG)} LG</span></div>
+                  <div className="text-xs font-bold tracking-[0.25em] text-amber-300">LUHANSK RP • {lang === 'ua' ? 'КУЛІНАРНА МАЙСТЕРНЯ' : 'КУЛИНАРНАЯ МАСТЕРСКАЯ'}</div>
+                  <h1 className="mt-2 text-3xl sm:text-4xl font-black text-white">🍳 {lang === 'ua' ? 'КУХНЯ' : 'КУХНЯ'}</h1>
+                  <p className="mt-2 max-w-2xl text-sm text-slate-300">{lang === 'ua' ? 'Обери рецепт, купуй інгредієнти поштучно та заповни всі 16 клітинок у правильному порядку.' : 'Выбери рецепт, покупай ингредиенты поштучно и заполни все 16 ячеек в правильном порядке.'}</p>
+                  <div className="mt-4 flex flex-wrap gap-3">
+<button onClick={refreshKitchen} className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold">{lang === 'ua' ? 'Оновити інвентар' : 'Обновить инвентарь'}</button>
+<span className="rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-sm">{lang === 'ua' ? 'Баланс' : 'Баланс'}: {clampLg(currentUserProfile.balanceLG)} LG</span>
+</div>
                 </section>
                 <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5 space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-black text-white">1. Обери рецепт</h2><select value={selectedKitchenRecipe} onChange={e => {setSelectedKitchenRecipe(e.target.value);setKitchenBoard([]);}} className="rounded-xl border border-slate-700 bg-[#090d16] px-3 py-2 text-sm text-white">{KITCHEN_RECIPES.map(r => <option key={r.id} value={r.id}>{r.emoji} {r.name}</option>)}</select></div>
-                  {(() => {const recipe=KITCHEN_RECIPES.find(r=>r.id===selectedKitchenRecipe)||KITCHEN_RECIPES[0];return <><p className="text-sm text-slate-400">{recipe.desc} Підказка: порядок слотів показано в рецепті.</p><div className="grid grid-cols-1 md:grid-cols-2 gap-3">{recipe.items.map(([name,price],idx)=>{const count=kitchenState.inventory.find(x=>x.name===name)?.quantity||0;return <div key={name} className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-black/20 p-3"><div><div className="text-sm font-bold text-white">{idx+1}. {name}</div><div className="text-xs text-slate-400">{price} LG • у запасі: {count}</div></div><button disabled={kitchenBusy} onClick={()=>kitchenAction('kitchen_buy_item',recipe.id,name)} className="rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold disabled:opacity-40">Купити 1 шт.</button></div>})}</div><div className="border-t border-slate-800 pt-4"><h3 className="font-bold text-white">2. Розстав інгредієнти по слотах</h3><p className="mt-1 text-xs text-slate-400">Натисни на назву інгредієнта в інвентарі, а потім на потрібний слот. Правильний порядок підказаний рецептом.</p><div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">{recipe.items.map(([name],idx)=><button key={idx} onClick={()=>{if(!selectedKitchenIngredient){addToast('Спочатку обери інгредієнт в інвентарі.','error');return;}const next=[...kitchenBoard];next[idx]=selectedKitchenIngredient;setKitchenBoard(next);setSelectedKitchenIngredient('');}} className={`min-h-20 rounded-xl border p-3 text-left ${kitchenBoard[idx]===name?'border-emerald-400 bg-emerald-500/10':'border-slate-700 bg-[#090d16]'}`}><div className="text-[10px] uppercase text-slate-500">Слот {idx+1}</div><div className="mt-1 text-xs font-bold text-white">{kitchenBoard[idx]||'Порожньо'}</div></button>)}</div><div className="mt-3 flex flex-wrap gap-2">{kitchenState.inventory.filter(x=>x.quantity>0).map(item=><button key={item.name} onClick={()=>setSelectedKitchenIngredient(item.name)} className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-100">{item.name} ×{item.quantity}{selectedKitchenIngredient===item.name?' ✓':''}</button>)}</div><div className="mt-3 flex flex-wrap gap-2"><button onClick={()=>{setKitchenBoard([]);setSelectedKitchenIngredient('');}} className="rounded-lg bg-slate-700 px-4 py-2 text-xs font-bold">Очистити слоти</button><button disabled={kitchenBusy} onClick={()=>kitchenAction('kitchen_cook_recipe',recipe.id)} className="rounded-lg bg-amber-500 px-4 py-2 text-xs font-black text-black disabled:opacity-40">3. Приготувати</button><button disabled={kitchenBusy} onClick={()=>kitchenAction('kitchen_sell_dish',recipe.id)} className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold disabled:opacity-40">Продати ({recipe.sell} LG)</button></div><div className="mt-3 text-xs text-slate-400">Собівартість: {recipe.cost} LG • Продаж: {recipe.sell} LG • Прибуток: +{recipe.sell-recipe.cost} LG</div></div></>})()}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+<h2 className="text-xl font-black text-white">1. {lang === 'ua' ? 'Обери рецепт' : 'Выбери рецепт'}</h2>
+<select value={selectedKitchenRecipe} onChange={e => {setSelectedKitchenRecipe(e.target.value);setKitchenBoard([]);setSelectedKitchenIngredient('');}} className="rounded-xl border border-slate-700 bg-[#090d16] px-3 py-2 text-sm text-white">{KITCHEN_RECIPES.map(r => <option key={r.id} value={r.id}>{r.emoji} {lang === 'ua' ? r.name : r.nameRu}</option>)}</select>
+</div>
+                  {(() => {const recipe=KITCHEN_RECIPES.find(r=>r.id===selectedKitchenRecipe)||KITCHEN_RECIPES[0];const uniqueItems=[...new Map(recipe.items.map(([name,price])=>[name,[name,price]])).values()];const placedCount=kitchenBoard.filter(Boolean).length;return <>
+                    <p className="text-sm text-slate-400">{lang === 'ua' ? recipe.desc : recipe.descRu} {lang === 'ua' ? 'Нижче показано точний порядок усіх 16 інгредієнтів.' : 'Ниже показан точный порядок всех 16 ингредиентов.'}</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">{uniqueItems.map(([name,price])=>{const count=kitchenState.inventory.find(x=>x.name===name)?.quantity||0;const required=recipe.items.filter(x=>x[0]===name).length;return <div key={name} className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-black/20 p-3">
+<div className="min-w-0">
+<div className="text-sm font-bold text-white">{lang==='ua'?name:(INGREDIENTS_RU[name]||name)}</div>
+<div className="text-xs text-slate-400">{price} LG/{lang==='ua'?'шт.':'шт.'} • {lang==='ua'?'потрібно':'нужно'} {required} • {lang==='ua'?'є':'есть'} {count}</div>
+</div>
+<button disabled={kitchenBusy} onClick={()=>kitchenAction('kitchen_buy_item',recipe.id,name)} className="shrink-0 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold disabled:opacity-40">{lang==='ua'?'Купити 1':'Купить 1'}</button>
+</div>})}</div>
+                    <div className="border-t border-slate-800 pt-4">
+<div className="flex flex-wrap items-center justify-between gap-2">
+<h3 className="font-bold text-white">2. {lang==='ua'?'Заповни поле 4×4':'Заполни поле 4×4'}</h3>
+<span className="text-xs text-cyan-300">{placedCount}/16 {lang==='ua'?'клітинок':'ячеек'}</span>
+</div>
+<p className="mt-1 text-xs text-slate-400">{lang==='ua'?'Обери інгредієнт в інвентарі, потім натисни потрібну клітинку. Порядок рецепта видно прямо в кожній клітинці.':'Выбери ингредиент в инвентаре, затем нажми нужную ячейку. Порядок рецепта указан прямо в каждой ячейке.'}</p>
+                      <div className="mt-3 grid grid-cols-4 gap-2">{recipe.items.map(([expected],idx)=>{const actual=kitchenBoard[idx]||'';return <button key={idx} onClick={()=>{if(!selectedKitchenIngredient){addToast(lang==='ua'?'Спочатку обери інгредієнт в інвентарі.':'Сначала выбери ингредиент в инвентаре.','error');return;}const next=[...kitchenBoard];next[idx]=selectedKitchenIngredient;setKitchenBoard(next);setSelectedKitchenIngredient('');}} className={`min-h-[86px] rounded-xl border p-2 text-left ${actual===expected?'border-emerald-400 bg-emerald-500/10':actual?'border-rose-400/60 bg-rose-500/5':'border-slate-700 bg-[#090d16]'}`}>
+<div className="text-[10px] uppercase text-slate-500">{lang==='ua'?'Крок':'Шаг'} {idx+1}</div>
+<div className="mt-1 text-[11px] font-bold text-cyan-200">{lang==='ua'?expected:(INGREDIENTS_RU[expected]||expected)}</div>
+<div className="mt-1 text-[10px] text-slate-400">{actual?(lang==='ua'?actual:(INGREDIENTS_RU[actual]||actual)):(lang==='ua'?'Порожньо':'Пусто')}</div>
+</button>})}</div>
+                      <div className="mt-3 rounded-xl bg-black/20 p-3">
+<div className="mb-2 text-xs font-bold text-slate-300">{lang==='ua'?'Твій інвентар — обери інгредієнт':'Твой инвентарь — выбери ингредиент'}</div>
+<div className="flex flex-wrap gap-2">{kitchenState.inventory.filter(x=>x.quantity>0).map(item=>
+<button key={item.name} onClick={()=>setSelectedKitchenIngredient(item.name)} className={`rounded-lg border px-3 py-2 text-xs ${selectedKitchenIngredient===item.name?'border-cyan-300 bg-cyan-500/20 text-white':'border-cyan-500/30 bg-cyan-500/10 text-cyan-100'}`}>{lang==='ua'?item.name:(INGREDIENTS_RU[item.name]||item.name)} ×{item.quantity}{selectedKitchenIngredient===item.name?' ✓':''}</button>)}</div>
+</div>
+                      <div className="mt-3 flex flex-wrap gap-2">
+<button onClick={()=>{setKitchenBoard([]);setSelectedKitchenIngredient('');}} className="rounded-lg bg-slate-700 px-4 py-2 text-xs font-bold">{lang==='ua'?'Очистити поле':'Очистить поле'}</button>
+<button disabled={kitchenBusy} onClick={()=>kitchenAction('kitchen_cook_recipe',recipe.id)} className="rounded-lg bg-amber-500 px-4 py-2 text-xs font-black text-black disabled:opacity-40">3. {lang==='ua'?'Приготувати':'Приготовить'}</button>
+<button disabled={kitchenBusy} onClick={()=>kitchenAction('kitchen_sell_dish',recipe.id)} className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold disabled:opacity-40">{lang==='ua'?'Продати':'Продать'} ({recipe.sell} LG)</button>
+</div>
+                      <div className="mt-3 text-xs text-slate-400">{lang==='ua'?'Собівартість':'Себестоимость'}: {recipe.cost} LG • {lang==='ua'?'Продаж':'Продажа'}: {recipe.sell} LG • {lang==='ua'?'Прибуток':'Прибыль'}: +{recipe.sell-recipe.cost} LG</div>
+                    </div>
+</>})()}
                 </section>
-                <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5"><h2 className="text-lg font-bold">Мій інвентар та історія</h2><div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-black/30 p-3"><b className="text-sm">Інгредієнти</b><div className="mt-2 space-y-1 text-xs text-slate-300">{kitchenState.inventory.length?kitchenState.inventory.map(item=><div key={item.name} className="flex justify-between"><span>{item.name}</span><span>×{item.quantity}</span></div>):<p className="text-slate-500">Поки порожньо</p>}</div></div><div className="rounded-xl bg-black/30 p-3"><b className="text-sm">Готові страви</b><div className="mt-2 space-y-1 text-xs text-slate-300">{kitchenState.dishes.length?kitchenState.dishes.map(item=><div key={item.recipeId} className="flex justify-between"><span>{item.name}</span><span>×{item.quantity}</span></div>):<p className="text-slate-500">Поки немає</p>}</div></div></div><div className="mt-3 space-y-1 text-xs text-slate-400">{kitchenState.history.slice(0,10).map(item=><div key={item.id} className="flex flex-wrap justify-between gap-2 border-t border-white/5 py-2"><span>{item.description}</span><span>{item.delta>0?'+':''}{item.delta} LG</span></div>)}</div></section>
+                <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5">
+<h2 className="text-lg font-bold">{lang==='ua'?'Мій інвентар та історія':'Мой инвентарь и история'}</h2>
+<div className="mt-3 grid gap-3 sm:grid-cols-2">
+<div className="rounded-xl bg-black/30 p-3">
+<b className="text-sm">{lang==='ua'?'Інгредієнти':'Ингредиенты'}</b>
+<div className="mt-2 space-y-1 text-xs text-slate-300">{kitchenState.inventory.length?kitchenState.inventory.map(item=>
+<div key={item.name} className="flex justify-between">
+<span>{lang==='ua'?item.name:(INGREDIENTS_RU[item.name]||item.name)}</span>
+<span>×{item.quantity}</span>
+</div>):<p className="text-slate-500">{lang==='ua'?'Поки порожньо':'Пока пусто'}</p>}</div>
+</div>
+<div className="rounded-xl bg-black/30 p-3">
+<b className="text-sm">{lang==='ua'?'Готові страви':'Готовые блюда'}</b>
+<div className="mt-2 space-y-1 text-xs text-slate-300">{kitchenState.dishes.length?kitchenState.dishes.map(item=>
+<div key={item.recipeId} className="flex justify-between">
+<span>{lang==='ua'?(KITCHEN_RECIPES.find(r=>r.id===item.recipeId)?.name||item.name):(KITCHEN_RECIPES.find(r=>r.id===item.recipeId)?.nameRu||item.name)}</span>
+<span>×{item.quantity}</span>
+</div>):<p className="text-slate-500">{lang==='ua'?'Поки немає':'Пока нет'}</p>}</div>
+</div>
+</div>
+<div className="mt-3 space-y-1 text-xs text-slate-400">{kitchenState.history.slice(0,10).map(item=>
+<div key={item.id} className="flex flex-wrap justify-between gap-2 border-t border-white/5 py-2">
+<span>{item.description}</span>
+<span>{item.delta>0?'+':''}{item.delta} LG</span>
+</div>)}</div>
+</section>
               </div>
             )}
 
             {activePage === 'minigames' && (
-              <div className="space-y-5"><section className="rounded-3xl border border-cyan-400/25 bg-gradient-to-r from-[#101a35] to-[#17233a] p-6"><div className="text-xs font-bold tracking-[0.25em] text-cyan-300">LUHANSK RP • PLAY & EARN</div><h1 className="mt-2 text-3xl font-black text-white">10 МІНІІГОР</h1><p className="mt-2 text-sm text-slate-300">Виконуй короткі завдання та отримуй LG. Кожну гру можна пройти один раз на 24 години.</p></section><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{MINI_GAMES.map(game=>{const last=currentUserProfile.miniGameClaims?.[game.id]||0;const locked=Date.now()-new Date(last).getTime()<86400000;return <button key={game.id} disabled={locked} onClick={()=>{setSelectedMiniGame(game);setMiniGameAnswer('');}} className="rounded-2xl border border-slate-800 bg-[#101522] p-5 text-left disabled:opacity-50"><div className="flex items-center justify-between"><b className="text-white">{game.name}</b><span className="text-xs font-black text-amber-300">+{game.reward} LG</span></div><p className="mt-2 text-xs text-slate-400">{game.desc}</p><p className="mt-3 text-[11px] text-slate-500">{locked?'Вже зіграно сьогодні':'Натисни, щоб почати'}</p></button>})}</div>{selectedMiniGame&&<section className="rounded-2xl border border-cyan-500/30 bg-[#101522] p-6 space-y-4"><div className="flex items-center justify-between gap-2"><h2 className="text-xl font-black text-white">{selectedMiniGame.name}</h2><button onClick={()=>setSelectedMiniGame(null)} className="rounded-lg bg-slate-700 px-3 py-1 text-xs">Закрити</button></div><p className="text-sm text-slate-200">{selectedMiniGame.question}</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-2">{selectedMiniGame.options.map(option=><button key={option} onClick={()=>{if(option!==selectedMiniGame.answer){addToast('Не зовсім. Спробуй ще раз.','error');return;}const claims={...(currentUserProfile.miniGameClaims||{}),[selectedMiniGame.id]:new Date().toISOString()};const reward=selectedMiniGame.reward;updateUserRecord(currentUserProfile.uid,{miniGameClaims:claims,balanceLG:clampLg(currentUserProfile.balanceLG+reward)});setLgTransactions(prev=>[{id:`mini_${Date.now()}`,userId:currentUserProfile.uid,nickname:currentUserProfile.nickname,amount:reward,balanceAfter:clampLg(currentUserProfile.balanceLG+reward),reasonUa:`Мінігра: ${selectedMiniGame.name}`,reasonRu:`Мини-игра: ${selectedMiniGame.name}`,createdAt:new Date().toISOString()},...prev]);logAdmin(`Нагорода за мінігру: ${selectedMiniGame.name}`,`Награда за мини-игру: ${selectedMiniGame.name}`,currentUserProfile.nickname);addToast(`Правильно! +${reward} LG`,'success');setSelectedMiniGame(null);}} className="rounded-xl border border-slate-700 bg-black/20 px-4 py-3 text-sm font-bold text-white hover:border-cyan-400">{option}</button>)}</div></section>}</div>
+              <div className="space-y-5">
+                <section className="rounded-3xl border border-cyan-400/25 bg-gradient-to-r from-[#101a35] to-[#17233a] p-6">
+<div className="text-xs font-bold tracking-[0.25em] text-cyan-300">LUHANSK RP • PLAY & EARN</div>
+<h1 className="mt-2 text-3xl font-black text-white">{lang==='ua'?'МІНІІГРИ':'МИНИ-ИГРЫ'}</h1>
+<p className="mt-2 text-sm text-slate-300">{lang==='ua'?'Грай, виконуй завдання та отримуй LG. Нагорода за кожну гру доступна раз на 24 години.':'Играй, выполняй задания и получай LG. Награда за каждую игру доступна раз в 24 часа.'}</p>
+</section>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{MINI_GAMES.map(game=>{const last=currentUserProfile.miniGameClaims?.[game.id]||0;const locked=Date.now()-new Date(last).getTime()<86400000;return <button key={game.id} disabled={locked} onClick={()=>{setSelectedMiniGame(game);setMiniGameAnswer('');}} className="rounded-2xl border border-slate-800 bg-[#101522] p-5 text-left disabled:opacity-50">
+<div className="flex items-center justify-between">
+<b className="text-white">{lang==='ua'?game.name:MINI_GAME_RU[game.id].name}</b>
+<span className="text-xs font-black text-amber-300">+{game.reward} LG</span>
+</div>
+<p className="mt-2 text-xs text-slate-400">{lang==='ua'?game.desc:MINI_GAME_RU[game.id].desc}</p>
+<p className="mt-3 text-[11px] text-slate-500">{locked?(lang==='ua'?'Вже зіграно':'Уже сыграно'):(lang==='ua'?'Натисни, щоб почати':'Нажми, чтобы начать')}</p>
+</button>})}</div>
+                {selectedMiniGame&&<section className="rounded-2xl border border-cyan-500/30 bg-[#101522] p-6 space-y-4">
+<div className="flex items-center justify-between gap-2">
+<h2 className="text-xl font-black text-white">{selectedMiniGame.name}</h2>
+<button onClick={()=>setSelectedMiniGame(null)} className="rounded-lg bg-slate-700 px-3 py-1 text-xs">{lang==='ua'?'Закрити':'Закрыть'}</button>
+</div>
+<p className="text-sm text-slate-200">{lang==='ua'?selectedMiniGame.question:MINI_GAME_RU[selectedMiniGame.id].question}</p>
+<div className="grid grid-cols-1 sm:grid-cols-3 gap-2">{(lang==='ua'?selectedMiniGame.options:MINI_GAME_RU[selectedMiniGame.id].options).map(option=>
+<button key={option} onClick={()=>{if(option!==(lang==='ua'?selectedMiniGame.answer:MINI_GAME_RU[selectedMiniGame.id].answer)){ addToast(lang==='ua'?'Не зовсім. Спробуй ще раз.':'Не совсем. Попробуй ещё раз.','error');return;}claimInteractiveGameReward(selectedMiniGame.id,selectedMiniGame.reward,lang==='ua'?selectedMiniGame.name:MINI_GAME_RU[selectedMiniGame.id].name);setSelectedMiniGame(null);}} className="rounded-xl border border-slate-700 bg-black/20 px-4 py-3 text-sm font-bold text-white hover:border-cyan-400">{option}</button>)}</div>
+</section>}
+                {customMiniGames.length > 0 && <section className="space-y-3">
+                  <h2 className="text-lg font-black text-white">{lang==='ua'?'Ігри від адміністрації':'Игры от администрации'}</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    {customMiniGames.filter(g=>g.published!==false).map(game=>{
+                      const claimed=currentUserProfile.miniGameClaims?.[game.id];
+                      const locked=claimed && Date.now()-new Date(claimed).getTime()<86400000;
+                      return <button key={game.id} disabled={!!locked} onClick={()=>setActiveCustomGame(game)} className="rounded-2xl border border-cyan-400/25 bg-[#101522] p-5 text-left disabled:opacity-50">
+                        <div className="flex justify-between gap-2"><b className="text-white">{lang==='ua'?game.nameUa:game.nameRu}</b><span className="text-xs font-black text-amber-300">+{game.reward} LG</span></div>
+                        <p className="mt-2 text-xs text-slate-400">{lang==='ua'?game.descUa:game.descRu}</p>
+                        <p className="mt-3 text-xs text-cyan-300">{locked?(lang==='ua'?'Вже зіграно':'Уже сыграно'):(lang==='ua'?'Грати':'Играть')}</p>
+                      </button>;
+                    })}
+                  </div>
+                </section>}
+                {activeCustomGame && <section className="rounded-2xl border border-cyan-400/30 bg-[#101522] p-5 space-y-3">
+                  <div className="flex items-center justify-between gap-2"><h3 className="text-lg font-black text-white">{lang==='ua'?activeCustomGame.nameUa:activeCustomGame.nameRu}</h3><button onClick={()=>setActiveCustomGame(null)} className="rounded-lg bg-slate-700 px-3 py-2 text-xs">{lang==='ua'?'Закрити':'Закрыть'}</button></div>
+                  <p className="text-sm text-slate-200">{lang==='ua'?activeCustomGame.questionUa:activeCustomGame.questionRu}</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">{activeCustomGame.options.map(option=><button key={option} onClick={()=>{if(option!==activeCustomGame.answer){addToast(lang==='ua'?'Неправильно, спробуй ще раз.':'Неверно, попробуй ещё раз.','error');return;}const won=claimInteractiveGameReward(activeCustomGame.id,activeCustomGame.reward,lang==='ua'?activeCustomGame.nameUa:activeCustomGame.nameRu);if(won)setActiveCustomGame(null);}} className="rounded-xl border border-slate-700 bg-black/20 p-3 text-sm font-bold text-white">{option}</button>)}</div>
+                </section>}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <section className="rounded-2xl border border-violet-400/30 bg-[#101522] p-5 space-y-3">
+<div className="flex items-center justify-between">
+<h2 className="text-lg font-black text-white">⚡ {lang==='ua'?'Тест реакції':'Тест реакции'}</h2>
+<span className="text-xs text-amber-300">+30 LG</span>
+</div>
+<p className="text-sm text-slate-400">{lang==='ua'?'Натисни старт і дочекайся зеленого сигналу. Потім натисни якомога швидше.':'Нажми старт и дождись зелёного сигнала. Затем нажми как можно быстрее.'}</p>
+<button disabled={!!(currentUserProfile.miniGameClaims?.reaction&&Date.now()-new Date(currentUserProfile.miniGameClaims.reaction).getTime()<86400000)} onClick={()=>{if(reactionPhase==='go'){const ms=Date.now()-reactionStartedAt;setReactionResult(ms);setReactionPhase('done');if(ms<650)claimInteractiveGameReward('reaction',30,'Тест реакції');else addToast(lang==='ua'?`Час: ${ms} мс. Спробуй швидше!`:`Время: ${ms} мс. Попробуй быстрее!`,'info');return;}if(reactionPhase==='wait'){if(reactionTimerRef.current)clearTimeout(reactionTimerRef.current);setReactionPhase('idle');setReactionResult(lang==='ua'?'Занадто рано!':'Слишком рано!');return;}if(reactionTimerRef.current)clearTimeout(reactionTimerRef.current);setReactionResult(null);setReactionPhase('wait');reactionTimerRef.current=setTimeout(()=>{setReactionStartedAt(Date.now());setReactionPhase('go');},1200+Math.floor(Math.random()*2200));}} className="w-full rounded-xl bg-violet-600 px-4 py-4 font-black text-white disabled:opacity-40">{currentUserProfile.miniGameClaims?.reaction&&Date.now()-new Date(currentUserProfile.miniGameClaims.reaction).getTime()<86400000?(lang==='ua'?'Вже зіграно':'Уже сыграно'):reactionPhase==='wait'?(lang==='ua'?'Чекай на зелений сигнал…':'Жди зелёного сигнала…'):reactionPhase==='go'?(lang==='ua'?'НАТИСКАЙ!':'ЖМИ!'):reactionPhase==='done'?(lang==='ua'?'Спробувати ще раз':'Попробовать ещё раз'):(lang==='ua'?'Почати тест':'Начать тест')}</button>
+{reactionResult!==null&&<p className="text-sm text-cyan-200">{typeof reactionResult==='number'?`${reactionResult} мс`:reactionResult}</p>}</section>
+                  <section className="rounded-2xl border border-emerald-400/30 bg-[#101522] p-5 space-y-3">
+<div className="flex items-center justify-between">
+<h2 className="text-lg font-black text-white">🎯 {lang==='ua'?'Знайди число':'Найди число'}</h2>
+<span className="text-xs text-amber-300">+25 LG</span>
+</div>
+<p className="text-sm text-slate-400">{lang==='ua'?'Знайди число 13 серед інших чисел. За правильну відповідь отримаєш нагороду.':'Найди число 13 среди других чисел. За правильный ответ получишь награду.'}</p>
+<div className="grid grid-cols-4 gap-2">{[4,11,2,15,8,1,13,6,10,3,14,5,16,9,7,12].map(n=>
+<button key={n} disabled={numberHuntDone||(currentUserProfile.miniGameClaims?.number_hunt&&Date.now()-new Date(currentUserProfile.miniGameClaims.number_hunt).getTime()<86400000)} onClick={()=>{if(n===13){setNumberHuntDone(true);claimInteractiveGameReward('number_hunt',25,'Знайди число');}else addToast(lang==='ua'?'Не те число — шукай далі!':'Не то число — ищи дальше!','error');}} className="rounded-lg border border-slate-700 bg-black/20 py-3 font-black text-white disabled:opacity-40">{n}</button>)}</div>{(numberHuntDone||(currentUserProfile.miniGameClaims?.number_hunt&&Date.now()-new Date(currentUserProfile.miniGameClaims.number_hunt).getTime()<86400000))&&<p className="text-sm text-emerald-300">{lang==='ua'?'Завдання виконано!':'Задание выполнено!'}</p>}</section>
+                </div>
+              </div>
             )}
 
             {activePage === 'bonuses' && (
@@ -2892,120 +3075,6 @@
               </div>
             )}
 
-            {activePage === 'factionApp' && (
-              <div className="max-w-3xl mx-auto space-y-6">
-                <div className="p-6 sm:p-8 rounded-3xl bg-[#101522] border border-blue-500/30 space-y-4">
-                  <h1 className="text-2xl sm:text-3xl font-black text-white">{t.factionApp.title}</h1>
-                  <p className="text-sm text-slate-300">{t.factionApp.subtitle}</p>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 pt-2">
-                    {factions.map((f) => {
-                      const sel = fAppForm.factionId === f.id;
-                      return (
-                        <button
-                          key={f.id}
-                          type="button"
-                          onClick={() => setFAppForm({ ...fAppForm, factionId: f.id })}
-                          className={`p-3.5 rounded-2xl border text-left ${
-                            sel
-                              ? 'bg-blue-600/30 border-cyan-400 text-white'
-                              : 'bg-[#090d16] border-slate-800 text-slate-300'
-                          }`}
-                        >
-                          <div className="font-black text-sm">{lang === 'ua' ? f.nameUa : f.nameRu}</div>
-                          {f.leaderTg && (
-                            <div className="text-[11px] text-cyan-300 mt-0.5 truncate">{f.leaderTg}</div>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {fAppForm.factionId && (
-                  <form
-                    onSubmit={handleSubmitFactionApp}
-                    className="p-6 sm:p-8 rounded-3xl bg-[#101522] border border-slate-800 space-y-4"
-                  >
-                    <input
-                      readOnly
-                      value={currentUserProfile.nickname}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-800 text-sm text-cyan-300 font-bold"
-                    />
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <input
-                        required
-                        placeholder={t.factionApp.f2}
-                        value={fAppForm.charName}
-                        onChange={(e) => setFAppForm({ ...fAppForm, charName: e.target.value })}
-                        className="px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
-                      />
-                      <input
-                        required
-                        type="number"
-                        min="14"
-                        max="120"
-                        placeholder={t.factionApp.f3}
-                        value={fAppForm.charAge}
-                        onChange={(e) => setFAppForm({ ...fAppForm, charAge: e.target.value })}
-                        className="px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
-                      />
-                      <input
-                        placeholder={t.factionApp.f4}
-                        value={fAppForm.charLevel}
-                        onChange={(e) => setFAppForm({ ...fAppForm, charLevel: e.target.value })}
-                        className="px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
-                      />
-                    </div>
-                    <textarea
-                      required
-                      rows={2}
-                      placeholder={t.factionApp.f5}
-                      value={fAppForm.rpExp}
-                      onChange={(e) => setFAppForm({ ...fAppForm, rpExp: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
-                    />
-                    <textarea
-                      required
-                      rows={2}
-                      placeholder={t.factionApp.f6}
-                      value={fAppForm.factionExp}
-                      onChange={(e) => setFAppForm({ ...fAppForm, factionExp: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
-                    />
-                    <textarea
-                      required
-                      rows={2}
-                      placeholder={t.factionApp.f7}
-                      value={fAppForm.whyJoin}
-                      onChange={(e) => setFAppForm({ ...fAppForm, whyJoin: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
-                    />
-                    <textarea
-                      required
-                      rows={2}
-                      placeholder={t.factionApp.f8}
-                      value={fAppForm.whyAccept}
-                      onChange={(e) => setFAppForm({ ...fAppForm, whyAccept: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
-                    />
-                    <textarea
-                      rows={2}
-                      placeholder={t.factionApp.f9}
-                      value={fAppForm.extraInfo}
-                      onChange={(e) => setFAppForm({ ...fAppForm, extraInfo: e.target.value })}
-                      className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
-                    />
-                    <button
-                      type="submit"
-                      className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-sm"
-                    >
-                      {t.factionApp.submitBtn}
-                    </button>
-                  </form>
-                )}
-              </div>
-            )}
-
             {activePage === 'licenseApp' && (
               <form
                 onSubmit={handleSubmitLicenseApp}
@@ -3150,15 +3219,7 @@
                         {fac.leaderTg && <span className="text-xs font-bold text-cyan-300">{fac.leaderTg}</span>}
                       </div>
                       <p className="text-sm text-slate-300">{lang === 'ua' ? fac.descUa : fac.descRu}</p>
-                      <button
-                        onClick={() => {
-                          setFAppForm({ ...fAppForm, factionId: fac.id });
-                          setActivePage('factionApp');
-                        }}
-                        className="w-full py-2.5 rounded-xl bg-blue-600/20 hover:bg-blue-600 border border-blue-500/40 text-sm font-bold"
-                      >
-                        {t.extra.applyNow}
-                      </button>
+
                     </div>
                   ))}
                 </div>
@@ -3316,7 +3377,7 @@
                   <h1 className="text-2xl sm:text-3xl font-black text-white">{t.home.latestNews}</h1>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {newsList.map((n) => (
+                  {newsList.filter((n) => n.postType !== 'contest').map((n) => (
                     <article key={n.id} className="p-6 rounded-2xl bg-[#101522] border border-slate-800 space-y-2">
                       <div className="flex justify-between text-xs">
                         <span className="px-2 py-0.5 rounded bg-blue-500/20 text-cyan-300 font-bold">
@@ -3328,6 +3389,25 @@
                       <p className="text-sm text-slate-300">{lang === 'ua' ? n.bodyUa : n.bodyRu}</p>
                     </article>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {activePage === 'contests' && (
+              <div className="space-y-6">
+                <section className="p-6 sm:p-8 rounded-3xl bg-[#101522] border border-amber-500/30">
+                  <h1 className="text-2xl sm:text-3xl font-black text-white">{lang === 'ua' ? 'Конкурси LUHANSK RP' : 'Конкурсы LUHANSK RP'}</h1>
+                  <p className="mt-2 text-sm text-slate-300">{lang === 'ua' ? 'Актуальні конкурси та оголошення для гравців.' : 'Актуальные конкурсы и объявления для игроков.'}</p>
+                </section>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  {newsList.filter((n) => n.postType === 'contest').map((n) => (
+                    <article key={n.id} className="p-6 rounded-2xl bg-[#101522] border border-amber-500/20 space-y-2">
+                      <div className="flex justify-between text-xs"><span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">{lang === 'ua' ? (n.tagUa || 'КОНКУРС') : (n.tagRu || 'КОНКУРС')}</span><span className="text-slate-400">{n.date}</span></div>
+                      <h3 className="text-lg font-bold text-white">{lang === 'ua' ? n.titleUa : n.titleRu}</h3>
+                      <p className="text-sm text-slate-300 whitespace-pre-wrap">{lang === 'ua' ? n.bodyUa : n.bodyRu}</p>
+                    </article>
+                  ))}
+                  {newsList.filter((n) => n.postType === 'contest').length === 0 && <p className="text-slate-400">{lang === 'ua' ? 'Поки що конкурсів немає.' : 'Пока конкурсов нет.'}</p>}
                 </div>
               </div>
             )}
@@ -3354,6 +3434,7 @@
                         { id: 'factions', label: t.admin.tabs.factions },
                         { id: 'licenses', label: t.admin.tabs.licenses },
                         { id: 'content', label: t.admin.tabs.content },
+                        ...(isOwner ? [{ id: 'minigame_builder', label: lang === 'ua' ? 'Конструктор мініігор' : 'Конструктор мини-игр' }] : []),
                         { id: 'logs', label: t.admin.tabs.logs },
                         ...(isOwner ? [{ id: 'owner', label: 'ПАНЕЛЬ ВЛАСНИКА' }] : [])
                       ].map((tab) => (
@@ -3869,6 +3950,7 @@
                             setNewsList((prev) => [
                               {
                                 id: `n_${Date.now()}`,
+                                postType: newNewsForm.postType || 'news',
                                 date: new Date().toISOString().split('T')[0],
                                 tagUa: sanitizeText(newNewsForm.tagUa, 40),
                                 tagRu: sanitizeText(newNewsForm.tagRu, 40),
@@ -3884,7 +3966,8 @@
                           }}
                           className="p-6 rounded-2xl bg-[#101522] border border-slate-800 space-y-3"
                         >
-                          <h3 className="text-lg font-bold text-white">Додати новину</h3>
+                          <h3 className="text-lg font-bold text-white">{lang === 'ua' ? 'Додати новину або конкурс' : 'Добавить новость или конкурс'}</h3>
+                          <select value={newNewsForm.postType || 'news'} onChange={(e) => setNewNewsForm({ ...newNewsForm, postType: e.target.value, tagUa: e.target.value === 'contest' ? 'КОНКУРС' : 'ОНОВЛЕННЯ', tagRu: e.target.value === 'contest' ? 'КОНКУРС' : 'ОБНОВЛЕНИЕ' })} className="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-xs text-white"><option value="news">{lang === 'ua' ? 'Звичайна новина' : 'Обычная новость'}</option><option value="contest">{lang === 'ua' ? 'Конкурс' : 'Конкурс'}</option></select>
                           <input
                             required
                             placeholder="Заголовок (UA)"
@@ -3922,23 +4005,98 @@
                       </div>
                     )}
 
+                    {adminTab === 'minigame_builder' && isOwner && (
+                      <section className="rounded-2xl border border-cyan-400/30 bg-[#101522] p-5 space-y-4">
+                        <div>
+                          <h2 className="text-xl font-black text-white">{lang === 'ua' ? 'Конструктор мініігор' : 'Конструктор мини-игр'}</h2>
+                          <p className="mt-1 text-sm text-slate-400">{lang === 'ua' ? 'Створюй власні ігри. Поки підтримується формат вікторини з варіантами відповіді.' : 'Создавай свои игры. Пока поддерживается формат викторины с вариантами ответа.'}</p>
+                        </div>
+                        <form onSubmit={(e) => {
+                          e.preventDefault();
+                          const options = customGameForm.options.split('|').map(x => sanitizeText(x, 60)).filter(Boolean);
+                          const answer = sanitizeText(customGameForm.answer, 60);
+                          if (options.length < 2 || options.length > 6 || !options.includes(answer)) {
+                            addToast(lang === 'ua' ? 'Додай від 2 до 6 варіантів, а правильну відповідь вкажи точно як один із них.' : 'Добавь от 2 до 6 вариантов, а правильный ответ укажи точно как один из них.', 'error');
+                            return;
+                          }
+                          const game = {
+                            id: 'owner_game_' + Date.now(),
+                            nameUa: sanitizeText(customGameForm.nameUa, 70),
+                            nameRu: sanitizeText(customGameForm.nameRu, 70),
+                            descUa: sanitizeText(customGameForm.descUa, 180),
+                            descRu: sanitizeText(customGameForm.descRu, 180),
+                            questionUa: sanitizeText(customGameForm.questionUa, 240),
+                            questionRu: sanitizeText(customGameForm.questionRu, 240),
+                            options, answer,
+                            reward: Math.min(100, Math.max(1, Number(customGameForm.reward) || 1)),
+                            createdAt: new Date().toISOString(),
+                            published: true
+                          };
+                          setCustomMiniGames(prev => [game, ...prev]);
+                          setCustomGameForm({ nameUa: '', nameRu: '', descUa: '', descRu: '', questionUa: '', questionRu: '', options: '', answer: '', reward: 20 });
+                          logAdmin('Створив мінігру: ' + game.nameUa, 'Создал мини-игру: ' + game.nameRu);
+                          addToast(lang === 'ua' ? 'Мінігру створено та опубліковано!' : 'Мини-игра создана и опубликована!', 'success');
+                        }} className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          <input required value={customGameForm.nameUa} onChange={e=>setCustomGameForm(p=>({...p,nameUa:e.target.value}))} placeholder="Назва українською" className="rounded-xl bg-[#090d16] border border-slate-700 p-3 text-sm text-white"/>
+                          <input required value={customGameForm.nameRu} onChange={e=>setCustomGameForm(p=>({...p,nameRu:e.target.value}))} placeholder="Название на русском" className="rounded-xl bg-[#090d16] border border-slate-700 p-3 text-sm text-white"/>
+                          <input required value={customGameForm.descUa} onChange={e=>setCustomGameForm(p=>({...p,descUa:e.target.value}))} placeholder="Опис українською" className="rounded-xl bg-[#090d16] border border-slate-700 p-3 text-sm text-white"/>
+                          <input required value={customGameForm.descRu} onChange={e=>setCustomGameForm(p=>({...p,descRu:e.target.value}))} placeholder="Описание на русском" className="rounded-xl bg-[#090d16] border border-slate-700 p-3 text-sm text-white"/>
+                          <input required value={customGameForm.questionUa} onChange={e=>setCustomGameForm(p=>({...p,questionUa:e.target.value}))} placeholder="Запитання українською" className="rounded-xl bg-[#090d16] border border-slate-700 p-3 text-sm text-white"/>
+                          <input required value={customGameForm.questionRu} onChange={e=>setCustomGameForm(p=>({...p,questionRu:e.target.value}))} placeholder="Вопрос на русском" className="rounded-xl bg-[#090d16] border border-slate-700 p-3 text-sm text-white"/>
+                          <input required value={customGameForm.options} onChange={e=>setCustomGameForm(p=>({...p,options:e.target.value}))} placeholder="Варіанти через | (напр. 2 | 4 | 6)" className="rounded-xl bg-[#090d16] border border-slate-700 p-3 text-sm text-white"/>
+                          <input required value={customGameForm.answer} onChange={e=>setCustomGameForm(p=>({...p,answer:e.target.value}))} placeholder="Точна правильна відповідь" className="rounded-xl bg-[#090d16] border border-slate-700 p-3 text-sm text-white"/>
+                          <label className="text-sm text-slate-300">{lang==='ua'?'Нагорода LG':'Награда LG'}<input type="number" min="1" max="100" value={customGameForm.reward} onChange={e=>setCustomGameForm(p=>({...p,reward:e.target.value}))} className="mt-1 w-full rounded-xl bg-[#090d16] border border-slate-700 p-3 text-white"/></label>
+                          <button type="submit" className="self-end rounded-xl bg-cyan-600 px-4 py-3 font-black text-white">{lang==='ua'?'Створити й опублікувати':'Создать и опубликовать'}</button>
+                        </form>
+                        <div className="space-y-2">
+                          <h3 className="font-bold text-white">{lang==='ua'?'Створені ігри':'Созданные игры'} ({customMiniGames.length})</h3>
+                          {customMiniGames.map(game=><div key={game.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-black/20 p-3">
+                            <div><div className="font-bold text-white">{lang==='ua'?game.nameUa:game.nameRu}</div><div className="text-xs text-slate-400">+{game.reward} LG</div></div>
+                            <button onClick={()=>{setCustomMiniGames(prev=>prev.filter(x=>x.id!==game.id));if(activeCustomGame?.id===game.id)setActiveCustomGame(null);logAdmin('Видалив мінігру: '+game.nameUa,'Удалил мини-игру: '+game.nameRu);}} className="rounded-lg bg-rose-600 px-3 py-2 text-xs font-bold text-white">{lang==='ua'?'Видалити':'Удалить'}</button>
+                          </div>)}
+                          {!customMiniGames.length&&<p className="text-sm text-slate-500">{lang==='ua'?'Поки власних ігор немає.':'Пока своих игр нет.'}</p>}
+                        </div>
+                      </section>
+                    )}
+
                     {adminTab === 'owner' && isOwner && (
                       <div className="space-y-5">
                         <div className="rounded-3xl border border-amber-400/30 bg-gradient-to-br from-[#251a08] via-[#151326] to-[#0b1425] p-6 sm:p-8">
                           <div className="text-xs font-black tracking-[0.3em] text-amber-300">OWNER CONTROL CENTER</div>
-                          <h2 className="mt-2 text-3xl font-black text-white">Вітаємо, Lost</h2>
-                          <p className="mt-2 text-sm text-slate-300">Головне керування порталом: адміністрація, оголошення, доступність реєстрації та режим обслуговування.</p>
+                          <h2 className="mt-2 text-3xl font-black text-white">{lang==='ua'?'Вітаємо, Lost':'Добро пожаловать, Lost'}</h2>
+                          <p className="mt-2 text-sm text-slate-300">{lang==='ua'?'Головне керування порталом: адміністрація, оголошення, доступність реєстрації та режим обслуговування.':'Главное управление порталом: администрация, объявления, доступность регистрации и режим обслуживания.'}</p>
                           <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">
-                            {[['Гравці', allUsers.length],['Адміністратори', allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').length],['Заявки', factionApps.length + licenseApps.length],['Новини', newsList.length]].map(([label,value]) => <div key={label} className="rounded-2xl border border-white/10 bg-black/25 p-4"><div className="text-xs text-slate-400">{label}</div><div className="mt-1 text-2xl font-black text-white">{value}</div></div>)}
+                            {[[lang==='ua'?'Гравці':'Игроки', allUsers.length],[lang==='ua'?'Адміністратори':'Администраторы', allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').length],[lang==='ua'?'Заявки':'Заявки', factionApps.length + licenseApps.length],[lang==='ua'?'Новини':'Новости', newsList.length]].map(([label,value]) => <div key={label} className="rounded-2xl border border-white/10 bg-black/25 p-4">
+<div className="text-xs text-slate-400">{label}</div>
+<div className="mt-1 text-2xl font-black text-white">{value}</div>
+</div>)}
                           </div>
                         </div>
                         <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5 space-y-4">
-                          <h3 className="text-lg font-black text-white">Керування доступом і порталом</h3>
-                          <label className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3 text-sm"><span>Дозволити реєстрацію нових гравців</span><input type="checkbox" checked={portalSettings.registrationsOpen !== false} onChange={e => setPortalSettings(prev => ({...prev, registrationsOpen:e.target.checked}))}/></label>
-                          <label className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3 text-sm"><span>Режим технічного обслуговування</span><input type="checkbox" checked={!!portalSettings.maintenanceMode} onChange={e => setPortalSettings(prev => ({...prev, maintenanceMode:e.target.checked}))}/></label>
-                          <div className="space-y-2"><label className="text-xs font-bold text-slate-300">Головне оголошення порталу</label><textarea rows={3} value={ownerAnnouncementDraft} onChange={e => setOwnerAnnouncementDraft(e.target.value)} placeholder="Повідомлення для всіх гравців..." className="w-full rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white"/><button onClick={() => { const next = {...portalSettings, announcement:sanitizeText(ownerAnnouncementDraft,500)}; setPortalSettings(next); logAdmin('Оновив оголошення та налаштування порталу','Обновил объявление и настройки портала'); addToast('Налаштування порталу збережено','success'); }} className="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-black text-black">Зберегти налаштування</button></div>
+                          <h3 className="text-lg font-black text-white">{lang==='ua'?'Керування доступом і порталом':'Управление доступом и порталом'}</h3>
+                          <label className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3 text-sm">
+<span>{lang==='ua'?'Дозволити реєстрацію нових гравців':'Разрешить регистрацию новых игроков'}</span>
+<input type="checkbox" checked={portalSettings.registrationsOpen !== false} onChange={e => setPortalSettings(prev => ({...prev, registrationsOpen:e.target.checked}))}/>
+</label>
+                          <label className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3 text-sm">
+<span>{lang==='ua'?'Режим технічного обслуговування':'Режим технического обслуживания'}</span>
+<input type="checkbox" checked={!!portalSettings.maintenanceMode} onChange={e => setPortalSettings(prev => ({...prev, maintenanceMode:e.target.checked}))}/>
+</label>
+                          <div className="space-y-2">
+<label className="text-xs font-bold text-slate-300">{lang==='ua'?'Головне оголошення порталу':'Главное объявление портала'}</label>
+<textarea rows={3} value={ownerAnnouncementDraft} onChange={e => setOwnerAnnouncementDraft(e.target.value)} placeholder={lang==='ua'?'Повідомлення для всіх гравців...':'Сообщение для всех игроков...'} className="w-full rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white"/>
+<button onClick={() => { const next = {...portalSettings, announcement:sanitizeText(ownerAnnouncementDraft,500)}; setPortalSettings(next); logAdmin('Оновив оголошення та налаштування порталу','Обновил объявление и настройки портала'); addToast('Налаштування порталу збережено','success'); }} className="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-black text-black">{lang==='ua'?'Зберегти налаштування':'Сохранить настройки'}</button>
+</div>
                         </section>
-                        <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5 space-y-3"><h3 className="text-lg font-black text-white">Адміністратори</h3>{allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').length ? allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').map(u => <div key={u.uid} className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3"><span className="font-bold text-white">{u.nickname}</span><button onClick={() => {updateUserRecord(u.uid,{role:'player'});logAdmin(`Зняв адміністратора: ${u.nickname}`,`Снял администратора: ${u.nickname}`,u.nickname);}} className="rounded-lg bg-rose-600 px-3 py-2 text-xs font-bold">Зняти права</button></div>) : <p className="text-sm text-slate-400">Адміністраторів поки немає. Призначити їх можна у вкладці «Користувачі».</p>}</section>
+                        <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5 space-y-3">
+<h3 className="text-lg font-black text-white">{lang==='ua'?'Керування адміністраторами':'Управление администраторами'}</h3>
+<div className="flex flex-col sm:flex-row gap-2">
+<input value={ownerAddAdminNick} onChange={e=>setOwnerAddAdminNick(e.target.value)} placeholder={lang==='ua'?'Введи точний нікнейм гравця':'Введи точный ник игрока'} className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-[#090d16] px-3 py-3 text-sm text-white"/>
+<button onClick={()=>{const nick=sanitizeText(ownerAddAdminNick,24);const target=allUsers.find(u=>String(u.nickname||'').toLowerCase()===nick.toLowerCase());if(!nick||!target){addToast(lang==='ua'?'Гравця з таким нікнеймом не знайдено.':'Игрок с таким ником не найден.','error');return;}if(target.uid===currentUserProfile.uid||target.nickname.toLowerCase()==='lost'){addToast(lang==='ua'?'Не можна змінювати права власника.':'Нельзя менять права владельца.','error');return;}if(target.role==='ADMIN'||target.role==='admin'){addToast(lang==='ua'?'Цей гравець уже адміністратор.':'Этот игрок уже администратор.','info');return;}updateUserRecord(target.uid,{role:'ADMIN'});logAdmin(`Призначив адміністратора: ${target.nickname}`,`Назначил администратора: ${target.nickname}`,target.nickname);setOwnerAddAdminNick('');addToast(lang==='ua'?` ${target.nickname} призначено адміністратором.`:`${target.nickname} назначен администратором.`,'success');}} className="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-black text-white">{lang==='ua'?'Додати адміна':'Добавить админа'}</button>
+</div>{allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').length ? allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').map(u => <div key={u.uid} className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3">
+<span className="font-bold text-white">{u.nickname}</span>
+<button onClick={() => {updateUserRecord(u.uid,{role:'player'});logAdmin(`Зняв адміністратора: ${u.nickname}`,`Снял администратора: ${u.nickname}`,u.nickname);}} className="rounded-lg bg-rose-600 px-3 py-2 text-xs font-bold">{lang==='ua'?'Зняти права':'Снять права'}</button>
+</div>) : <p className="text-sm text-slate-400">{lang==='ua'?'Адміністраторів поки немає.':'Администраторов пока нет.'}</p>}</section>
                       </div>
                     )}
 
