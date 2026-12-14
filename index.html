@@ -65,6 +65,24 @@
     .animate-wave {
       animation: waveAnim 3.2s ease-in-out infinite;
     }
+
+    /* Легкий ефект підняття кнопок: наведення на ПК та утримання на сенсорному екрані. */
+    button:not(:disabled) {
+      transition-property: translate, background-color, border-color, color, box-shadow, opacity;
+      transition-duration: 160ms;
+      transition-timing-function: ease-out;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      button:not(:disabled):hover {
+        translate: 0 -2px;
+      }
+    }
+
+    button:not(:disabled):active {
+      translate: 0 -1px;
+      transition-duration: 70ms;
+    }
   </style>
 </head>
 <body class="bg-[#07090e] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -2019,7 +2037,6 @@
         { id: 'factions', label: t.nav.factions },
         { id: 'forum', label: t.nav.forum },
         { id: 'news', label: t.nav.news },
-        { id: 'help', label: t.nav.help },
         ...(isAdmin ? [{ id: 'admin', label: t.nav.admin }] : [])
       ];
 
@@ -3300,20 +3317,6 @@
                     </article>
                   ))}
                 </div>
-              </div>
-            )}
-
-            {activePage === 'help' && (
-              <div className="space-y-6">
-                <div className="p-6 sm:p-8 rounded-3xl bg-[#101522] border border-cyan-500/30">
-                  <h1 className="text-2xl sm:text-3xl font-black text-white">{t.extra.helpTitle}</h1>
-                </div>
-                {helpList.map((h) => (
-                  <div key={h.id} className="p-6 rounded-2xl bg-[#101522] border border-slate-800 space-y-2">
-                    <h3 className="text-lg font-bold text-cyan-300">{lang === 'ua' ? h.qUa : h.qRu}</h3>
-                    <p className="text-sm text-slate-300">{lang === 'ua' ? h.aUa : h.aRu}</p>
-                  </div>
-                ))}
               </div>
             )}
 
