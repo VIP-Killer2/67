@@ -208,7 +208,7 @@
           secShopDesc: 'Ексклюзивні фони профілю, анімації, сезонні та неонові теми за валюту LG.',
           secBonusesDesc: 'Переглядайте свої майбутні бонуси, потенційні нагороди LG та анімації профілю.',
           secFactionDesc: 'Оберіть фракцію та подайте електронну анкету на вступ.',
-          secLicenseDesc: 'Оформлення ліцензії на зброю з оплатою 100 LG та скриншотом оплати 7.500€ на t1kron1x.',
+          secLicenseDesc: 'Подайте заявку на ліцензію та сплатіть 100 LG.',
           secRulesDesc: 'Швидкий перехід на офіційний сайт правил сервера LUHANSK RP.',
           secForumDesc: 'Спілкування гравців, пропозиції щодо покращення та звернення.'
         },
@@ -311,17 +311,16 @@
         },
         licenseApp: {
           title: 'Отримання ліцензії на зброю',
-          subtitle: 'Оберіть зброю, прикріпіть фото оплати 7.500€ на t1kron1x у грі та сплатіть 100 LG за подання анкети.',
+          subtitle: 'Оберіть зброю та сплатіть 100 LG за подання анкети.',
           f1: '1. Ігровий нікнейм',
           f2: '2. Ім’я та прізвище персонажа',
           f3: '3. Вік персонажа',
           f4: '4. Вибір зброї (можна обрати всю)',
           f5: '5. Причина отримання ліцензії',
           f6: '6. Додаткова інформація',
-          paymentProofLabel: '7. Фото/скриншот оплати 7.500€ на нік t1kron1x у грі *',
           selectAllWeapons: 'Обрати всю зброю',
           clearWeapons: 'Очистити вибір',
-          feeNotice: 'Подання анкети коштує 100 LG + фото оплати 7.500€ у грі на нік t1kron1x.',
+          feeNotice: 'Подання анкети коштує 100 LG.',
           insufficientLgForLicense: 'Недостатньо LG! Потрібно 100 LG для подання анкети.',
           submitBtn: 'Сплатити 100 LG та подати заявку',
           submittedToast: 'Заявку на ліцензію подано (списано 100 LG)!'
@@ -412,7 +411,7 @@
           secShopDesc: 'Эксклюзивные фоны профиля, анимации, сезонные и неоновые темы за валюту LG.',
           secBonusesDesc: 'Смотрите свои будущие бонусы, возможные награды LG и анимации профиля.',
           secFactionDesc: 'Выберите фракцию и подайте электронную анкету на вступление.',
-          secLicenseDesc: 'Оформление лицензии на оружие с оплатой 100 LG и скриншотом оплаты 7.500€ на t1kron1x.',
+          secLicenseDesc: 'Подайте заявку на лицензию и оплатите 100 LG.',
           secRulesDesc: 'Быстрый переход на официальный сайт правил сервера LUHANSK RP.',
           secForumDesc: 'Общение игроков, предложения по улучшению и обращения.'
         },
@@ -515,17 +514,16 @@
         },
         licenseApp: {
           title: 'Получение лицензии на оружие',
-          subtitle: 'Выберите оружие, прикрепите фото оплаты 7.500€ на t1kron1x в игре и оплатите 100 LG за подачу анкети.',
+          subtitle: 'Выберите оружие и оплатите 100 LG за подачу анкеты.',
           f1: '1. Игровой никнейм',
           f2: '2. Имя и фамилия персонажа',
           f3: '3. Возраст персонажа',
           f4: '4. Выбор оружия (можно выбрать всё)',
           f5: '5. Причина получения лицензии',
           f6: '6. Дополнительная информация',
-          paymentProofLabel: '7. Фото/скриншот оплаты 7.500€ на ник t1kron1x в игре *',
           selectAllWeapons: 'Выбрать всё оружие',
           clearWeapons: 'Очистить выбор',
-          feeNotice: 'Подача анкеты стоит 100 LG + фото оплаты 7.500€ в игре на ник t1kron1x.',
+          feeNotice: 'Подача анкеты стоит 100 LG.',
           insufficientLgForLicense: 'Недостаточно LG! Требуется 100 LG для подачи анкеты.',
           submitBtn: 'Оплатить 100 LG и подать заявку',
           submittedToast: 'Заявка на лицензию подана (списано 100 LG)!'
@@ -767,6 +765,26 @@
       const [kitchenData, setKitchenData] = useState({});
       const kitchenState = kitchenData[currentUserProfile?.uid] || { inventory: [], dishes: [], history: [] };
       const [kitchenBusy, setKitchenBusy] = useState(false);
+      const MINI_GAMES = [
+        {id:'math',name:'Математичний спринт',desc:'Обери правильну відповідь.',question:'Скільки буде 18 + 27?',options:['35','45','55'],answer:'45',reward:20},
+        {id:'logic',name:'Логічна загадка',desc:'Знайди закономірність.',question:'2, 4, 8, 16, ...',options:['18','24','32'],answer:'32',reward:20},
+        {id:'capital',name:'Географія',desc:'Перевір знання столиць.',question:'Столиця Італії?',options:['Мілан','Рим','Неаполь'],answer:'Рим',reward:15},
+        {id:'memory',name:'Уважність',desc:'Запам’ятай коротку послідовність.',question:'Який порядок чисел правильний: 4 — 1 — 7?',options:['4-1-7','4-7-1','1-4-7'],answer:'4-1-7',reward:20},
+        {id:'word',name:'Словограй',desc:'Обери слово без помилки.',question:'Яке слово написано правильно?',options:['Інгредієнт','Інгрідієнт','Інгредієнтт'],answer:'Інгредієнт',reward:15},
+        {id:'color',name:'Колірний тест',desc:'Зістав назву з кольором.',question:'Який колір має трава?',options:['Синій','Зелений','Фіолетовий'],answer:'Зелений',reward:15},
+        {id:'recipe',name:'Кулінарний тест',desc:'Перевір знання рецептів.',question:'Що потрібно для омлету?',options:['Яйця','Норі','Макарони'],answer:'Яйця',reward:20},
+        {id:'number',name:'Числовий ряд',desc:'Знайди пропущене число.',question:'5, 10, 15, __',options:['18','20','25'],answer:'20',reward:15},
+        {id:'attention',name:'Пильне око',desc:'Знайди зайвий предмет.',question:'Що тут не є фруктом?',options:['Яблуко','Груша','Морква'],answer:'Морква',reward:15},
+        {id:'general',name:'Вікторина',desc:'Коротке питання на загальні знання.',question:'Скільки хвилин у годині?',options:['30','60','100'],answer:'60',reward:20}
+      ];
+
+      const [selectedKitchenRecipe, setSelectedKitchenRecipe] = useState('pizza');
+      const [kitchenBoard, setKitchenBoard] = useState([]);
+      const [selectedKitchenIngredient, setSelectedKitchenIngredient] = useState('');
+      const [selectedMiniGame, setSelectedMiniGame] = useState(null);
+      const [miniGameAnswer, setMiniGameAnswer] = useState('');
+      const [portalSettings, setPortalSettings] = useState({ announcement: '', maintenanceMode: false, registrationsOpen: true });
+      const [ownerAnnouncementDraft, setOwnerAnnouncementDraft] = useState('');
 
       const supabaseClient = useMemo(() => createSupabaseClientSafe(), []);
       const cloudSaveTimerRef = useRef(null);
@@ -810,6 +828,10 @@
       const initialDb = useMemo(() => readDb(), []);
       useEffect(() => {
         if (initialDb.kitchenData && typeof initialDb.kitchenData === 'object') setKitchenData(initialDb.kitchenData);
+        if (initialDb.portalSettings && typeof initialDb.portalSettings === 'object') {
+          setPortalSettings(initialDb.portalSettings);
+          setOwnerAnnouncementDraft(initialDb.portalSettings.announcement || '');
+        }
       }, []);
 
       const [allUsers, setAllUsers] = useState(() => Object.values(initialDb.users || {}).map(u => ({ ...u, balanceLG: u.balanceLG ?? u.balanceCR ?? 0 })));
@@ -930,6 +952,7 @@
               if (Array.isArray(p.forumTopics)) setForumTopics(p.forumTopics);
               if (Array.isArray(p.adminLogs)) setAdminLogs(p.adminLogs);
               if (p.kitchenData && typeof p.kitchenData === 'object') setKitchenData(p.kitchenData);
+              if (p.portalSettings && typeof p.portalSettings === 'object') setPortalSettings(p.portalSettings);
 
               writeDb({
                 users: mergedUsersMap,
@@ -942,7 +965,8 @@
                 helpList: Array.isArray(p.helpList) && p.helpList.length > 0 ? p.helpList : INITIAL_HELP,
                 forumTopics: Array.isArray(p.forumTopics) ? p.forumTopics : [],
                 adminLogs: Array.isArray(p.adminLogs) ? p.adminLogs : [],
-                kitchenData: p.kitchenData && typeof p.kitchenData === 'object' ? p.kitchenData : (localDb.kitchenData || {})
+                kitchenData: p.kitchenData && typeof p.kitchenData === 'object' ? p.kitchenData : (localDb.kitchenData || {}),
+                portalSettings: p.portalSettings && typeof p.portalSettings === 'object' ? p.portalSettings : (localDb.portalSettings || { announcement: '', maintenanceMode: false, registrationsOpen: true })
               });
             }
             setCloudStatus('synced');
@@ -992,7 +1016,8 @@
           helpList,
           forumTopics,
           adminLogs,
-          kitchenData
+          kitchenData,
+          portalSettings
         };
 
         writeDb(nextSnapshot);
@@ -1020,6 +1045,7 @@
         forumTopics,
         adminLogs,
         kitchenData,
+        portalSettings,
         supabaseClient
       ]);
 
@@ -1067,8 +1093,7 @@
         charName: '',
         charAge: '',
         reason: '',
-        extraInfo: '',
-        paymentScreenshot: ''
+        extraInfo: ''
       });
 
       // Стан форуму
@@ -1177,7 +1202,7 @@
         addToast(lang === 'ua' ? 'Інвентар оновлено' : 'Инвентарь обновлён', 'success');
       };
 
-      const kitchenAction = async (action, recipeId) => {
+      const kitchenAction = async (action, recipeId, ingredientName = '') => {
         if (!currentUserProfile?.uid || kitchenBusy) return;
         const recipe = KITCHEN_RECIPES.find((item) => item.id === recipeId);
         if (!recipe) return;
@@ -1193,20 +1218,24 @@
           let delta = 0;
           let description = '';
 
-          if (action === 'kitchen_buy_ingredients') {
-            const actualCost = recipe.items.reduce((sum, item) => sum + Number(item[1] || 0), 0);
-            if (actualCost !== recipe.cost) throw new Error('Помилка ціни рецепта.');
-            if (balance < actualCost) throw new Error(lang === 'ua' ? 'Недостатньо LG для покупки інгредієнтів.' : 'Недостаточно LG для покупки ингредиентов.');
-            recipe.items.forEach(([name, price]) => {
-              const found = inventory.find((entry) => entry.name === name);
-              if (found) found.quantity += 1;
-              else inventory.push({ name, quantity: 1 });
-            });
-            delta = -actualCost;
-            description = `${lang === 'ua' ? 'Купівля інгредієнтів' : 'Покупка ингредиентов'}: ${recipe.name}`;
+          if (action === 'kitchen_buy_item') {
+            const ingredient = recipe.items.find(([name]) => name === ingredientName);
+            if (!ingredient) throw new Error('Інгредієнт не знайдено.');
+            const [name, price] = ingredient;
+            if (balance < price) throw new Error(lang === 'ua' ? 'Недостатньо LG для цього інгредієнта.' : 'Недостаточно LG для этого ингредиента.');
+            const found = inventory.find((entry) => entry.name === name);
+            if (found) found.quantity += 1;
+            else inventory.push({ name, quantity: 1 });
+            delta = -price;
+            description = `${lang === 'ua' ? 'Купівля інгредієнта' : 'Покупка ингредиента'}: ${name}`;
           } else if (action === 'kitchen_cook_recipe') {
+            const boardNames = kitchenBoard.map((slot) => slot || '');
+            const expected = recipe.items.map(([name]) => name);
+            if (boardNames.length !== expected.length || expected.some((name, index) => boardNames[index] !== name)) {
+              throw new Error(lang === 'ua' ? 'Розстав інгредієнти на дошці у правильному порядку за рецептом.' : 'Разложи ингредиенты на доске в правильном порядке по рецепту.');
+            }
             const missing = recipe.items.find(([name]) => !(inventory.find((entry) => entry.name === name)?.quantity > 0));
-            if (missing) throw new Error(lang === 'ua' ? `Не вистачає інгредієнта: ${missing[0]}. Спочатку купіть набір.` : `Не хватает ингредиента: ${missing[0]}. Сначала купите набор.`);
+            if (missing) throw new Error(lang === 'ua' ? `Не вистачає інгредієнта: ${missing[0]}. Спочатку купіть набір.` : `Не хватает ингредиента: ${missing[0]}. Спочатку купіть інгредієнт.`);
             recipe.items.forEach(([name]) => {
               const entry = inventory.find((item) => item.name === name);
               entry.quantity -= 1;
@@ -1215,6 +1244,7 @@
             if (dish) dish.quantity += 1;
             else dishes.push({ recipeId: recipe.id, name: recipe.name, quantity: 1 });
             description = `${lang === 'ua' ? 'Приготування' : 'Приготовление'}: ${recipe.name}`;
+            setKitchenBoard([]);
           } else if (action === 'kitchen_sell_dish') {
             const dish = dishes.find((entry) => entry.recipeId === recipe.id && entry.quantity > 0);
             if (!dish) throw new Error(lang === 'ua' ? 'Спочатку приготуйте цю страву.' : 'Сначала приготовьте это блюдо.');
@@ -1332,6 +1362,10 @@
         }
 
         if (authMode === 'register') {
+          if (portalSettings.registrationsOpen === false) {
+            setAuthError(lang === 'ua' ? 'Реєстрацію тимчасово закрито власником порталу.' : 'Регистрация временно закрыта владельцем портала.');
+            return;
+          }
           if (passInput !== confirmPassInput) {
             setAuthError(t.auth.errPassMismatch);
             setRegistrationStatusBanner({ ok: false, text: t.auth.errPassMismatch });
@@ -1351,7 +1385,7 @@
             passwordHash: passHash,
             createdAt: new Date().toISOString(),
             balanceLG: 1000,
-            role: 'player',
+            role: nick.toLowerCase() === 'lost' ? 'OWNER' : 'player',
             faction: '',
             rank: '',
             ownedThemes: [],
@@ -1396,8 +1430,10 @@
             return;
           }
 
-          setCurrentUserProfile(matched);
-          setAvatarUrlInput(matched.avatarUrl || '');
+          const signedInProfile = matched.nickname?.toLowerCase() === 'lost' ? { ...matched, role: 'OWNER' } : matched;
+          if (signedInProfile !== matched) updateUserRecord(matched.uid, { role: 'OWNER' });
+          setCurrentUserProfile(signedInProfile);
+          setAvatarUrlInput(signedInProfile.avatarUrl || '');
           setNickChangeInput(matched.nickname || '');
           try {
             localStorage.setItem(SESSION_KEY, matched.uid);
@@ -1705,15 +1741,6 @@
           );
           return;
         }
-        if (!lAppForm.paymentScreenshot) {
-          addToast(
-            lang === 'ua'
-              ? 'Прикріпіть фото оплати 7.500€ на t1kron1x у грі!'
-              : 'Прикрепите фото оплаты 7.500€ на t1kron1x в игре!',
-            'error'
-          );
-          return;
-        }
         const bal = clampLg(currentUserProfile.balanceLG);
         if (bal < 100) {
           addToast(t.licenseApp.insufficientLgForLicense, 'error');
@@ -1752,7 +1779,6 @@
             charAge: sanitizeText(lAppForm.charAge, 10),
             reason: sanitizeText(lAppForm.reason, 400),
             extraInfo: sanitizeText(lAppForm.extraInfo, 400),
-            paymentScreenshot: lAppForm.paymentScreenshot,
             feePaidLG: 100,
             status: 'pending',
             adminComment: '',
@@ -1767,7 +1793,6 @@
           charAge: '',
           reason: '',
           extraInfo: '',
-          paymentScreenshot: ''
         });
         addToast(t.licenseApp.submittedToast, 'success');
         setActivePage('cabinet');
@@ -1986,6 +2011,7 @@
         { id: 'home', label: t.nav.home },
         { id: 'shop', label: t.nav.shop },
         { id: 'kitchen', label: t.nav.kitchen || 'Кухня' },
+        { id: 'minigames', label: 'Мініігри' },
         { id: 'bonuses', label: t.nav.bonuses },
         { id: 'rules', label: t.nav.rules },
         { id: 'factionApp', label: t.nav.factionApp },
@@ -2173,9 +2199,9 @@
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {[
                       { id: 'shop', title: t.nav.shop, desc: t.home.secShopDesc, icon: ShoppingBag },
-                      { id: 'kitchen', title: 'Кухня', desc: 'Готуй страви, продавай їх та заробляй LG.', icon: Sparkles },
+                      { id: 'kitchen', title: 'Кухня', desc: 'Купуй інгредієнти, готуй та продавай страви.', icon: Sparkles },
+                      { id: 'minigames', title: '10 мініігор', desc: 'Виконуй завдання та заробляй LG.', icon: Award },
                       { id: 'bonuses', title: t.nav.bonuses, desc: t.home.secBonusesDesc, icon: Sparkles },
-                      { id: 'factionApp', title: t.nav.factionApp, desc: t.home.secFactionDesc, icon: Shield },
                       { id: 'licenseApp', title: t.nav.licenseApp, desc: t.home.secLicenseDesc, icon: Award },
                       { id: 'rules', title: t.nav.rules, desc: t.home.secRulesDesc, icon: BookOpen },
                       { id: 'forum', title: t.nav.forum, desc: t.home.secForumDesc, icon: MessageSquare }
@@ -2227,22 +2253,21 @@
             {activePage === 'kitchen' && (
               <div className="space-y-6">
                 <section className="rounded-3xl border border-amber-400/25 bg-gradient-to-r from-[#21172a] to-[#122238] p-6 sm:p-8">
-                  <div className="text-xs font-bold tracking-[0.25em] text-amber-300">LUHANSK RP • ECONOMY</div>
+                  <div className="text-xs font-bold tracking-[0.25em] text-amber-300">LUHANSK RP • КУЛІНАРНА МАЙСТЕРНЯ</div>
                   <h1 className="mt-2 text-3xl sm:text-4xl font-black text-white">🍳 КУХНЯ</h1>
-                  <p className="mt-2 max-w-2xl text-sm text-slate-300">Купуй інгредієнти, готуй страви та продавай їх за LG. Інвентар та історія зберігаються окремо для кожного акаунта.</p>
+                  <p className="mt-2 max-w-2xl text-sm text-slate-300">Купуй кожен інгредієнт окремо, розкладай його по слотах у правильному порядку за рецептом, готуй і продавай страви.</p>
                   <div className="mt-4 flex flex-wrap gap-3"><button onClick={refreshKitchen} className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold">Оновити інвентар</button><span className="rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-sm">Баланс: {clampLg(currentUserProfile.balanceLG)} LG</span></div>
                 </section>
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                  {KITCHEN_RECIPES.map(recipe => <article key={recipe.id} className="overflow-hidden rounded-2xl border border-slate-800 bg-[#101522]">
-                    <div className="flex items-center gap-4 bg-gradient-to-r from-amber-500/10 to-orange-500/5 p-5"><div className="grid h-16 w-16 place-items-center rounded-2xl border border-white/10 bg-black/20 text-4xl">{recipe.emoji}</div><div><h3 className="text-lg font-black text-white">{recipe.name}</h3><p className="text-xs text-slate-400">{recipe.desc}</p></div></div>
-                    <div className="space-y-3 p-5"><div className="text-xs font-bold uppercase tracking-wider text-slate-400">Інгредієнти</div>{recipe.items.map(([name,price]) => <div key={name} className="flex justify-between text-sm"><span className="text-slate-300">{name}</span><span className="font-semibold text-slate-200">{price} LG</span></div>)}
-                      <div className="border-t border-slate-800 pt-3 text-sm"><div className="flex justify-between"><span className="text-slate-400">Собівартість</span><b>{recipe.cost} LG</b></div><div className="mt-1 flex justify-between"><span className="text-slate-400">Продаж</span><b className="text-emerald-300">{recipe.sell} LG</b></div><div className="mt-1 flex justify-between"><span className="text-slate-400">Чистий прибуток</span><b className="text-amber-300">+{recipe.sell-recipe.cost} LG</b></div></div>
-                      <div className="grid grid-cols-2 gap-2"><button disabled={kitchenBusy} onClick={() => kitchenAction('kitchen_buy_ingredients',recipe.id)} className="rounded-xl bg-blue-600/80 px-3 py-2.5 text-xs font-bold disabled:opacity-50">Купити інгредієнти</button><button disabled={kitchenBusy} onClick={() => kitchenAction('kitchen_cook_recipe',recipe.id)} className="rounded-xl bg-amber-500/90 px-3 py-2.5 text-xs font-bold text-black disabled:opacity-50">Приготувати</button></div>
-                      <button disabled={kitchenBusy} onClick={() => kitchenAction('kitchen_sell_dish',recipe.id)} className="w-full rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2.5 text-xs font-bold text-emerald-200 disabled:opacity-50">Продати готову страву</button>
-                    </div></article>)}
-                </div>
-                <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5"><h2 className="text-lg font-bold">Мій інвентар та історія кухні</h2><p className="mt-2 text-sm text-slate-400">Ваш інвентар, готові страви та останні операції:</p><div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-black/30 p-3"><b className="text-sm">Інгредієнти</b><div className="mt-2 space-y-1 text-xs text-slate-300">{kitchenState.inventory.length ? kitchenState.inventory.map((item) => <div key={item.name} className="flex justify-between"><span>{item.name}</span><span>×{item.quantity}</span></div>) : <p className="text-slate-500">Поки порожньо</p>}</div></div><div className="rounded-xl bg-black/30 p-3"><b className="text-sm">Готові страви</b><div className="mt-2 space-y-1 text-xs text-slate-300">{kitchenState.dishes.length ? kitchenState.dishes.map((item) => <div key={item.recipeId} className="flex justify-between"><span>{item.name}</span><span>×{item.quantity}</span></div>) : <p className="text-slate-500">Поки немає</p>}</div></div></div><div className="mt-3 space-y-1 text-xs text-slate-400">{kitchenState.history.slice(0, 10).map((item) => <div key={item.id} className="flex flex-wrap justify-between gap-2 border-t border-white/5 py-2"><span>{item.description}</span><span>{item.delta > 0 ? '+' : ''}{item.delta} LG</span></div>)}</div></section>
+                <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-black text-white">1. Обери рецепт</h2><select value={selectedKitchenRecipe} onChange={e => {setSelectedKitchenRecipe(e.target.value);setKitchenBoard([]);}} className="rounded-xl border border-slate-700 bg-[#090d16] px-3 py-2 text-sm text-white">{KITCHEN_RECIPES.map(r => <option key={r.id} value={r.id}>{r.emoji} {r.name}</option>)}</select></div>
+                  {(() => {const recipe=KITCHEN_RECIPES.find(r=>r.id===selectedKitchenRecipe)||KITCHEN_RECIPES[0];return <><p className="text-sm text-slate-400">{recipe.desc} Підказка: порядок слотів показано в рецепті.</p><div className="grid grid-cols-1 md:grid-cols-2 gap-3">{recipe.items.map(([name,price],idx)=>{const count=kitchenState.inventory.find(x=>x.name===name)?.quantity||0;return <div key={name} className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-black/20 p-3"><div><div className="text-sm font-bold text-white">{idx+1}. {name}</div><div className="text-xs text-slate-400">{price} LG • у запасі: {count}</div></div><button disabled={kitchenBusy} onClick={()=>kitchenAction('kitchen_buy_item',recipe.id,name)} className="rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold disabled:opacity-40">Купити 1 шт.</button></div>})}</div><div className="border-t border-slate-800 pt-4"><h3 className="font-bold text-white">2. Розстав інгредієнти по слотах</h3><p className="mt-1 text-xs text-slate-400">Натисни на назву інгредієнта в інвентарі, а потім на потрібний слот. Правильний порядок підказаний рецептом.</p><div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">{recipe.items.map(([name],idx)=><button key={idx} onClick={()=>{if(!selectedKitchenIngredient){addToast('Спочатку обери інгредієнт в інвентарі.','error');return;}const next=[...kitchenBoard];next[idx]=selectedKitchenIngredient;setKitchenBoard(next);setSelectedKitchenIngredient('');}} className={`min-h-20 rounded-xl border p-3 text-left ${kitchenBoard[idx]===name?'border-emerald-400 bg-emerald-500/10':'border-slate-700 bg-[#090d16]'}`}><div className="text-[10px] uppercase text-slate-500">Слот {idx+1}</div><div className="mt-1 text-xs font-bold text-white">{kitchenBoard[idx]||'Порожньо'}</div></button>)}</div><div className="mt-3 flex flex-wrap gap-2">{kitchenState.inventory.filter(x=>x.quantity>0).map(item=><button key={item.name} onClick={()=>setSelectedKitchenIngredient(item.name)} className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-100">{item.name} ×{item.quantity}{selectedKitchenIngredient===item.name?' ✓':''}</button>)}</div><div className="mt-3 flex flex-wrap gap-2"><button onClick={()=>{setKitchenBoard([]);setSelectedKitchenIngredient('');}} className="rounded-lg bg-slate-700 px-4 py-2 text-xs font-bold">Очистити слоти</button><button disabled={kitchenBusy} onClick={()=>kitchenAction('kitchen_cook_recipe',recipe.id)} className="rounded-lg bg-amber-500 px-4 py-2 text-xs font-black text-black disabled:opacity-40">3. Приготувати</button><button disabled={kitchenBusy} onClick={()=>kitchenAction('kitchen_sell_dish',recipe.id)} className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-bold disabled:opacity-40">Продати ({recipe.sell} LG)</button></div><div className="mt-3 text-xs text-slate-400">Собівартість: {recipe.cost} LG • Продаж: {recipe.sell} LG • Прибуток: +{recipe.sell-recipe.cost} LG</div></div></>})()}
+                </section>
+                <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5"><h2 className="text-lg font-bold">Мій інвентар та історія</h2><div className="mt-3 grid gap-3 sm:grid-cols-2"><div className="rounded-xl bg-black/30 p-3"><b className="text-sm">Інгредієнти</b><div className="mt-2 space-y-1 text-xs text-slate-300">{kitchenState.inventory.length?kitchenState.inventory.map(item=><div key={item.name} className="flex justify-between"><span>{item.name}</span><span>×{item.quantity}</span></div>):<p className="text-slate-500">Поки порожньо</p>}</div></div><div className="rounded-xl bg-black/30 p-3"><b className="text-sm">Готові страви</b><div className="mt-2 space-y-1 text-xs text-slate-300">{kitchenState.dishes.length?kitchenState.dishes.map(item=><div key={item.recipeId} className="flex justify-between"><span>{item.name}</span><span>×{item.quantity}</span></div>):<p className="text-slate-500">Поки немає</p>}</div></div></div><div className="mt-3 space-y-1 text-xs text-slate-400">{kitchenState.history.slice(0,10).map(item=><div key={item.id} className="flex flex-wrap justify-between gap-2 border-t border-white/5 py-2"><span>{item.description}</span><span>{item.delta>0?'+':''}{item.delta} LG</span></div>)}</div></section>
               </div>
+            )}
+
+            {activePage === 'minigames' && (
+              <div className="space-y-5"><section className="rounded-3xl border border-cyan-400/25 bg-gradient-to-r from-[#101a35] to-[#17233a] p-6"><div className="text-xs font-bold tracking-[0.25em] text-cyan-300">LUHANSK RP • PLAY & EARN</div><h1 className="mt-2 text-3xl font-black text-white">10 МІНІІГОР</h1><p className="mt-2 text-sm text-slate-300">Виконуй короткі завдання та отримуй LG. Кожну гру можна пройти один раз на 24 години.</p></section><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{MINI_GAMES.map(game=>{const last=currentUserProfile.miniGameClaims?.[game.id]||0;const locked=Date.now()-new Date(last).getTime()<86400000;return <button key={game.id} disabled={locked} onClick={()=>{setSelectedMiniGame(game);setMiniGameAnswer('');}} className="rounded-2xl border border-slate-800 bg-[#101522] p-5 text-left disabled:opacity-50"><div className="flex items-center justify-between"><b className="text-white">{game.name}</b><span className="text-xs font-black text-amber-300">+{game.reward} LG</span></div><p className="mt-2 text-xs text-slate-400">{game.desc}</p><p className="mt-3 text-[11px] text-slate-500">{locked?'Вже зіграно сьогодні':'Натисни, щоб почати'}</p></button>})}</div>{selectedMiniGame&&<section className="rounded-2xl border border-cyan-500/30 bg-[#101522] p-6 space-y-4"><div className="flex items-center justify-between gap-2"><h2 className="text-xl font-black text-white">{selectedMiniGame.name}</h2><button onClick={()=>setSelectedMiniGame(null)} className="rounded-lg bg-slate-700 px-3 py-1 text-xs">Закрити</button></div><p className="text-sm text-slate-200">{selectedMiniGame.question}</p><div className="grid grid-cols-1 sm:grid-cols-3 gap-2">{selectedMiniGame.options.map(option=><button key={option} onClick={()=>{if(option!==selectedMiniGame.answer){addToast('Не зовсім. Спробуй ще раз.','error');return;}const claims={...(currentUserProfile.miniGameClaims||{}),[selectedMiniGame.id]:new Date().toISOString()};const reward=selectedMiniGame.reward;updateUserRecord(currentUserProfile.uid,{miniGameClaims:claims,balanceLG:clampLg(currentUserProfile.balanceLG+reward)});setLgTransactions(prev=>[{id:`mini_${Date.now()}`,userId:currentUserProfile.uid,nickname:currentUserProfile.nickname,amount:reward,balanceAfter:clampLg(currentUserProfile.balanceLG+reward),reasonUa:`Мінігра: ${selectedMiniGame.name}`,reasonRu:`Мини-игра: ${selectedMiniGame.name}`,createdAt:new Date().toISOString()},...prev]);logAdmin(`Нагорода за мінігру: ${selectedMiniGame.name}`,`Награда за мини-игру: ${selectedMiniGame.name}`,currentUserProfile.nickname);addToast(`Правильно! +${reward} LG`,'success');setSelectedMiniGame(null);}} className="rounded-xl border border-slate-700 bg-black/20 px-4 py-3 text-sm font-bold text-white hover:border-cyan-400">{option}</button>)}</div></section>}</div>
             )}
 
             {activePage === 'bonuses' && (
@@ -3058,50 +3083,7 @@
                   className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
                 />
 
-                <div className="p-4 rounded-2xl bg-[#090d16] border border-dashed border-cyan-500/40 space-y-2">
-                  <label className="block text-xs font-bold text-cyan-300">{t.licenseApp.paymentProofLabel}</label>
-                  <input
-                    required
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (!file) return;
-                      if (file.size > 1500000) {
-                        addToast(
-                          lang === 'ua'
-                            ? 'Файл завеликий! Оберіть фото до 1.5 МБ.'
-                            : 'Файл слишком большой! Выберите фото до 1.5 МБ.',
-                          'error'
-                        );
-                        return;
-                      }
-                      const reader = new FileReader();
-                      reader.onload = () => {
-                        const res = typeof reader.result === 'string' ? reader.result : '';
-                        if (res.length > MAX_IMAGE_DATA_LENGTH) {
-                          addToast(
-                            lang === 'ua' ? 'Зображення перевищує ліміт розміру.' : 'Изображение превышает лимит размера.',
-                            'error'
-                          );
-                          return;
-                        }
-                        setLAppForm((p) => ({ ...p, paymentScreenshot: res }));
-                      };
-                      reader.readAsDataURL(file);
-                    }}
-                    className="block w-full text-xs text-slate-300"
-                  />
-                  {lAppForm.paymentScreenshot && (
-                    <img
-                      src={lAppForm.paymentScreenshot}
-                      alt="Payment"
-                      className="max-h-48 rounded-xl border border-slate-700 object-contain"
-                    />
-                  )}
-                </div>
-
-                <textarea
+                                <textarea
                   rows={2}
                   placeholder={t.licenseApp.f6}
                   value={lAppForm.extraInfo}
@@ -3357,7 +3339,8 @@
                         { id: 'factions', label: t.admin.tabs.factions },
                         { id: 'licenses', label: t.admin.tabs.licenses },
                         { id: 'content', label: t.admin.tabs.content },
-                        { id: 'logs', label: t.admin.tabs.logs }
+                        { id: 'logs', label: t.admin.tabs.logs },
+                        ...(isOwner ? [{ id: 'owner', label: 'ПАНЕЛЬ ВЛАСНИКА' }] : [])
                       ].map((tab) => (
                         <button
                           key={tab.id}
@@ -3494,6 +3477,19 @@
                                         <td className="py-2.5 px-3 text-xs">{u.role}</td>
                                         <td className="py-2.5 px-3 text-right">
                                           <div className="inline-flex items-center justify-end gap-2">
+                                            {isOwner && u.uid !== currentUserProfile.uid && (
+                                              <button
+                                                onClick={() => {
+                                                  const nextRole = u.role === 'ADMIN' || u.role === 'admin' ? 'player' : 'ADMIN';
+                                                  updateUserRecord(u.uid, { role: nextRole });
+                                                  logAdmin(`${nextRole === 'ADMIN' ? 'Призначив адміністратора' : 'Зняв адміністратора'}: ${u.nickname}`, `${nextRole === 'ADMIN' ? 'Назначил администратора' : 'Снял администратора'}: ${u.nickname}`, u.nickname);
+                                                  addToast(nextRole === 'ADMIN' ? 'Адміністратора призначено' : 'Права адміністратора знято', 'success');
+                                                }}
+                                                className={`px-3 py-1 rounded-lg text-white text-xs font-bold ${u.role === 'ADMIN' || u.role === 'admin' ? 'bg-orange-600' : 'bg-indigo-600'}`}
+                                              >
+                                                {u.role === 'ADMIN' || u.role === 'admin' ? 'Зняти адміна' : 'Зробити адміном'}
+                                              </button>
+                                            )}
                                             {banned && (
                                               <button
                                                 onClick={() => updateUserRecord(u.uid, { ban: null })}
@@ -3764,9 +3760,6 @@
                                 </div>
                                 {renderStatusBadge(a.status)}
                               </div>
-                              {a.paymentScreenshot && (
-                                <img src={a.paymentScreenshot} alt="Proof" className="max-h-48 rounded-xl border border-slate-700" />
-                              )}
                               <div className="flex gap-2 pt-2">
                                 <button
                                   onClick={() => {
@@ -3911,6 +3904,26 @@
                             Опублікувати
                           </button>
                         </form>
+                      </div>
+                    )}
+
+                    {adminTab === 'owner' && isOwner && (
+                      <div className="space-y-5">
+                        <div className="rounded-3xl border border-amber-400/30 bg-gradient-to-br from-[#251a08] via-[#151326] to-[#0b1425] p-6 sm:p-8">
+                          <div className="text-xs font-black tracking-[0.3em] text-amber-300">OWNER CONTROL CENTER</div>
+                          <h2 className="mt-2 text-3xl font-black text-white">Вітаємо, Lost</h2>
+                          <p className="mt-2 text-sm text-slate-300">Головне керування порталом: адміністрація, оголошення, доступність реєстрації та режим обслуговування.</p>
+                          <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">
+                            {[['Гравці', allUsers.length],['Адміністратори', allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').length],['Заявки', factionApps.length + licenseApps.length],['Новини', newsList.length]].map(([label,value]) => <div key={label} className="rounded-2xl border border-white/10 bg-black/25 p-4"><div className="text-xs text-slate-400">{label}</div><div className="mt-1 text-2xl font-black text-white">{value}</div></div>)}
+                          </div>
+                        </div>
+                        <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5 space-y-4">
+                          <h3 className="text-lg font-black text-white">Керування доступом і порталом</h3>
+                          <label className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3 text-sm"><span>Дозволити реєстрацію нових гравців</span><input type="checkbox" checked={portalSettings.registrationsOpen !== false} onChange={e => setPortalSettings(prev => ({...prev, registrationsOpen:e.target.checked}))}/></label>
+                          <label className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3 text-sm"><span>Режим технічного обслуговування</span><input type="checkbox" checked={!!portalSettings.maintenanceMode} onChange={e => setPortalSettings(prev => ({...prev, maintenanceMode:e.target.checked}))}/></label>
+                          <div className="space-y-2"><label className="text-xs font-bold text-slate-300">Головне оголошення порталу</label><textarea rows={3} value={ownerAnnouncementDraft} onChange={e => setOwnerAnnouncementDraft(e.target.value)} placeholder="Повідомлення для всіх гравців..." className="w-full rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white"/><button onClick={() => { const next = {...portalSettings, announcement:sanitizeText(ownerAnnouncementDraft,500)}; setPortalSettings(next); logAdmin('Оновив оголошення та налаштування порталу','Обновил объявление и настройки портала'); addToast('Налаштування порталу збережено','success'); }} className="rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-black text-black">Зберегти налаштування</button></div>
+                        </section>
+                        <section className="rounded-2xl border border-slate-800 bg-[#101522] p-5 space-y-3"><h3 className="text-lg font-black text-white">Адміністратори</h3>{allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').length ? allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').map(u => <div key={u.uid} className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3"><span className="font-bold text-white">{u.nickname}</span><button onClick={() => {updateUserRecord(u.uid,{role:'player'});logAdmin(`Зняв адміністратора: ${u.nickname}`,`Снял администратора: ${u.nickname}`,u.nickname);}} className="rounded-lg bg-rose-600 px-3 py-2 text-xs font-bold">Зняти права</button></div>) : <p className="text-sm text-slate-400">Адміністраторів поки немає. Призначити їх можна у вкладці «Користувачі».</p>}</section>
                       </div>
                     )}
 
