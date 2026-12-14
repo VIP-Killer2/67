@@ -83,6 +83,18 @@
       translate: 0 -1px;
       transition-duration: 70ms;
     }
+
+    /* Клавіатурний фокус і налаштування доступності для анімацій. */
+    button:not(:disabled):focus-visible {
+      outline: 2px solid rgba(103, 232, 249, 0.9);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      button:not(:disabled) {
+        transition-duration: 0.01ms;
+      }
+    }
   </style>
 </head>
 <body class="bg-[#07090e] text-slate-100 antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
