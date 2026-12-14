@@ -2,7 +2,9 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080d18" />
+  <meta name="description" content="LUHANSK RP — офіційний roleplay портал: кабінет гравця, новини, конкурси, магазин LG, кухня та мініігри." />
   <title>LUHANSK RP — Офіційний вебпортал</title>
   <!-- Tailwind CSS для стилізації та адаптивності -->
   <script src="https://cdn.tailwindcss.com">
@@ -99,6 +101,132 @@
       button:not(:disabled) {
         transition-duration: 0.01ms;
       }
+    }
+
+
+    /* LUHANSK RP — єдиний візуальний шар для всіх розділів порталу. */
+    :root {
+      color-scheme: dark;
+      --portal-accent: #38bdf8;
+      --portal-accent-2: #818cf8;
+      --portal-line: rgba(148, 163, 184, .16);
+      --portal-glass: rgba(12, 19, 33, .78);
+    }
+
+    html { scroll-behavior: smooth; scrollbar-color: #334155 #080d18; }
+    body {
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(37, 99, 235, .13), transparent 34rem),
+        radial-gradient(ellipse at 92% 18%, rgba(124, 58, 237, .10), transparent 30rem),
+        #07090e;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: .18;
+      background-image: radial-gradient(rgba(148,163,184,.22) .65px, transparent .65px);
+      background-size: 22px 22px;
+      mask-image: linear-gradient(to bottom, black, transparent 82%);
+    }
+    #root { position: relative; isolation: isolate; min-height: 100vh; }
+    ::selection { background: rgba(56,189,248,.32); color: #f8fafc; }
+    * { scrollbar-width: thin; }
+
+    header {
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(145%);
+      box-shadow: 0 12px 35px rgba(0,0,0,.18);
+    }
+    header nav button { white-space: nowrap; }
+    main { animation: portalPageIn .32s ease both; }
+    @keyframes portalPageIn {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    main section, main article, main form,
+    main [class*="rounded-2xl"], main [class*="rounded-3xl"] {
+      transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    main article:hover,
+    main section > [class*="grid"] > div:hover {
+      border-color: rgba(96,165,250,.34);
+    }
+    main input:not([type="checkbox"]):not([type="radio"]),
+    main textarea, main select,
+    input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+      accent-color: #38bdf8;
+      color-scheme: dark;
+      transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: rgba(56,189,248,.72) !important;
+      box-shadow: 0 0 0 3px rgba(56,189,248,.12);
+    }
+    input::placeholder, textarea::placeholder { color: #64748b; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:disabled { cursor: not-allowed; filter: saturate(.72); }
+    button:not(:disabled):focus-visible, a:focus-visible {
+      outline: 2px solid rgba(103,232,249,.95);
+      outline-offset: 3px;
+    }
+    img { color: #94a3b8; }
+
+    /* Чіткіші картки, без зміни їхнього вмісту або логіки. */
+    main .border-slate-800, main .border-slate-700,
+    main .border-white\/10, main .border-blue-500\/20 {
+      border-color: var(--portal-line);
+    }
+    main .shadow-2xl { box-shadow: 0 24px 70px rgba(0,0,0,.28); }
+    main .rounded-2xl, main .rounded-3xl { box-shadow: 0 8px 26px rgba(0,0,0,.12); }
+    main .rounded-2xl:hover, main .rounded-3xl:hover {
+      box-shadow: 0 12px 32px rgba(0,0,0,.2);
+    }
+
+    /* Текст і медіа на картках не виходять за межі екрана. */
+    main h1, main h2, main h3 { text-wrap: pretty; }
+    main p { overflow-wrap: anywhere; }
+    main img { border-radius: inherit; }
+    main table { width: 100%; border-collapse: collapse; }
+    main table th, main table td { overflow-wrap: anywhere; }
+
+    @media (max-width: 767px) {
+      main { padding-top: 1rem !important; padding-bottom: max(1.5rem, env(safe-area-inset-bottom)) !important; }
+      main .rounded-3xl { border-radius: 1.25rem; }
+      main .p-6 { padding: 1rem; }
+      main .sm\:p-12 { padding: 1.25rem; }
+      header { padding-top: env(safe-area-inset-top); }
+      header nav { max-width: 100%; }
+      button, input, select { touch-action: manipulation; }
+      main [class*="grid-cols-4"] { gap: .45rem; }
+    }
+    @media (min-width: 768px) {
+      main { padding-top: 2rem; padding-bottom: 3rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    /* Глибші тіні та об'єм для всіх основних поверхонь порталу */
+    main section, main article, main .rounded-2xl, main .rounded-3xl,
+    header, aside, [role="dialog"] {
+      box-shadow: 0 14px 34px rgba(0,0,0,.28), 0 3px 10px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.035);
+    }
+    main button:not(:disabled) { box-shadow: 0 5px 14px rgba(0,0,0,.22); }
+    main button:not(:disabled):hover { box-shadow: 0 12px 26px rgba(0,0,0,.34), 0 0 0 1px rgba(103,232,249,.12); }
+    input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 3px rgba(34,211,238,.14), 0 8px 20px rgba(0,0,0,.2); }
+    .daily-game-tile { box-shadow: 0 8px 18px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.05); }
+    @media (prefers-reduced-motion: no-preference) {
+      main section, main article { transition: box-shadow .2s ease, transform .2s ease; }
+      main section:hover { box-shadow: 0 18px 42px rgba(0,0,0,.34), 0 0 0 1px rgba(148,163,184,.07); }
     }
   </style>
 </head>
@@ -834,6 +962,42 @@
         {id:'general',name:'Вікторина',desc:'Коротке питання на загальні знання.',question:'Скільки хвилин у годині?',options:['30','60','100'],answer:'60',reward:20}
       ];
 
+      const dailyChallengeKey = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; })();
+      const dailyGames = useMemo(() => {
+        let seed = dailyChallengeKey.split('-').join('').split('').reduce((a, n) => a * 31 + Number(n), 17) >>> 0;
+        const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+        const shuffle = (items) => [...items].sort(() => rand() - 0.5);
+        const foods = ['🍕','🍔','🍓','🥕','🍇','🧀','🥑','🍋'];
+        const colors = ['cyan','violet','amber','emerald'];
+        const wordPool = ['LUHANSK','PORTAL','PLAYER','SERVER','GAMING'];
+        const word = wordPool[Math.floor(rand()*wordPool.length)];
+        const sequence = [1,2,3,4,5];
+        const ingredientOrder = shuffle(['🍅','🧀','🍄','🌶️']);
+        const targetEmoji = foods[Math.floor(rand()*foods.length)];
+        const oddEmoji = foods[Math.floor(rand()*foods.length)];
+        const commonEmoji = foods.find(x=>x!==oddEmoji);
+        const memoryValues = shuffle(['🍒','🍒','⭐','⭐','🎲','🎲','💎','💎']);
+        const countEmoji = foods[Math.floor(rand()*foods.length)];
+        const count = 4 + Math.floor(rand()*4);
+        const nums = shuffle([3,5,7,9,11,13,15,17]);
+        const targetSum = nums[0] + nums[1];
+        return [
+          {id:'sequence',type:'sequence',nameUa:'Числовий маршрут',nameRu:'Числовой маршрут',descUa:'Натискай числа від 1 до 5 по порядку.',descRu:'Нажимай числа от 1 до 5 по порядку.',reward:25,board:shuffle(sequence)},
+          {id:'memory',type:'memory',nameUa:'Пари пам’яті',nameRu:'Пары памяти',descUa:'Відкрий усі чотири однакові пари.',descRu:'Открой все четыре одинаковые пары.',reward:30,board:memoryValues},
+          {id:'ingredients',type:'ingredients',nameUa:'Збери страву',nameRu:'Собери блюдо',descUa:'Розклади інгредієнти у правильному порядку.',descRu:'Собери ингредиенты в правильном порядке.',reward:30,order:ingredientOrder,board:shuffle(ingredientOrder)},
+          {id:'target',type:'target',nameUa:'Точне попадання',nameRu:'Точное попадание',descUa:`Знайди плитку ${targetEmoji} серед інших.`,descRu:`Найди плитку ${targetEmoji} среди других.`,reward:20,target:targetEmoji,board:shuffle(Array.from({length:15},()=>foods[Math.floor(rand()*foods.length)]).concat(targetEmoji))},
+          {id:'odd',type:'odd',nameUa:'Знайди зайве',nameRu:'Найди лишнее',descUa:'Знайди єдиний предмет, що відрізняється.',descRu:'Найди единственный отличающийся предмет.',reward:20,odd:oddEmoji,board:shuffle([...Array(11).fill(commonEmoji),oddEmoji,...Array.from({length:4},()=>commonEmoji)])},
+          {id:'colors',type:'colors',nameUa:'Повтори кольори',nameRu:'Повтори цвета',descUa:'Повтори послідовність із чотирьох кольорів.',descRu:'Повтори последовательность из четырёх цветов.',reward:25,sequence:Array.from({length:4},()=>colors[Math.floor(rand()*colors.length)])},
+          {id:'word',type:'word',nameUa:'Склади слово',nameRu:'Собери слово',descUa:'Склади слово з перемішаних літер.',descRu:'Собери слово из перемешанных букв.',reward:25,word,letters:shuffle(word.split(''))},
+          {id:'sum',type:'sum',nameUa:'Математична пара',nameRu:'Математическая пара',descUa:'Вибери два числа, сума яких дорівнює цілі.',descRu:'Выбери два числа, сумма которых равна цели.',reward:25,board:nums,targetSum},
+          {id:'path',type:'path',nameUa:'Лабіринт чисел',nameRu:'Лабиринт чисел',descUa:'Пройди маршрут від 1 до 6.',descRu:'Пройди маршрут от 1 до 6.',reward:25,board:shuffle([1,2,3,4,5,6,7,8,9,10,11,12])},
+          {id:'count',type:'count',nameUa:'Порахуй предмети',nameRu:'Посчитай предметы',descUa:'Порахуй потрібні значки та вибери кількість.',descRu:'Посчитай нужные значки и выбери количество.',reward:20,target:countEmoji,count,board:Array.from({length:16},(_,i)=>i<count?countEmoji:(foods.filter(x=>x!==countEmoji)[Math.floor(rand()*(foods.length-1))])).sort(()=>rand()-.5)}
+        ];
+      }, [dailyChallengeKey]);
+      const [activeDailyGame, setActiveDailyGame] = useState(null);
+      const [dailyGameProgress, setDailyGameProgress] = useState({step:0,picked:[],matched:[]});
+      const [adminNoticeDraft, setAdminNoticeDraft] = useState('');
+
       const [selectedKitchenRecipe, setSelectedKitchenRecipe] = useState('pizza');
       const [kitchenBoard, setKitchenBoard] = useState([]);
       const [selectedKitchenIngredient, setSelectedKitchenIngredient] = useState('');
@@ -915,7 +1079,7 @@
       const [licenseApps, setLicenseApps] = useState(() => initialDb.licenseApps || []);
       const [lgTransactions, setLgTransactions] = useState(() => initialDb.lgTransactions || []);
       const [newsList, setNewsList] = useState(() =>
-        initialDb.newsList && initialDb.newsList.length > 0 ? initialDb.newsList : INITIAL_NEWS
+        Array.isArray(initialDb.newsList) ? initialDb.newsList : INITIAL_NEWS
       );
       const [helpList, setHelpList] = useState(() =>
         initialDb.helpList && initialDb.helpList.length > 0 ? initialDb.helpList : INITIAL_HELP
@@ -1013,11 +1177,22 @@
               if (Array.isArray(p.factionApps)) setFactionApps(p.factionApps);
               if (Array.isArray(p.licenseApps)) setLicenseApps(p.licenseApps);
               if (Array.isArray(p.lgTransactions)) setLgTransactions(p.lgTransactions);
-              if (Array.isArray(p.newsList) && p.newsList.length > 0) setNewsList(p.newsList);
+              if (Array.isArray(p.newsList)) setNewsList(p.newsList);
               if (Array.isArray(p.helpList) && p.helpList.length > 0) setHelpList(p.helpList);
               if (Array.isArray(p.forumTopics)) setForumTopics(p.forumTopics);
               if (Array.isArray(p.adminLogs)) setAdminLogs(p.adminLogs);
-              if (p.kitchenData && typeof p.kitchenData === 'object') setKitchenData(p.kitchenData);
+              // Не дозволяємо порожньому/старому cloud payload стерти локальний інвентар.
+              const localKitchen = localDb.kitchenData && typeof localDb.kitchenData === 'object' ? localDb.kitchenData : {};
+              const cloudKitchen = p.kitchenData && typeof p.kitchenData === 'object' ? p.kitchenData : {};
+              const mergedKitchen = { ...localKitchen, ...cloudKitchen };
+              Object.keys(localKitchen).forEach((uid) => {
+                const localEntry = localKitchen[uid];
+                const cloudEntry = cloudKitchen[uid];
+                const localHasItems = (localEntry?.inventory || []).some((item) => Number(item.quantity) > 0) || (localEntry?.dishes || []).some((item) => Number(item.quantity) > 0);
+                const cloudHasItems = (cloudEntry?.inventory || []).some((item) => Number(item.quantity) > 0) || (cloudEntry?.dishes || []).some((item) => Number(item.quantity) > 0);
+                if (localHasItems && !cloudHasItems) mergedKitchen[uid] = localEntry;
+              });
+              setKitchenData(mergedKitchen);
               if (p.portalSettings && typeof p.portalSettings === 'object') setPortalSettings(p.portalSettings);
               if (Array.isArray(p.customMiniGames)) setCustomMiniGames(p.customMiniGames);
 
@@ -1028,11 +1203,11 @@
                 factionApps: Array.isArray(p.factionApps) ? p.factionApps : [],
                 licenseApps: Array.isArray(p.licenseApps) ? p.licenseApps : [],
                 lgTransactions: Array.isArray(p.lgTransactions) ? p.lgTransactions : (Array.isArray(p.crTransactions) ? p.crTransactions : []),
-                newsList: Array.isArray(p.newsList) && p.newsList.length > 0 ? p.newsList : INITIAL_NEWS,
+                newsList: Array.isArray(p.newsList) ? p.newsList : (Array.isArray(localDb.newsList) ? localDb.newsList : INITIAL_NEWS),
                 helpList: Array.isArray(p.helpList) && p.helpList.length > 0 ? p.helpList : INITIAL_HELP,
                 forumTopics: Array.isArray(p.forumTopics) ? p.forumTopics : [],
                 adminLogs: Array.isArray(p.adminLogs) ? p.adminLogs : [],
-                kitchenData: p.kitchenData && typeof p.kitchenData === 'object' ? p.kitchenData : (localDb.kitchenData || {}),
+                kitchenData: mergedKitchen,
                 portalSettings: p.portalSettings && typeof p.portalSettings === 'object' ? p.portalSettings : (localDb.portalSettings || { announcement: '', maintenanceMode: false, registrationsOpen: true }),
                 customMiniGames: Array.isArray(p.customMiniGames) ? p.customMiniGames : (localDb.customMiniGames || [])
               });
@@ -1073,6 +1248,11 @@
           };
         }
 
+        // На першому рендері kitchenData ще може бути {}, хоча initialDb уже містить запаси.
+        // Не записуємо порожній стан поверх збереженого до завершення ініціалізації.
+        const kitchenDataForSave = Object.keys(kitchenData || {}).length > 0
+          ? kitchenData
+          : (initialDb.kitchenData || {});
         const nextSnapshot = {
           users: usersMap,
           shopItems,
@@ -1084,7 +1264,7 @@
           helpList,
           forumTopics,
           adminLogs,
-          kitchenData,
+          kitchenData: kitchenDataForSave,
           portalSettings,
           customMiniGames
         };
@@ -1201,7 +1381,8 @@
         titleUa: '',
         titleRu: '',
         bodyUa: '',
-        bodyRu: ''
+        bodyRu: '',
+        image: ''
       });
       const [banTargetNick, setBanTargetNick] = useState('');
       const [banReason, setBanReason] = useState('');
@@ -1260,6 +1441,70 @@
             return next;
           })
         );
+      };
+
+      const handleDailyGameTap = (game, value) => {
+        if (!game || !currentUserProfile) return;
+        const progress = dailyGameProgress;
+        const win = () => {
+          claimInteractiveGameReward(`daily_${dailyChallengeKey}_${game.id}`, game.reward, lang === 'ua' ? game.nameUa : game.nameRu);
+          setActiveDailyGame(null);
+          setDailyGameProgress({step:0,picked:[],matched:[]});
+        };
+        const miss = () => addToast(lang === 'ua' ? 'Не так! Спробуй ще раз.' : 'Не так! Попробуй ещё раз.', 'error');
+        if (game.type === 'sequence' || game.type === 'path') {
+          const needed = progress.step + 1;
+          if (Number(value) !== needed) { setDailyGameProgress({step:0,picked:[],matched:[]}); miss(); return; }
+          if (needed === (game.type === 'sequence' ? 5 : 6)) { win(); return; }
+          setDailyGameProgress(p=>({...p,step:p.step+1})); return;
+        }
+        if (game.type === 'ingredients') {
+          if (value !== game.order[progress.step]) { setDailyGameProgress({step:0,picked:[],matched:[]}); miss(); return; }
+          if (progress.step + 1 === game.order.length) { win(); return; }
+          setDailyGameProgress(p=>({...p,step:p.step+1})); return;
+        }
+        if (game.type === 'target' || game.type === 'odd') {
+          const correct = game.type === 'target' ? value === game.target : value === game.odd;
+          if (correct) win(); else miss();
+          return;
+        }
+        if (game.type === 'colors') {
+          if (value !== game.sequence[progress.step]) { setDailyGameProgress({step:0,picked:[],matched:[]}); miss(); return; }
+          if (progress.step + 1 === game.sequence.length) { win(); return; }
+          setDailyGameProgress(p=>({...p,step:p.step+1})); return;
+        }
+        if (game.type === 'word') {
+          const expected = game.word[progress.step];
+          if (game.letters[value] !== expected) { setDailyGameProgress({step:0,picked:[],matched:[]}); miss(); return; }
+          if (progress.step + 1 === game.word.length) { win(); return; }
+          setDailyGameProgress(p=>({...p,step:p.step+1,picked:[...p.picked,value]})); return;
+        }
+        if (game.type === 'sum') {
+          if (progress.picked.includes(value)) return;
+          const picked = [...progress.picked, value];
+          if (picked.length < 2) { setDailyGameProgress(p=>({...p,picked})); return; }
+          const total = game.board[picked[0]] + game.board[picked[1]];
+          if (total === game.targetSum) { win(); return; }
+          setDailyGameProgress({step:0,picked:[],matched:[]}); miss(); return;
+        }
+        if (game.type === 'memory') {
+          if (progress.matched.includes(value) || progress.picked.includes(value)) return;
+          const picked = [...progress.picked, value];
+          if (picked.length < 2) { setDailyGameProgress(p=>({...p,picked})); return; }
+          const [a,b] = picked;
+          if (game.board[a] === game.board[b]) {
+            const matched = [...progress.matched,a,b];
+            if (matched.length === game.board.length) { win(); return; }
+            setDailyGameProgress({step:0,picked:[],matched});
+          } else {
+            setDailyGameProgress({step:0,picked:[],matched:progress.matched});
+            miss();
+          }
+          return;
+        }
+        if (game.type === 'count') {
+          if (Number(value) === game.count) win(); else miss();
+        }
       };
 
       const claimInteractiveGameReward = (gameId, reward, label) => {
@@ -1369,9 +1614,14 @@
           const nextState = {
             inventory: inventory.filter((entry) => entry.quantity > 0),
             dishes: dishes.filter((entry) => entry.quantity > 0),
-            history: [{ id: `k_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, action, recipeId, description, delta, createdAt: now }, ...history].slice(0, 100)
+            history: [{ id: `k_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, action, recipeId, description, delta, createdAt: now }, ...history].slice(0, 100),
+            updatedAt: now
           };
-          setKitchenData((prev) => ({ ...prev, [uid]: nextState }));
+          // Записуємо інвентар одразу, не чекаючи React useEffect або хмарної синхронізації.
+          const latestDb = readDb();
+          const nextKitchenData = { ...(latestDb.kitchenData || {}), ...kitchenData, [uid]: nextState };
+          setKitchenData(nextKitchenData);
+          writeDb({ ...latestDb, kitchenData: nextKitchenData });
           if (delta !== 0) {
             updateUserRecord(uid, (user) => ({ ...user, balanceLG: clampLg(user.balanceLG + delta) }));
             setLgTransactions((prev) => [{ id: `lg_k_${Date.now()}`, uid, nickname: currentUserProfile.nickname, amount: Math.abs(delta), type: delta > 0 ? 'add' : 'remove', reason: description, createdAt: now }, ...prev]);
@@ -2365,17 +2615,18 @@
 
             {activePage === 'kitchen' && (
               <div className="space-y-6">
-                <section className="relative overflow-hidden rounded-3xl border border-amber-400/25 bg-gradient-to-br from-[#25172b] via-[#172238] to-[#102b32] p-6 sm:p-8">
+                <section className="relative overflow-hidden rounded-[2rem] border border-amber-300/25 bg-gradient-to-br from-[#302039] via-[#17283d] to-[#0d3335] p-6 shadow-[0_20px_70px_rgba(8,145,178,0.10)] sm:p-8">
                   <div className="pointer-events-none absolute -right-8 -top-10 text-[150px] opacity-[0.08]">🍳</div>
                   <div className="relative">
                     <div className="text-xs font-bold tracking-[0.25em] text-amber-300">LUHANSK RP • {lang === 'ua' ? 'КУЛІНАРНА МАЙСТЕРНЯ' : 'КУЛИНАРНАЯ МАСТЕРСКАЯ'}</div>
                     <h1 className="mt-2 text-3xl sm:text-4xl font-black text-white">🍳 {lang === 'ua' ? 'КУХНЯ' : 'КУХНЯ'}</h1>
                     <p className="mt-2 max-w-2xl text-sm text-slate-300">{lang === 'ua' ? 'Обирай страву, купуй продукти та перетягуй їх на кухонну дошку. На телефоні можна просто натиснути на продукт, а потім на клітинку.' : 'Выбирай блюдо, покупай продукты и перетаскивай их на кухонную доску. На телефоне можно просто нажать на продукт, а затем на ячейку.'}</p>
-                    <div className="mt-4 flex flex-wrap items-center gap-3">
-                      <span className="rounded-xl border border-amber-300/20 bg-black/25 px-4 py-2 text-sm font-bold text-amber-100">{lang === 'ua' ? 'Баланс' : 'Баланс'}: {clampLg(currentUserProfile.balanceLG)} LG</span>
-                      <span className="rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-sm text-slate-200">{lang === 'ua' ? 'Інгредієнтів' : 'Ингредиентов'}: {kitchenState.inventory.reduce((sum, item) => sum + item.quantity, 0)}</span>
-                      <button onClick={refreshKitchen} className="rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold text-white">{lang === 'ua' ? 'Оновити інвентар' : 'Обновить инвентарь'}</button>
+                    <div className="mt-5 flex flex-wrap items-center gap-3">
+                      <span className="rounded-2xl border border-amber-200/20 bg-black/30 px-4 py-3 text-sm font-bold text-amber-100 shadow-inner">{lang === 'ua' ? 'Баланс' : 'Баланс'}: {clampLg(currentUserProfile.balanceLG)} LG</span>
+                      <span className="rounded-2xl border border-cyan-200/15 bg-black/25 px-4 py-3 text-sm text-cyan-100 shadow-inner">{lang === 'ua' ? 'Інгредієнтів' : 'Ингредиентов'}: {kitchenState.inventory.reduce((sum, item) => sum + item.quantity, 0)}</span>
+                      <button onClick={refreshKitchen} className="rounded-2xl border border-cyan-300/20 bg-cyan-500/20 px-4 py-3 text-sm font-bold text-cyan-100 transition hover:bg-cyan-500/30">{lang === 'ua' ? 'Оновити інвентар' : 'Обновить инвентарь'}</button>
                     </div>
+                    <p className="mt-3 text-[11px] font-medium text-emerald-200/80">● {lang === 'ua' ? 'Інвентар зберігається автоматично після кожної дії.' : 'Инвентарь сохраняется автоматически после каждого действия.'}</p>
                   </div>
                 </section>
 
@@ -2474,7 +2725,7 @@
                           {kitchenState.inventory.filter(x => x.quantity > 0).map(item => {
                             const onBoard = kitchenBoard.filter(x => x === item.name).length;
                             const available = Math.max(0, item.quantity - onBoard);
-                            return <button key={item.name} draggable={available > 0} onDragStart={e => {if(available <= 0){e.preventDefault();return;}e.dataTransfer.setData('text/plain',item.name);setSelectedKitchenIngredient(item.name);}} onClick={() => setSelectedKitchenIngredient(item.name)} disabled={available <= 0} className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition-all disabled:cursor-not-allowed disabled:opacity-35 ${selectedKitchenIngredient === item.name ? 'border-cyan-300 bg-cyan-500/20 text-white ring-2 ring-cyan-400/20' : 'border-slate-600 bg-slate-800/70 text-slate-200 hover:border-cyan-400'}`}>
+                            return <button key={item.name} draggable={available > 0} onDragStart={e => {if(available <= 0){e.preventDefault();return;}e.dataTransfer.setData('text/plain',item.name);setSelectedKitchenIngredient(item.name);}} onClick={() => setSelectedKitchenIngredient(item.name)} disabled={available <= 0} className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition-all disabled:cursor-not-allowed disabled:opacity-35 ${selectedKitchenIngredient === item.name ? 'border-cyan-300 bg-gradient-to-r from-cyan-500/25 to-blue-500/20 text-white ring-2 ring-cyan-400/20 shadow-lg shadow-cyan-950/30' : 'border-slate-600/80 bg-gradient-to-br from-slate-800/90 to-slate-900/80 text-slate-200 hover:-translate-y-0.5 hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-950/20'}`}>
                               <span className="text-lg">{ingredientEmoji(item.name)}</span><span>{ingredientName(item.name)}</span><span className="rounded-md bg-black/30 px-1.5 py-0.5 text-cyan-200">×{available}</span>
                             </button>;
                           })}
@@ -2523,6 +2774,26 @@
 <h1 className="mt-2 text-3xl font-black text-white">{lang==='ua'?'МІНІІГРИ':'МИНИ-ИГРЫ'}</h1>
 <p className="mt-2 text-sm text-slate-300">{lang==='ua'?'Грай, виконуй завдання та отримуй LG. Нагорода за кожну гру доступна раз на 24 години.':'Играй, выполняй задания и получай LG. Награда за каждую игру доступна раз в 24 часа.'}</p>
 </section>
+                <section className="rounded-3xl border border-cyan-400/25 bg-gradient-to-br from-[#101827] via-[#11172a] to-[#201436] p-5 sm:p-6 space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div><div className="text-[10px] font-black tracking-[.25em] text-cyan-300">DAILY ARCADE • {dailyChallengeKey}</div><h2 className="mt-1 text-xl sm:text-2xl font-black text-white">{lang==='ua'?'10 ручних щоденних мініігор':'10 ручных ежедневных мини-игр'}</h2><p className="mt-1 text-xs text-slate-400">{lang==='ua'?'Завдання оновлюються щодня. Кожну гру можна пройти один раз за 24 години.':'Задания обновляются каждый день. Каждую игру можно пройти один раз за 24 часа.'}</p></div>
+                    <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-2 text-xs font-black text-amber-200">10 × LG</span>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">{dailyGames.map(game=>{const claimId=`daily_${dailyChallengeKey}_${game.id}`;const last=currentUserProfile.miniGameClaims?.[claimId];const locked=last&&Date.now()-new Date(last).getTime()<86400000;return <button key={game.id} disabled={!!locked} onClick={()=>{setActiveDailyGame(game);setDailyGameProgress({step:0,picked:[],matched:[]});}} className="daily-game-tile rounded-2xl border border-white/10 bg-[#080e1b]/80 p-4 text-left disabled:opacity-50"><div className="flex items-center justify-between gap-2"><b className="text-sm text-white">{lang==='ua'?game.nameUa:game.nameRu}</b><span className="text-xs font-black text-amber-300">+{game.reward} LG</span></div><p className="mt-2 text-xs leading-relaxed text-slate-400">{lang==='ua'?game.descUa:game.descRu}</p><div className="mt-3 text-[10px] font-bold uppercase tracking-wider text-cyan-300">{locked?(lang==='ua'?'Нагороду отримано':'Награда получена'):(lang==='ua'?'Грати зараз':'Играть сейчас')}</div></button>})}</div>
+                </section>
+                {activeDailyGame && <section className="rounded-3xl border border-cyan-300/30 bg-[#0b1220] p-5 sm:p-6 space-y-4 shadow-2xl shadow-cyan-950/30">
+                  <div className="flex flex-wrap items-center justify-between gap-2"><div><div className="text-[10px] font-black tracking-[.2em] text-cyan-300">DAILY CHALLENGE</div><h3 className="text-xl font-black text-white">{lang==='ua'?activeDailyGame.nameUa:activeDailyGame.nameRu}</h3></div><button onClick={()=>setActiveDailyGame(null)} className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold text-slate-200">{lang==='ua'?'Закрити':'Закрыть'}</button></div>
+                  <p className="text-sm text-slate-300">{lang==='ua'?activeDailyGame.descUa:activeDailyGame.descRu}</p>
+                  {activeDailyGame.type==='sequence' && <><p className="text-xs text-cyan-200">{lang==='ua'?`Наступне число: ${dailyGameProgress.step+1}`:`Следующее число: ${dailyGameProgress.step+1}`}</p><div className="grid grid-cols-5 gap-2">{activeDailyGame.board.map((n,i)=><button key={i} onClick={()=>handleDailyGameTap(activeDailyGame,n)} className="daily-game-tile rounded-xl border border-cyan-400/20 bg-slate-900 py-4 text-lg font-black text-white">{n}</button>)}</div></>}
+                  {activeDailyGame.type==='path' && <><p className="text-xs text-cyan-200">{lang==='ua'?`Наступна точка: ${dailyGameProgress.step+1} / 6`:`Следующая точка: ${dailyGameProgress.step+1} / 6`}</p><div className="grid grid-cols-4 gap-2">{activeDailyGame.board.map((n,i)=><button key={i} onClick={()=>handleDailyGameTap(activeDailyGame,n)} className="daily-game-tile rounded-xl border border-violet-400/20 bg-slate-900 py-4 font-black text-white">{n}</button>)}</div></>}
+                  {activeDailyGame.type==='ingredients' && <><p className="text-xs text-cyan-200">{lang==='ua'?`Крок ${dailyGameProgress.step+1} з 4`:`Шаг ${dailyGameProgress.step+1} из 4`}</p><p className="text-xs text-slate-400">{lang==='ua'?'Порядок рецепта: ':'Порядок рецепта: '}{activeDailyGame.order.join(' → ')}</p><div className="grid grid-cols-2 sm:grid-cols-4 gap-2">{activeDailyGame.board.map((item,i)=><button key={i} onClick={()=>handleDailyGameTap(activeDailyGame,item)} className="daily-game-tile rounded-xl border border-emerald-400/20 bg-slate-900 py-5 text-2xl">{item}</button>)}</div></>}
+                  {(activeDailyGame.type==='target'||activeDailyGame.type==='odd') && <div className="grid grid-cols-4 gap-2">{activeDailyGame.board.map((item,i)=><button key={i} onClick={()=>handleDailyGameTap(activeDailyGame,item)} className="daily-game-tile rounded-xl border border-white/10 bg-slate-900 py-4 text-2xl">{item}</button>)}</div>}
+                  {activeDailyGame.type==='colors' && <><p className="text-xs text-cyan-200">{lang==='ua'?`Повтори ${dailyGameProgress.step+1} / 4`:`Повтори ${dailyGameProgress.step+1} / 4`}</p><div className="flex flex-wrap gap-2">{activeDailyGame.sequence.map((c,i)=><span key={i} className={`rounded-lg px-3 py-2 text-xs font-black ${c==='cyan'?'bg-cyan-400/20 text-cyan-200':c==='violet'?'bg-violet-400/20 text-violet-200':c==='amber'?'bg-amber-400/20 text-amber-200':'bg-emerald-400/20 text-emerald-200'}`}>{i+1}</span>)}</div><div className="grid grid-cols-4 gap-2">{['cyan','violet','amber','emerald'].map(c=><button key={c} onClick={()=>handleDailyGameTap(activeDailyGame,c)} className={`rounded-xl py-8 ${c==='cyan'?'bg-cyan-500':c==='violet'?'bg-violet-500':c==='amber'?'bg-amber-500':'bg-emerald-500'}`}/>)}</div></>}
+                  {activeDailyGame.type==='word' && <><p className="text-xs text-cyan-200">{lang==='ua'?`Літера ${dailyGameProgress.step+1} з ${activeDailyGame.word.length}`:`Буква ${dailyGameProgress.step+1} из ${activeDailyGame.word.length}`}</p><p className="text-xs text-slate-400">{lang==='ua'?'Склади слово: ':'Собери слово: '}{activeDailyGame.word}</p><div className="flex flex-wrap gap-2">{activeDailyGame.letters.map((letter,i)=><button key={i} disabled={dailyGameProgress.picked.includes(i)} onClick={()=>handleDailyGameTap(activeDailyGame,i)} className="daily-game-tile rounded-xl border border-cyan-400/20 bg-slate-900 px-4 py-4 text-lg font-black text-white disabled:opacity-30">{letter}</button>)}</div></>}
+                  {activeDailyGame.type==='sum' && <><p className="text-sm font-bold text-amber-200">{lang==='ua'?'Знайди суму:':'Найди сумму:'} {activeDailyGame.targetSum}</p><div className="grid grid-cols-4 gap-2">{activeDailyGame.board.map((n,i)=><button key={i} onClick={()=>handleDailyGameTap(activeDailyGame,i)} className={`daily-game-tile rounded-xl border py-4 font-black ${dailyGameProgress.picked.includes(i)?'border-amber-300 bg-amber-400/20 text-amber-100':'border-white/10 bg-slate-900 text-white'}`}>{n}</button>)}</div></>}
+                  {activeDailyGame.type==='memory' && <div className="grid grid-cols-4 gap-2">{activeDailyGame.board.map((item,i)=><button key={i} onClick={()=>handleDailyGameTap(activeDailyGame,i)} className="daily-game-tile rounded-xl border border-fuchsia-400/20 bg-slate-900 py-5 text-2xl">{dailyGameProgress.matched.includes(i)||dailyGameProgress.picked.includes(i)?item:'❔'}</button>)}</div>}
+                  {activeDailyGame.type==='count' && <><p className="text-sm text-slate-200">{lang==='ua'?`Скільки значків ${activeDailyGame.target} на полі?`:`Сколько значков ${activeDailyGame.target} на поле?`}</p><div className="grid grid-cols-4 gap-2">{activeDailyGame.board.map((item,i)=><div key={i} className="rounded-xl bg-slate-900 py-3 text-center text-xl">{item}</div>)}</div><div className="flex flex-wrap gap-2">{[2,3,4,5,6,7,8,9].map(n=><button key={n} onClick={()=>handleDailyGameTap(activeDailyGame,n)} className="rounded-xl border border-cyan-400/20 bg-slate-800 px-4 py-3 font-black text-white">{n}</button>)}</div></>}
+                </section>}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">{MINI_GAMES.map(game=>{const last=currentUserProfile.miniGameClaims?.[game.id]||0;const locked=Date.now()-new Date(last).getTime()<86400000;return <button key={game.id} disabled={locked} onClick={()=>{setSelectedMiniGame(game);setMiniGameAnswer('');}} className="rounded-2xl border border-slate-800 bg-[#101522] p-5 text-left disabled:opacity-50">
 <div className="flex items-center justify-between">
 <b className="text-white">{lang==='ua'?game.name:MINI_GAME_RU[game.id].name}</b>
@@ -3476,15 +3747,14 @@
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {newsList.filter((n) => n.postType !== 'contest').map((n) => (
-                    <article key={n.id} className="p-6 rounded-2xl bg-[#101522] border border-slate-800 space-y-2">
-                      <div className="flex justify-between text-xs">
-                        <span className="px-2 py-0.5 rounded bg-blue-500/20 text-cyan-300 font-bold">
-                          {lang === 'ua' ? n.tagUa : n.tagRu}
-                        </span>
-                        <span className="text-slate-400">{n.date}</span>
+                    <article key={n.id} className="overflow-hidden rounded-2xl bg-[#101522] border border-slate-800 shadow-lg shadow-black/20">
+                      {n.image && <img src={n.image} alt={lang === 'ua' ? n.titleUa : n.titleRu} loading="lazy" className="w-full max-h-72 object-cover"/>}
+                      <div className="p-6 space-y-3">
+                        <div className="flex justify-between text-xs"><span className="px-2 py-1 rounded-full bg-blue-500/20 text-cyan-300 font-bold">{lang === 'ua' ? n.tagUa : n.tagRu}</span><span className="text-slate-400">{n.date}</span></div>
+                        <h3 className="text-lg font-bold text-white">{lang === 'ua' ? n.titleUa : n.titleRu}</h3>
+                        <p className="text-sm text-slate-300 whitespace-pre-wrap">{lang === 'ua' ? n.bodyUa : n.bodyRu}</p>
+                        {isAdmin && <button onClick={() => { if (!window.confirm(lang === 'ua' ? 'Видалити цю новину?' : 'Удалить эту новость?')) return; setNewsList(prev => prev.filter(item => item.id !== n.id)); logAdmin('Видалив новину: ' + (n.titleUa || n.titleRu), 'Удалил новость: ' + (n.titleRu || n.titleUa)); addToast(lang === 'ua' ? 'Новину видалено.' : 'Новость удалена.', 'success'); }} className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-500/20">{lang === 'ua' ? 'Видалити новину' : 'Удалить новость'}</button>}
                       </div>
-                      <h3 className="text-lg font-bold text-white">{lang === 'ua' ? n.titleUa : n.titleRu}</h3>
-                      <p className="text-sm text-slate-300">{lang === 'ua' ? n.bodyUa : n.bodyRu}</p>
                     </article>
                   ))}
                 </div>
@@ -3499,10 +3769,14 @@
                 </section>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {newsList.filter((n) => n.postType === 'contest').map((n) => (
-                    <article key={n.id} className="p-6 rounded-2xl bg-[#101522] border border-amber-500/20 space-y-2">
-                      <div className="flex justify-between text-xs"><span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">{lang === 'ua' ? (n.tagUa || 'КОНКУРС') : (n.tagRu || 'КОНКУРС')}</span><span className="text-slate-400">{n.date}</span></div>
-                      <h3 className="text-lg font-bold text-white">{lang === 'ua' ? n.titleUa : n.titleRu}</h3>
-                      <p className="text-sm text-slate-300 whitespace-pre-wrap">{lang === 'ua' ? n.bodyUa : n.bodyRu}</p>
+                    <article key={n.id} className="overflow-hidden rounded-2xl bg-[#101522] border border-amber-500/25 shadow-lg shadow-black/20">
+                      {n.image && <img src={n.image} alt={lang === 'ua' ? n.titleUa : n.titleRu} loading="lazy" className="w-full max-h-72 object-cover"/>}
+                      <div className="p-6 space-y-3">
+                        <div className="flex justify-between text-xs"><span className="px-2 py-1 rounded-full bg-amber-500/20 text-amber-300 font-bold">{lang === 'ua' ? (n.tagUa || 'КОНКУРС') : (n.tagRu || 'КОНКУРС')}</span><span className="text-slate-400">{n.date}</span></div>
+                        <h3 className="text-lg font-bold text-white">{lang === 'ua' ? n.titleUa : n.titleRu}</h3>
+                        <p className="text-sm text-slate-300 whitespace-pre-wrap">{lang === 'ua' ? n.bodyUa : n.bodyRu}</p>
+                        {isAdmin && <button onClick={() => { if (!window.confirm(lang === 'ua' ? 'Видалити цей конкурс?' : 'Удалить этот конкурс?')) return; setNewsList(prev => prev.filter(item => item.id !== n.id)); logAdmin('Видалив конкурс: ' + (n.titleUa || n.titleRu), 'Удалил конкурс: ' + (n.titleRu || n.titleUa)); addToast(lang === 'ua' ? 'Конкурс видалено.' : 'Конкурс удалён.', 'success'); }} className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-xs font-bold text-rose-300 hover:bg-rose-500/20">{lang === 'ua' ? 'Видалити конкурс' : 'Удалить конкурс'}</button>}
+                      </div>
                     </article>
                   ))}
                   {newsList.filter((n) => n.postType === 'contest').length === 0 && <p className="text-slate-400">{lang === 'ua' ? 'Поки що конкурсів немає.' : 'Пока конкурсов нет.'}</p>}
@@ -3526,6 +3800,7 @@
 
                     <div className="flex flex-wrap gap-2">
                       {[
+                        { id: 'dashboard', label: lang === 'ua' ? 'Огляд' : 'Обзор' },
                         { id: 'users', label: t.admin.tabs.users },
                         { id: 'cr', label: t.admin.tabs.cr },
                         { id: 'shop', label: t.admin.tabs.shop },
@@ -3549,6 +3824,19 @@
                         </button>
                       ))}
                     </div>
+
+                    {adminTab === 'dashboard' && (
+                      <div className="space-y-5">
+                        <section className="rounded-3xl border border-cyan-400/25 bg-gradient-to-br from-[#101c32] to-[#19132c] p-5 sm:p-6 shadow-2xl shadow-cyan-950/30">
+                          <div className="text-[10px] font-black tracking-[.25em] text-cyan-300">LUHANSK RP • ADMIN CENTER</div>
+                          <h2 className="mt-2 text-2xl font-black text-white">{lang==='ua'?'Центр керування':'Центр управления'}</h2>
+                          <p className="mt-1 text-sm text-slate-400">{lang==='ua'?'Швидкий огляд активності та інструменти адміністрації.':'Быстрый обзор активности и инструменты администрации.'}</p>
+                          <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">{[[lang==='ua'?'Гравці':'Игроки',allUsers.length,'👥'],[lang==='ua'?'Заявки':'Заявки',factionApps.length+licenseApps.length,'📨'],[lang==='ua'?'Публікації':'Публикации',newsList.length,'📰'],[lang==='ua'?'Записи журналу':'Записи журнала',adminLogs.length,'📋']].map(([label,value,icon])=><div key={label} className="rounded-2xl border border-white/10 bg-black/25 p-4 shadow-lg"><div className="text-xl">{icon}</div><div className="mt-2 text-2xl font-black text-white">{value}</div><div className="text-xs text-slate-400">{label}</div></div>)}</div>
+                        </section>
+                        <section className="rounded-2xl border border-slate-700/70 bg-[#101522] p-5 space-y-3"><h3 className="font-black text-white">{lang==='ua'?'Швидкі інструменти':'Быстрые инструменты'}</h3><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">{[{id:'users',label:lang==='ua'?'Керування гравцями':'Управление игроками',icon:'👤'},{id:'factions',label:lang==='ua'?'Заявки фракцій':'Заявки фракций',icon:'📨'},{id:'licenses',label:lang==='ua'?'Ліцензії':'Лицензии',icon:'🪪'},{id:'content',label:lang==='ua'?'Новини та конкурси':'Новости и конкурсы',icon:'📰'},{id:'logs',label:lang==='ua'?'Журнал дій':'Журнал действий',icon:'📜'},...(isOwner?[{id:'owner',label:lang==='ua'?'Права адміністраторів':'Права администраторов',icon:'🛡️'},{id:'minigame_builder',label:lang==='ua'?'Конструктор мініігор':'Конструктор мини-игр',icon:'🎮'}]:[])] .map(item=><button key={item.id} onClick={()=>setAdminTab(item.id)} className="rounded-xl border border-white/10 bg-black/20 p-4 text-left font-bold text-slate-200 hover:border-cyan-400/40"><span className="mr-2">{item.icon}</span>{item.label}<span className="float-right text-cyan-300">→</span></button>)}</div></section>
+                        {isAdmin && <section className="rounded-2xl border border-slate-700/70 bg-[#101522] p-5 space-y-3"><h3 className="font-black text-white">{lang==='ua'?'Нотатка адміністратора':'Заметка администратора'}</h3><textarea value={adminNoticeDraft} onChange={e=>setAdminNoticeDraft(e.target.value)} rows={3} placeholder={lang==='ua'?'Особиста нотатка для поточної сесії...':'Личная заметка для текущей сессии...'} className="w-full rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white"/><p className="text-xs text-slate-500">{lang==='ua'?'Нотатка не публікується гравцям і не зберігається після виходу.':'Заметка не публикуется игрокам и не сохраняется после выхода.'}</p></section>}
+                      </div>
+                    )}
 
                     {adminTab === 'users' && (
                       <div className="space-y-6">
@@ -4055,12 +4343,13 @@
                                 titleUa: sanitizeText(newNewsForm.titleUa, 140),
                                 titleRu: sanitizeText(newNewsForm.titleRu, 140),
                                 bodyUa: sanitizeText(newNewsForm.bodyUa, 1000),
-                                bodyRu: sanitizeText(newNewsForm.bodyRu, 1000)
+                                bodyRu: sanitizeText(newNewsForm.bodyRu, 1000),
+                                image: String(newNewsForm.image || '')
                               },
                               ...prev
                             ]);
-                            setNewNewsForm({ ...newNewsForm, titleUa: '', titleRu: '', bodyUa: '', bodyRu: '' });
-                            addToast('Новину додано!', 'success');
+                            setNewNewsForm({ ...newNewsForm, titleUa: '', titleRu: '', bodyUa: '', bodyRu: '', image: '' });
+                            addToast(lang === 'ua' ? 'Публікацію додано!' : 'Публикация добавлена!', 'success');
                           }}
                           className="p-6 rounded-2xl bg-[#101522] border border-slate-800 space-y-3"
                         >
@@ -4096,8 +4385,44 @@
                             onChange={(e) => setNewNewsForm({ ...newNewsForm, bodyRu: e.target.value })}
                             className="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-xs text-white"
                           />
+                          <div className="rounded-2xl border border-dashed border-cyan-500/40 bg-cyan-500/5 p-4 space-y-3">
+                            <div className="flex items-center justify-between gap-3">
+                              <div>
+                                <p className="text-sm font-bold text-white">{lang === 'ua' ? 'Фото до публікації' : 'Фото к публикации'}</p>
+                                <p className="text-[11px] text-slate-400">{lang === 'ua' ? 'Зображення автоматично стискається для збереження.' : 'Изображение автоматически сжимается для сохранения.'}</p>
+                              </div>
+                              <span className="text-cyan-300 text-xs">{newNewsForm.image ? (lang === 'ua' ? 'Фото додано' : 'Фото добавлено') : (lang === 'ua' ? 'Необов’язково' : 'Необязательно')}</span>
+                            </div>
+                            <input type="file" accept="image/*" onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (!file) return;
+                              if (!file.type.startsWith('image/')) { addToast(lang === 'ua' ? 'Оберіть файл зображення.' : 'Выберите файл изображения.', 'error'); e.target.value = ''; return; }
+                              const reader = new FileReader();
+                              reader.onload = () => {
+                                const img = new Image();
+                                img.onload = () => {
+                                  const maxSide = 960;
+                                  const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                                  const canvas = document.createElement('canvas');
+                                  canvas.width = Math.max(1, Math.round(img.width * scale));
+                                  canvas.height = Math.max(1, Math.round(img.height * scale));
+                                  const ctx = canvas.getContext('2d');
+                                  if (!ctx) { addToast(lang === 'ua' ? 'Не вдалося обробити фото.' : 'Не удалось обработать фото.', 'error'); return; }
+                                  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                                  const compressed = canvas.toDataURL('image/jpeg', 0.58);
+                                  if (compressed.length > 360000) { addToast(lang === 'ua' ? 'Фото завелике. Оберіть інше зображення.' : 'Фото слишком большое. Выберите другое изображение.', 'error'); return; }
+                                  setNewNewsForm((prev) => ({ ...prev, image: compressed }));
+                                };
+                                img.onerror = () => addToast(lang === 'ua' ? 'Не вдалося відкрити фото.' : 'Не удалось открыть фото.', 'error');
+                                img.src = String(reader.result || '');
+                              };
+                              reader.onerror = () => addToast(lang === 'ua' ? 'Помилка читання фото.' : 'Ошибка чтения фото.', 'error');
+                              reader.readAsDataURL(file);
+                            }} className="block w-full text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-cyan-600 file:px-3 file:py-2 file:text-xs file:font-bold file:text-white" />
+                            {newNewsForm.image && <div className="relative overflow-hidden rounded-xl border border-white/10"><img src={newNewsForm.image} alt="Preview" className="w-full max-h-52 object-cover"/><button type="button" onClick={() => setNewNewsForm((prev) => ({ ...prev, image: '' }))} className="absolute right-2 top-2 rounded-lg bg-black/75 px-3 py-1.5 text-xs font-bold text-white">{lang === 'ua' ? 'Прибрати фото' : 'Убрать фото'}</button></div>}
+                          </div>
                           <button type="submit" className="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold">
-                            Опублікувати
+                            {lang === 'ua' ? 'Опублікувати' : 'Опубликовать'}
                           </button>
                         </form>
                       </div>
