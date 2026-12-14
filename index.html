@@ -1189,13 +1189,19 @@
               // Не дозволяємо порожньому/старому cloud payload стерти локальний інвентар.
               const localKitchen = localDb.kitchenData && typeof localDb.kitchenData === 'object' ? localDb.kitchenData : {};
               const cloudKitchen = p.kitchenData && typeof p.kitchenData === 'object' ? p.kitchenData : {};
-              const mergedKitchen = { ...localKitchen, ...cloudKitchen };
-              Object.keys(localKitchen).forEach((uid) => {
+              const mergedKitchen = { ...cloudKitchen, ...localKitchen };
+              // Вибираємо новіший стан за updatedAt, щоб старий cloud snapshot
+              // не стирав щойно придбані продукти з локального інвентарю.
+              new Set([...Object.keys(localKitchen), ...Object.keys(cloudKitchen)]).forEach((uid) => {
                 const localEntry = localKitchen[uid];
                 const cloudEntry = cloudKitchen[uid];
-                const localHasItems = (localEntry?.inventory || []).some((item) => Number(item.quantity) > 0) || (localEntry?.dishes || []).some((item) => Number(item.quantity) > 0);
-                const cloudHasItems = (cloudEntry?.inventory || []).some((item) => Number(item.quantity) > 0) || (cloudEntry?.dishes || []).some((item) => Number(item.quantity) > 0);
-                if (localHasItems && !cloudHasItems) mergedKitchen[uid] = localEntry;
+                if (!localEntry) { mergedKitchen[uid] = cloudEntry; return; }
+                if (!cloudEntry) { mergedKitchen[uid] = localEntry; return; }
+                const localTime = Date.parse(localEntry.updatedAt || '') || 0;
+                const cloudTime = Date.parse(cloudEntry.updatedAt || '') || 0;
+                const localHasItems = (localEntry.inventory || []).some((item) => Number(item.quantity) > 0) || (localEntry.dishes || []).some((item) => Number(item.quantity) > 0);
+                const cloudHasItems = (cloudEntry.inventory || []).some((item) => Number(item.quantity) > 0) || (cloudEntry.dishes || []).some((item) => Number(item.quantity) > 0);
+                mergedKitchen[uid] = localTime >= cloudTime || (localHasItems && !cloudHasItems) ? localEntry : cloudEntry;
               });
               setKitchenData(mergedKitchen);
               if (p.portalSettings && typeof p.portalSettings === 'object') setPortalSettings(p.portalSettings);
@@ -1633,9 +1639,15 @@
         setKitchenBusy(true);
         try {
           const uid = currentUserProfile.uid;
-          const current = kitchenData[uid] || { inventory: [], dishes: [], history: [] };
-          const inventory = [...(current.inventory || [])];
-          const dishes = [...(current.dishes || [])];
+          const latestDb = readDb();
+          const storedKitchen = latestDb.kitchenData?.[uid];
+          const stateKitchen = kitchenData[uid];
+          const storedTime = Date.parse(storedKitchen?.updatedAt || '') || 0;
+          const stateTime = Date.parse(stateKitchen?.updatedAt || '') || 0;
+          const current = (stateTime > storedTime ? stateKitchen : storedKitchen) || stateKitchen || { inventory: [], dishes: [], history: [] };
+          // Клонуємо також елементи масивів: не мутуємо попередній React state.
+          const inventory = (current.inventory || []).map((entry) => ({ ...entry, quantity: Math.max(0, Number(entry.quantity) || 0) }));
+          const dishes = (current.dishes || []).map((entry) => ({ ...entry, quantity: Math.max(0, Number(entry.quantity) || 0) }));
           const history = [...(current.history || [])];
           const now = new Date().toISOString();
           const balance = clampLg(currentUserProfile.balanceLG);
@@ -1686,9 +1698,9 @@
             history: [{ id: `k_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`, action, recipeId, description, delta, createdAt: now }, ...history].slice(0, 100),
             updatedAt: now
           };
-          // Записуємо інвентар одразу, не чекаючи React useEffect або хмарної синхронізації.
-          const latestDb = readDb();
-          const nextKitchenData = { ...(latestDb.kitchenData || {}), ...kitchenData, [uid]: nextState };
+          // Записуємо інвентар одразу і ставимо новий timestamp, щоб наступна
+          // хмарна гідратація не повернула стару кількість продуктів.
+          const nextKitchenData = { ...(kitchenData || {}), ...(latestDb.kitchenData || {}), [uid]: nextState };
           setKitchenData(nextKitchenData);
           writeDb({ ...latestDb, kitchenData: nextKitchenData });
           if (delta !== 0) {
@@ -2709,7 +2721,7 @@
 
             {activePage === 'kitchen' && (
               <div className="space-y-6">
-                <section className="relative overflow-hidden rounded-[2rem] border border-amber-300/25 bg-gradient-to-br from-[#302039] via-[#17283d] to-[#0d3335] p-6 shadow-[0_20px_70px_rgba(8,145,178,0.10)] sm:p-8">
+                <section className="relative overflow-hidden rounded-[2rem] border border-amber-300/25 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,0.18),transparent_38%),linear-gradient(135deg,#302039_0%,#17283d_52%,#0d3335_100%)] p-5 shadow-[0_24px_80px_rgba(8,145,178,0.16)] sm:p-8">
                   <div className="pointer-events-none absolute -right-8 -top-10 text-[150px] opacity-[0.08]">🍳</div>
                   <div className="relative">
                     <div className="text-xs font-bold tracking-[0.25em] text-amber-300">LUHANSK RP • {lang === 'ua' ? 'КУЛІНАРНА МАЙСТЕРНЯ' : 'КУЛИНАРНАЯ МАСТЕРСКАЯ'}</div>
@@ -2762,19 +2774,19 @@
                         </div>
                         <span className="rounded-xl bg-black/25 px-3 py-2 text-xs text-slate-300">{lang === 'ua' ? 'Купуй по одному' : 'Покупай по одному'}</span>
                       </div>
-                      <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                      <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-2 sm:gap-3 xl:grid-cols-3">
                         {uniqueItems.map(([name, price]) => {
                           const count = kitchenState.inventory.find(x => x.name === name)?.quantity || 0;
                           const required = recipe.items.filter(x => x[0] === name).length;
                           const onBoard = kitchenBoard.filter(x => x === name).length;
-                          return <div key={name} className="flex items-center gap-3 rounded-2xl border border-slate-700/70 bg-[#0b111d] p-3">
-                            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white/5 text-2xl">{ingredientEmoji(name)}</div>
+                          return <div key={name} className="flex min-w-0 flex-col items-stretch gap-2 rounded-2xl border border-slate-700/70 bg-gradient-to-br from-[#111b2b] to-[#0b111d] p-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition hover:border-cyan-400/40 sm:flex-row sm:items-center sm:gap-3 sm:p-3">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 text-2xl sm:h-11 sm:w-11">{ingredientEmoji(name)}</div>
                             <div className="min-w-0 flex-1">
                               <div className="truncate text-sm font-bold text-white">{ingredientName(name)}</div>
                               <div className="mt-1 text-[11px] text-slate-400">{price} LG/{lang === 'ua' ? 'шт.' : 'шт.'} · {lang === 'ua' ? 'потрібно' : 'нужно'} {required} · {lang === 'ua' ? 'є' : 'есть'} {count}</div>
                               {onBoard > 0 && <div className="mt-1 text-[10px] font-bold text-cyan-300">{lang === 'ua' ? 'На дошці' : 'На доске'}: {onBoard}</div>}
                             </div>
-                            <button disabled={kitchenBusy} onClick={() => kitchenAction('kitchen_buy_item', recipe.id, name)} className="shrink-0 rounded-xl bg-blue-600 px-3 py-2.5 text-xs font-black text-white disabled:opacity-40">+1</button>
+                            <button disabled={kitchenBusy} onClick={() => kitchenAction('kitchen_buy_item', recipe.id, name)} className="w-full shrink-0 rounded-xl bg-gradient-to-r from-blue-600 to-cyan-600 px-2 py-2.5 text-xs font-black text-white shadow-lg shadow-blue-950/30 transition hover:brightness-110 disabled:opacity-40 sm:w-auto sm:px-3">+1</button>
                           </div>;
                         })}
                       </div>
@@ -2793,11 +2805,11 @@
                         </div>
                       </div>
 
-                      <div className="mt-4 grid grid-cols-4 gap-2 sm:gap-3">
+                      <div className="mt-4 grid grid-cols-4 gap-1.5 sm:gap-3">
                         {recipe.items.map(([expected], idx) => {
                           const actual = kitchenBoard[idx] || '';
                           const correct = actual === expected;
-                          return <div key={idx} onDragOver={e => e.preventDefault()} onDrop={e => {e.preventDefault();const dropped=e.dataTransfer.getData('text/plain');if(dropped)placeKitchenIngredient(idx,dropped);}} className={`group relative flex min-h-[88px] flex-col items-center justify-center rounded-2xl border p-2 text-center transition-all sm:min-h-[112px] ${correct ? 'border-emerald-400/70 bg-emerald-500/10' : actual ? 'border-rose-400/50 bg-rose-500/5' : 'border-dashed border-slate-600 bg-[#090f1a] hover:border-cyan-400/70 hover:bg-cyan-500/5'}`}>
+                          return <div key={idx} onDragOver={e => e.preventDefault()} onDrop={e => {e.preventDefault();const dropped=e.dataTransfer.getData('text/plain');if(dropped)placeKitchenIngredient(idx,dropped);}} className={`group relative flex min-h-[76px] flex-col items-center justify-center rounded-xl border p-1.5 text-center transition-all sm:min-h-[112px] sm:rounded-2xl sm:p-2 ${correct ? 'border-emerald-400/70 bg-emerald-500/10' : actual ? 'border-rose-400/50 bg-rose-500/5' : 'border-dashed border-slate-600 bg-[#090f1a] hover:border-cyan-400/70 hover:bg-cyan-500/5'}`}>
                             <button type="button" onClick={() => placeKitchenIngredient(idx)} className="absolute inset-0 z-10 rounded-2xl" aria-label={`${lang === 'ua' ? 'Крок' : 'Шаг'} ${idx + 1}`} />
                             <span className="pointer-events-none text-[10px] font-bold uppercase tracking-wider text-slate-500">{lang === 'ua' ? 'Крок' : 'Шаг'} {idx + 1}</span>
                             <span className="pointer-events-none mt-1 text-2xl">{actual ? ingredientEmoji(actual) : '＋'}</span>
@@ -2815,11 +2827,11 @@
                           </div>
                           {selectedKitchenIngredient && <span className="rounded-lg border border-cyan-300/30 bg-cyan-400/10 px-3 py-1.5 text-xs font-bold text-cyan-200">{lang === 'ua' ? 'Обрано' : 'Выбрано'}: {ingredientName(selectedKitchenIngredient)}</span>}
                         </div>
-                        <div className="mt-3 flex flex-wrap gap-2">
+                        <div className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
                           {kitchenState.inventory.filter(x => x.quantity > 0).map(item => {
                             const onBoard = kitchenBoard.filter(x => x === item.name).length;
                             const available = Math.max(0, item.quantity - onBoard);
-                            return <button key={item.name} draggable={available > 0} onDragStart={e => {if(available <= 0){e.preventDefault();return;}e.dataTransfer.setData('text/plain',item.name);setSelectedKitchenIngredient(item.name);}} onClick={() => setSelectedKitchenIngredient(item.name)} disabled={available <= 0} className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-bold transition-all disabled:cursor-not-allowed disabled:opacity-35 ${selectedKitchenIngredient === item.name ? 'border-cyan-300 bg-gradient-to-r from-cyan-500/25 to-blue-500/20 text-white ring-2 ring-cyan-400/20 shadow-lg shadow-cyan-950/30' : 'border-slate-600/80 bg-gradient-to-br from-slate-800/90 to-slate-900/80 text-slate-200 hover:-translate-y-0.5 hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-950/20'}`}>
+                            return <button key={item.name} draggable={available > 0} onDragStart={e => {if(available <= 0){e.preventDefault();return;}e.dataTransfer.setData('text/plain',item.name);setSelectedKitchenIngredient(item.name);}} onClick={() => setSelectedKitchenIngredient(item.name)} disabled={available <= 0} className={`flex min-w-0 items-center justify-start gap-1.5 rounded-xl border px-2 py-2 text-[11px] font-bold transition-all disabled:cursor-not-allowed disabled:opacity-35 sm:gap-2 sm:px-3 sm:text-xs ${selectedKitchenIngredient === item.name ? 'border-cyan-300 bg-gradient-to-r from-cyan-500/25 to-blue-500/20 text-white ring-2 ring-cyan-400/20 shadow-lg shadow-cyan-950/30' : 'border-slate-600/80 bg-gradient-to-br from-slate-800/90 to-slate-900/80 text-slate-200 hover:-translate-y-0.5 hover:border-cyan-400 hover:shadow-lg hover:shadow-cyan-950/20'}`}>
                               <span className="text-lg">{ingredientEmoji(item.name)}</span><span>{ingredientName(item.name)}</span><span className="rounded-md bg-black/30 px-1.5 py-0.5 text-cyan-200">×{available}</span>
                             </button>;
                           })}
