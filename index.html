@@ -2441,18 +2441,18 @@
 
       const holidayTracks = {
         ua: [
-          { id: 'ua-shchedryk', title: 'Щедрик', artist: 'LOBODA & Kids Choir', videoId: 'HLVR3SmQ1-w', duration: '4:01', note: 'Сучасне хорове виконання' },
-          { id: 'ua-mykolai', title: 'Ой хто, хто Миколая любить', artist: 'Українські колядки · хорова версія', videoId: 'QPEZxYhy4Uc', start: 2767, duration: '1:58', note: 'У збірці колядок — позначка 46:07' },
-          { id: 'ua-dobryi', title: 'Добрий вечір тобі, пане господарю', artist: 'Українські колядки · хорова версія', videoId: 'QPEZxYhy4Uc', start: 0, duration: '4:20', note: 'У збірці колядок — початок' },
-          { id: 'ua-nova', title: 'Нова радість стала', artist: 'Українські колядки · хорова версія', videoId: 'QPEZxYhy4Uc', start: 365, duration: '2:25', note: 'У збірці колядок — позначка 06:05' },
-          { id: 'ua-nebo', title: 'Небо і земля нині торжествують', artist: 'Тіна Кароль · Телеканал 1+1', videoId: 'xMgrP3bbTaQ', duration: '3:59', note: 'Виконання Тіни Кароль' }
+          { id: 'ua-shchedryk', title: 'Щедрик, щедрик, щедрівочка', artist: 'Тіна Кароль', spotifyType: 'album', spotifyId: '6M27BfjuiORxdgMDSgFAXm', duration: '3:57', note: 'Оригінальний студійний запис · альбом «Колядки»' },
+          { id: 'ua-mykolai', title: 'Ой, хто, хто Миколая любить', artist: 'Тіна Кароль', spotifyType: 'album', spotifyId: '6M27BfjuiORxdgMDSgFAXm', duration: '4:13', note: 'Оригінальний студійний запис · альбом «Колядки»' },
+          { id: 'ua-dobryi', title: 'Добрий вечір тобі, пане господарю', artist: 'Тіна Кароль', spotifyType: 'album', spotifyId: '6M27BfjuiORxdgMDSgFAXm', duration: '3:52', note: 'Оригінальний студійний запис · альбом «Колядки»' },
+          { id: 'ua-nova', title: 'Нова радість стала', artist: 'Тіна Кароль', spotifyType: 'album', spotifyId: '6M27BfjuiORxdgMDSgFAXm', duration: '4:06', note: 'Оригінальний студійний запис · альбом «Колядки»' },
+          { id: 'ua-nebo', title: 'Небо і Земля нині торжествують', artist: 'Тіна Кароль', spotifyType: 'album', spotifyId: '6M27BfjuiORxdgMDSgFAXm', duration: '3:54', note: 'Оригінальний студійний запис · альбом «Колядки»' }
         ],
         en: [
-          { id: 'en-last-christmas', title: 'Last Christmas', artist: 'Wham!', videoId: 'E8gmARGvPlI', duration: '4:39' },
-          { id: 'en-all-i-want', title: 'All I Want for Christmas Is You', artist: 'Mariah Carey', videoId: 'yXQViqx6GMY', duration: '4:01' },
-          { id: 'en-jingle-bell', title: 'Jingle Bell Rock', artist: 'Bobby Helms', videoId: 'hLf0-lro8X8', duration: '2:26' },
-          { id: 'en-rockin', title: 'Rockin’ Around the Christmas Tree', artist: 'Brenda Lee', videoId: 'TFsZy9t-qDc', duration: '2:09' },
-          { id: 'en-feliz', title: 'Feliz Navidad', artist: 'José Feliciano', videoId: 'HGbbC6-9o0E', duration: '5:00', note: 'Ювілейне святкове виконання' }
+          { id: 'en-last-christmas', title: 'Last Christmas', artist: 'Wham!', spotifyType: 'track', spotifyId: '2FRnf9qhLbvw8fu4IBXx78', duration: '4:22', note: 'Оригінальний запис Wham!' },
+          { id: 'en-all-i-want', title: 'All I Want for Christmas Is You', artist: 'Mariah Carey', spotifyType: 'track', spotifyId: '45T1CjXBZ2LK3jzrx4nHS0', duration: '3:58', note: 'Оригінальний запис Mariah Carey' },
+          { id: 'en-jingle-bell', title: 'Jingle Bell Rock', artist: 'Bobby Helms', spotifyType: 'track', spotifyId: '27w3jsId4n7n2tLu0w9FjC', duration: '2:11', note: 'Оригінальний запис Bobby Helms' },
+          { id: 'en-rockin', title: 'Rockin’ Around the Christmas Tree', artist: 'Brenda Lee', spotifyType: 'track', spotifyId: '3IzpmBSkW5O5nkjhH5k8nf', duration: '2:06', note: 'Оригінальний запис Brenda Lee' },
+          { id: 'en-feliz', title: 'Feliz Navidad', artist: 'José Feliciano', spotifyType: 'track', spotifyId: '7jeTfE7LRwIqSnE0F1QoPx', duration: '3:02', note: 'Оригінальний запис José Feliciano' }
         ]
       };
       const visibleMusicTracks = holidayTracks[musicLanguage];
@@ -3520,7 +3520,7 @@
                   <div className="relative z-10 max-w-3xl space-y-3">
                     <span className="inline-flex rounded-full border border-amber-200/20 bg-amber-200/10 px-3 py-1 text-[10px] font-black uppercase tracking-[.22em] text-amber-200">LUHANSK RP · HOLIDAY MUSIC</span>
                     <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">{lang === 'ua' ? 'Різдвяний плейлист' : 'Рождественский плейлист'}</h1>
-                    <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300">{lang === 'ua' ? '10 святкових композицій з реальними вокальними та музичними записами. Обирай українську або англійську добірку й запускай відтворення.' : '10 праздничных композиций с настоящими вокальными и музыкальными записями. Выбирай украинскую или английскую подборку и запускай воспроизведение.'}</p>
+                    <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300">{lang === 'ua' ? '10 святкових композицій у справжніх записах виконавців. Лише аудіо, без відео та AI-генерації. Обирай українську або англійську добірку.' : '10 праздничных композиций в настоящих записях исполнителей. Только аудио, без видео и AI-генерации. Выбирай украинскую или английскую подборку.'}</p>
                   </div>
                   <div className="relative z-10 mt-6 flex flex-wrap gap-2">
                     <button onClick={() => { setMusicLanguage('ua'); setActiveMusicTrack(holidayTracks.ua[0]); setMusicStarted(false); }} className={`rounded-xl px-4 py-2.5 text-sm font-black transition ${musicLanguage === 'ua' ? 'bg-amber-300 text-[#24151a]' : 'border border-white/15 bg-black/20 text-slate-200'}`}>🇺🇦 Українські · 5</button>
@@ -3534,20 +3534,23 @@
                       <div><p className="text-[10px] font-black uppercase tracking-[.2em] text-amber-300">{lang === 'ua' ? 'Зараз у плеєрі' : 'Сейчас в плеере'}</p><h2 className="mt-1 text-base sm:text-lg font-black text-white">{selectedMusicTrack.title}</h2></div>
                       <span className="shrink-0 rounded-lg bg-white/5 px-2.5 py-1.5 text-xs font-bold text-slate-300">{selectedMusicTrack.duration}</span>
                     </div>
-                    <div className="aspect-video w-full bg-black">
+                    <div className="w-full bg-[#090d16] p-3 sm:p-5">
+                      <div className="mb-3 flex items-center gap-2 text-xs font-bold text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-400"></span>{lang === 'ua' ? 'Аудіо без відео · оригінальний запис' : 'Аудио без видео · оригинальная запись'}</div>
                       <iframe
-                        key={`${selectedMusicTrack.id}-${musicStarted ? 'play' : 'ready'}`}
-                        className="h-full w-full"
-                        src={`https://www.youtube-nocookie.com/embed/${selectedMusicTrack.videoId}?start=${selectedMusicTrack.start || 0}&autoplay=${musicStarted ? 1 : 0}&rel=0&modestbranding=1`}
+                        key={`spotify-page-${musicLanguage}-${selectedMusicTrack.id}`}
+                        src={`https://open.spotify.com/embed/${selectedMusicTrack.spotifyType}/${selectedMusicTrack.spotifyId}?utm_source=generator&theme=0`}
                         title={`${selectedMusicTrack.title} — ${selectedMusicTrack.artist}`}
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        referrerPolicy="strict-origin-when-cross-origin"
-                        allowFullScreen
+                        width="100%"
+                        height={selectedMusicTrack.spotifyType === 'album' ? '352' : '152'}
+                        style={{ border: 0, borderRadius: '12px', display: 'block' }}
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                        loading="lazy"
                       />
+                      <p className="mt-3 text-xs leading-relaxed text-slate-400">{lang === 'ua' ? 'Повне прослуховування може вимагати входу в Spotify. Для української добірки відкрито альбом Тіни Кароль «Колядки» — потрібні п’ять пісень є в його списку.' : 'Полное прослушивание может потребовать входа в Spotify. Воспроизведение запускается кнопкой в аудиоплеере.'}</p>
                     </div>
                     <div className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
-                      <div className="min-w-0"><p className="truncate text-sm font-bold text-white">{selectedMusicTrack.artist}</p><p className="mt-1 text-xs text-slate-400">{selectedMusicTrack.note || (lang === 'ua' ? 'Офіційний музичний відеозапис' : 'Официальная музыкальная видеозапись')}</p></div>
-                      <a href={`https://www.youtube.com/watch?v=${selectedMusicTrack.videoId}${selectedMusicTrack.start ? `&t=${selectedMusicTrack.start}s` : ''}`} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold text-cyan-200 hover:bg-white/10">{lang === 'ua' ? 'Відкрити на YouTube ↗' : 'Открыть на YouTube ↗'}</a>
+                      <div className="min-w-0"><p className="truncate text-sm font-bold text-white">{selectedMusicTrack.artist}</p><p className="mt-1 text-xs text-slate-400">{selectedMusicTrack.note}</p></div>
+                      <a href={`https://open.spotify.com/${selectedMusicTrack.spotifyType}/${selectedMusicTrack.spotifyId}`} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-bold text-emerald-300 hover:bg-white/10">{lang === 'ua' ? 'Відкрити в Spotify ↗' : 'Открыть в Spotify ↗'}</a>
                     </div>
                   </section>
 
@@ -3565,7 +3568,7 @@
                         );
                       })}
                     </div>
-                    <p className="px-2 pt-4 text-[10px] leading-relaxed text-slate-500">{lang === 'ua' ? 'Відтворення запускається після вибору композиції. Музика надається через YouTube; доступність окремих відео залежить від регіону та налаштувань автора.' : 'Воспроизведение запускается после выбора композиции. Музыка предоставляется через YouTube; доступность отдельных видео зависит от региона и настроек автора.'}</p>
+                    <p className="px-2 pt-4 text-[10px] leading-relaxed text-slate-500">{lang === 'ua' ? 'Це справжні комерційні записи виконавців, які відтворюються через Spotify. Для повних треків може знадобитися Spotify-акаунт.' : 'Это настоящие коммерческие записи исполнителей, которые воспроизводятся через Spotify. Для полных треков может потребоваться аккаунт Spotify.'}</p>
                   </section>
                 </div>
               </div>
@@ -4842,6 +4845,27 @@
                     {t.shop.confirmBuyBtn}
                   </button>
                 </div>
+              </div>
+            </div>
+          )}
+
+          {musicStarted && selectedMusicTrack && (
+            <div className="fixed bottom-4 right-3 sm:bottom-5 sm:right-5 z-[60] w-[min(92vw,320px)] sm:w-[320px] overflow-hidden rounded-2xl border border-amber-300/40 bg-[#101522] shadow-2xl shadow-black/60">
+              <div className="flex items-center justify-between gap-2 px-2.5 py-2">
+                <div className="min-w-0"><p className="text-[9px] font-black uppercase tracking-wider text-amber-300">LUHANSK RP · MUSIC</p><p className="truncate text-[11px] font-bold text-white">{selectedMusicTrack.title}</p></div>
+                <button onClick={() => setMusicStarted(false)} aria-label={lang === 'ua' ? 'Зупинити музику' : 'Остановить музыку'} title={lang === 'ua' ? 'Зупинити музику' : 'Остановить музыку'} className="h-7 w-7 shrink-0 rounded-lg bg-white/10 text-sm font-black text-white hover:bg-rose-500/30">×</button>
+              </div>
+              <div className="w-full bg-black">
+                <iframe
+                  key={`background-spotify-${musicLanguage}-${selectedMusicTrack.id}`}
+                  src={`https://open.spotify.com/embed/${selectedMusicTrack.spotifyType}/${selectedMusicTrack.spotifyId}?utm_source=generator&theme=0`}
+                  title={`${selectedMusicTrack.title} — ${selectedMusicTrack.artist}`}
+                  width="100%"
+                  height={selectedMusicTrack.spotifyType === 'album' ? '152' : '152'}
+                  style={{ border: 0, display: 'block' }}
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                />
               </div>
             </div>
           )}
