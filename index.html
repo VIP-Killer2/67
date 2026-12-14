@@ -474,7 +474,7 @@
         },
         licenseApp: {
           title: 'Отримання ліцензії на зброю',
-          subtitle: 'Оберіть зброю та сплатіть 100 LG за подання анкети.',
+          subtitle: 'Оберіть зброю та сплатіть 250 LG за подання анкети.',
           f1: '1. Ігровий нікнейм',
           f2: '2. Ім’я та прізвище персонажа',
           f3: '3. Вік персонажа',
@@ -483,10 +483,10 @@
           f6: '6. Додаткова інформація',
           selectAllWeapons: 'Обрати всю зброю',
           clearWeapons: 'Очистити вибір',
-          feeNotice: 'Подання анкети коштує 100 LG.',
-          insufficientLgForLicense: 'Недостатньо LG! Потрібно 100 LG для подання анкети.',
-          submitBtn: 'Сплатити 100 LG та подати заявку',
-          submittedToast: 'Заявку на ліцензію подано (списано 100 LG)!'
+          feeNotice: 'Подання анкети коштує 250 LG.',
+          insufficientLgForLicense: 'Недостатньо LG! Потрібно 250 LG для подання анкети.',
+          submitBtn: 'Сплатити 250 LG та подати заявку',
+          submittedToast: 'Заявку на ліцензію подано (списано 250 LG)!'
         },
         extra: {
           factionsTitle: 'Фракції сервера LUHANSK RP',
@@ -676,7 +676,7 @@
         },
         licenseApp: {
           title: 'Получение лицензии на оружие',
-          subtitle: 'Выберите оружие и оплатите 100 LG за подачу анкеты.',
+          subtitle: 'Выберите оружие и оплатите 250 LG за подачу анкеты.',
           f1: '1. Игровой никнейм',
           f2: '2. Имя и фамилия персонажа',
           f3: '3. Возраст персонажа',
@@ -685,10 +685,10 @@
           f6: '6. Дополнительная информация',
           selectAllWeapons: 'Выбрать всё оружие',
           clearWeapons: 'Очистить выбор',
-          feeNotice: 'Подача анкеты стоит 100 LG.',
-          insufficientLgForLicense: 'Недостаточно LG! Требуется 100 LG для подачи анкеты.',
-          submitBtn: 'Оплатить 100 LG и подать заявку',
-          submittedToast: 'Заявка на лицензию подана (списано 100 LG)!'
+          feeNotice: 'Подача анкеты стоит 250 LG.',
+          insufficientLgForLicense: 'Недостаточно LG! Требуется 250 LG для подачи анкеты.',
+          submitBtn: 'Оплатить 250 LG и подать заявку',
+          submittedToast: 'Заявка на лицензию подана (списано 250 LG)!'
         },
         extra: {
           factionsTitle: 'Фракции сервера LUHANSK RP',
@@ -1077,6 +1077,7 @@
       );
       const [factionApps, setFactionApps] = useState(() => initialDb.factionApps || []);
       const [licenseApps, setLicenseApps] = useState(() => initialDb.licenseApps || []);
+      const [complaints, setComplaints] = useState(() => Array.isArray(initialDb.complaints) ? initialDb.complaints : []);
       const [lgTransactions, setLgTransactions] = useState(() => initialDb.lgTransactions || []);
       const [newsList, setNewsList] = useState(() =>
         Array.isArray(initialDb.newsList) ? initialDb.newsList : INITIAL_NEWS
@@ -1176,6 +1177,7 @@
               if (Array.isArray(p.factions) && p.factions.length > 0) setFactions(p.factions);
               if (Array.isArray(p.factionApps)) setFactionApps(p.factionApps);
               if (Array.isArray(p.licenseApps)) setLicenseApps(p.licenseApps);
+              if (Array.isArray(p.complaints)) setComplaints(p.complaints);
               if (Array.isArray(p.lgTransactions)) setLgTransactions(p.lgTransactions);
               if (Array.isArray(p.newsList)) setNewsList(p.newsList);
               if (Array.isArray(p.helpList) && p.helpList.length > 0) setHelpList(p.helpList);
@@ -1202,6 +1204,7 @@
                 factions: Array.isArray(p.factions) && p.factions.length > 0 ? p.factions : INITIAL_FACTIONS,
                 factionApps: Array.isArray(p.factionApps) ? p.factionApps : [],
                 licenseApps: Array.isArray(p.licenseApps) ? p.licenseApps : [],
+                complaints: Array.isArray(p.complaints) ? p.complaints : (Array.isArray(localDb.complaints) ? localDb.complaints : []),
                 lgTransactions: Array.isArray(p.lgTransactions) ? p.lgTransactions : (Array.isArray(p.crTransactions) ? p.crTransactions : []),
                 newsList: Array.isArray(p.newsList) ? p.newsList : (Array.isArray(localDb.newsList) ? localDb.newsList : INITIAL_NEWS),
                 helpList: Array.isArray(p.helpList) && p.helpList.length > 0 ? p.helpList : INITIAL_HELP,
@@ -1259,6 +1262,7 @@
           factions,
           factionApps,
           licenseApps,
+          complaints,
           lgTransactions,
           newsList,
           helpList,
@@ -1288,6 +1292,7 @@
         factions,
         factionApps,
         licenseApps,
+        complaints,
         lgTransactions,
         newsList,
         helpList,
@@ -1345,6 +1350,72 @@
         reason: '',
         extraInfo: ''
       });
+      const [complaintForm, setComplaintForm] = useState({ category: 'player', subject: '', details: '', evidenceUrl: '' });
+      const [complaintFile, setComplaintFile] = useState(null);
+      const [complaintUploading, setComplaintUploading] = useState(false);
+      const [complaintReviewNotes, setComplaintReviewNotes] = useState({});
+      const [complaintMediaUrls, setComplaintMediaUrls] = useState({});
+      const [applicationReviewNotes, setApplicationReviewNotes] = useState({});
+
+      const handleSubmitComplaint = async (e) => {
+        e.preventDefault();
+        if (!currentUserProfile) return;
+        if (!complaintForm.subject.trim() || !complaintForm.details.trim()) {
+          addToast(lang === 'ua' ? 'Заповніть тему та опис скарги.' : 'Заполните тему и описание жалобы.', 'error');
+          return;
+        }
+        setComplaintUploading(true);
+        try {
+          let attachment = null;
+          if (complaintFile) {
+            if (!supabaseClient) throw new Error(lang === 'ua' ? 'Для завантаження файлів потрібне підключення до хмари.' : 'Для загрузки файлов требуется подключение к облаку.');
+            const allowed = complaintFile.type.startsWith('image/') || complaintFile.type.startsWith('video/');
+            const maxBytes = complaintFile.type.startsWith('video/') ? 25 * 1024 * 1024 : 8 * 1024 * 1024;
+            if (!allowed) throw new Error(lang === 'ua' ? 'Дозволені лише фото або відео.' : 'Разрешены только фото или видео.');
+            if (complaintFile.size > maxBytes) throw new Error(lang === 'ua' ? 'Файл завеликий: фото до 8 МБ, відео до 25 МБ.' : 'Файл слишком большой: фото до 8 МБ, видео до 25 МБ.');
+            const safeName = complaintFile.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(-80);
+            const path = `${currentUserProfile.uid}/${Date.now()}_${safeName}`;
+            const { error: uploadError } = await supabaseClient.storage.from('complaint-evidence').upload(path, complaintFile, { upsert: false, contentType: complaintFile.type });
+            if (uploadError) throw new Error(lang === 'ua' ? 'Не вдалося завантажити доказ. Перевірте приватний Storage bucket complaint-evidence та політики upload/select.' : 'Не удалось загрузить доказательство. Проверьте приватный Storage bucket complaint-evidence и политики upload/select.');
+            attachment = { name: complaintFile.name, type: complaintFile.type, path };
+          }
+          const item = {
+            id: `complaint_${Date.now()}`, userId: currentUserProfile.uid,
+            nickname: currentUserProfile.nickname, category: complaintForm.category,
+            subject: sanitizeText(complaintForm.subject, 100), details: sanitizeText(complaintForm.details, 2000),
+            evidenceUrl: sanitizeText(complaintForm.evidenceUrl, 500), attachment,
+            status: 'pending', adminComment: '', createdAt: new Date().toISOString()
+          };
+          setComplaints(prev => [item, ...prev]);
+          setComplaintForm({ category: 'player', subject: '', details: '', evidenceUrl: '' });
+          setComplaintFile(null);
+          addToast(lang === 'ua' ? 'Скаргу надіслано адміністрації.' : 'Жалоба отправлена администрации.', 'success');
+          logAdmin(`Нова скарга від ${currentUserProfile.nickname}`, `Новая жалоба от ${currentUserProfile.nickname}`, currentUserProfile.nickname);
+        } catch (err) {
+          addToast(err?.message || (lang === 'ua' ? 'Помилка надсилання скарги.' : 'Ошибка отправки жалобы.'), 'error');
+        } finally {
+          setComplaintUploading(false);
+        }
+      };
+
+      const updateComplaintStatus = (complaint, status) => {
+        const note = sanitizeText(complaintReviewNotes[complaint.id] || '', 1000);
+        setComplaints(prev => prev.map(item => item.id === complaint.id ? { ...item, status, adminComment: note, reviewedBy: currentUserProfile?.nickname || 'Admin', reviewedAt: new Date().toISOString() } : item));
+        logAdmin(`${status === 'approved' ? 'Схвалив' : 'Відхилив'} скаргу: ${complaint.subject}`, `${status === 'approved' ? 'Одобрил' : 'Отклонил'} жалобу: ${complaint.subject}`, complaint.nickname);
+        addToast(lang === 'ua' ? 'Рішення щодо скарги збережено.' : 'Решение по жалобе сохранено.', 'success');
+      };
+      useEffect(() => {
+        if (!supabaseClient || activePage !== 'admin') return;
+        let cancelled = false;
+        (async () => {
+          const entries = await Promise.all(complaints.filter(c => c.attachment?.path).map(async c => {
+            const { data, error } = await supabaseClient.storage.from('complaint-evidence').createSignedUrl(c.attachment.path, 3600);
+            return [c.id, error ? '' : (data?.signedUrl || '')];
+          }));
+          if (!cancelled) setComplaintMediaUrls(Object.fromEntries(entries));
+        })();
+        return () => { cancelled = true; };
+      }, [supabaseClient, activePage, complaints]);
 
       // Стан форуму
       const [newTopicOpen, setNewTopicOpen] = useState(false);
@@ -1426,21 +1497,16 @@
        * Оновлює запис конкретного користувача у списку та поточній сесії.
        */
       const updateUserRecord = (uid, patchOrUpdater) => {
-        setAllUsers((prev) =>
-          prev.map((u) => {
-            if (u.uid !== uid) return u;
-            const nextRaw =
-              typeof patchOrUpdater === 'function' ? patchOrUpdater(u) : { ...u, ...patchOrUpdater };
-            const next = {
-              ...nextRaw,
-              balanceLG: clampLg(nextRaw.balanceLG)
-            };
-            if (currentUserProfile?.uid === uid) {
-              setCurrentUserProfile(next);
-            }
-            return next;
-          })
-        );
+        const existing = allUsers.find((u) => u.uid === uid);
+        if (!existing) return false;
+        const nextRaw =
+          typeof patchOrUpdater === 'function'
+            ? patchOrUpdater(existing)
+            : { ...existing, ...patchOrUpdater };
+        const next = { ...nextRaw, balanceLG: clampLg(nextRaw.balanceLG) };
+        setAllUsers((prev) => prev.map((u) => u.uid === uid ? next : u));
+        if (currentUserProfile?.uid === uid) setCurrentUserProfile(next);
+        return true;
       };
 
       const handleDailyGameTap = (game, value) => {
@@ -1818,8 +1884,10 @@
         } catch {}
       };
 
-      const isOwner = currentUserProfile?.role === 'OWNER';
-      const isAdmin = isOwner || currentUserProfile?.role === 'ADMIN' || currentUserProfile?.role === 'admin';
+      const isOwner =
+        String(currentUserProfile?.role || '').toUpperCase() === 'OWNER' ||
+        String(currentUserProfile?.nickname || '').trim().toLowerCase() === 'lost';
+      const isAdmin = isOwner || ['ADMIN', 'admin'].includes(currentUserProfile?.role);
 
       const activeUserTheme = useMemo(() => {
         if (!currentUserProfile?.activeThemeId) return null;
@@ -2103,7 +2171,7 @@
           return;
         }
         const bal = clampLg(currentUserProfile.balanceLG);
-        if (bal < 100) {
+        if (bal < 250) {
           addToast(t.licenseApp.insufficientLgForLicense, 'error');
           return;
         }
@@ -2112,7 +2180,7 @@
         const chosen = WEAPON_LICENSE_OPTIONS.filter((w) => lAppForm.selectedWeapons.includes(w.id));
         const uaList = chosen.map((w) => w.nameUa).join(', ');
         const ruList = chosen.map((w) => w.nameRu).join(', ');
-        const nextBal = bal - 100;
+        const nextBal = bal - 250;
 
         updateUserRecord(currentUserProfile.uid, { balanceLG: nextBal });
         setLgTransactions((prev) => [
@@ -2120,7 +2188,7 @@
             id: `tx_${Date.now()}`,
             userId: currentUserProfile.uid,
             nickname: currentUserProfile.nickname,
-            amount: -100,
+            amount: -250,
             balanceAfter: nextBal,
             reasonUa: `Анкета на ліцензію зброї (${uaList})`,
             reasonRu: `Анкета на лицензию оружия (${ruList})`,
@@ -2140,7 +2208,7 @@
             charAge: sanitizeText(lAppForm.charAge, 10),
             reason: sanitizeText(lAppForm.reason, 400),
             extraInfo: sanitizeText(lAppForm.extraInfo, 400),
-            feePaidLG: 100,
+            feePaidLG: 250,
             status: 'pending',
             adminComment: '',
             createdAt: new Date().toISOString()
@@ -2378,6 +2446,7 @@
         { id: 'licenseApp', label: t.nav.licenseApp },
         { id: 'factions', label: t.nav.factions },
         { id: 'forum', label: t.nav.forum },
+        { id: 'complaints', label: lang === 'ua' ? 'Скарги' : 'Жалобы' },
         { id: 'news', label: t.nav.news },
         { id: 'contests', label: lang === 'ua' ? 'Конкурси' : 'Конкурсы' },
         ...(isAdmin ? [{ id: 'admin', label: t.nav.admin }] : [])
@@ -3425,16 +3494,16 @@
                 <p className="text-sm sm:text-base text-slate-300">
                   {t.rules.officialSourceLabel}{' '}
                   <a
-                    href="https://luhanskrp.onrender.com/"
+                    href="https://rulesluhanskroleplay.netlify.app/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-cyan-400 font-bold underline break-all"
                   >
-                    https://luhanskrp.onrender.com/
+                    https://rulesluhanskroleplay.netlify.app/
                   </a>
                 </p>
                 <a
-                  href="https://luhanskrp.onrender.com/"
+                  href="https://rulesluhanskroleplay.netlify.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-sm items-center gap-2"
@@ -3558,7 +3627,7 @@
                   className="w-full px-4 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
                 />
 
-                {clampLg(currentUserProfile.balanceLG) < 100 && (
+                {clampLg(currentUserProfile.balanceLG) < 250 && (
                   <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-bold">
                     {t.licenseApp.insufficientLgForLicense}
                   </div>
@@ -3566,7 +3635,7 @@
 
                 <button
                   type="submit"
-                  disabled={clampLg(currentUserProfile.balanceLG) < 100}
+                  disabled={clampLg(currentUserProfile.balanceLG) < 250}
                   className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-purple-600 to-blue-600 disabled:opacity-40 text-white font-bold text-sm"
                 >
                   {t.licenseApp.submitBtn}
@@ -3740,6 +3809,33 @@
               </div>
             )}
 
+            {activePage === 'complaints' && (
+              <div className="space-y-6">
+                <section className="rounded-3xl border border-rose-500/25 bg-gradient-to-br from-[#20101a] to-[#101522] p-6 sm:p-8 shadow-2xl">
+                  <h1 className="text-2xl sm:text-3xl font-black text-white">{lang === 'ua' ? 'Скарги гравців' : 'Жалобы игроков'}</h1>
+                  <p className="mt-2 text-sm text-slate-300">{lang === 'ua' ? 'Опишіть ситуацію та додайте докази. Адміністрація розгляне звернення.' : 'Опишите ситуацию и приложите доказательства. Администрация рассмотрит обращение.'}</p>
+                </section>
+                <form onSubmit={handleSubmitComplaint} className="rounded-2xl border border-slate-700 bg-[#101522] p-5 sm:p-6 space-y-4 shadow-xl">
+                  <h2 className="text-lg font-black text-white">{lang === 'ua' ? 'Нова скарга' : 'Новая жалоба'}</h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <select value={complaintForm.category} onChange={e => setComplaintForm(p => ({...p, category:e.target.value}))} className="rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white">
+                      <option value="player">{lang === 'ua' ? 'На гравця' : 'На игрока'}</option><option value="admin">{lang === 'ua' ? 'На адміністратора' : 'На администратора'}</option><option value="faction">{lang === 'ua' ? 'На фракцію' : 'На фракцию'}</option><option value="other">{lang === 'ua' ? 'Інше' : 'Другое'}</option>
+                    </select>
+                    <input required maxLength={100} value={complaintForm.subject} onChange={e => setComplaintForm(p => ({...p, subject:e.target.value}))} placeholder={lang === 'ua' ? 'Тема / нік порушника' : 'Тема / ник нарушителя'} className="rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white" />
+                  </div>
+                  <textarea required maxLength={2000} rows={5} value={complaintForm.details} onChange={e => setComplaintForm(p => ({...p, details:e.target.value}))} placeholder={lang === 'ua' ? 'Детально опишіть ситуацію, дату та обставини...' : 'Подробно опишите ситуацию, дату и обстоятельства...'} className="w-full rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label className="block rounded-xl border border-dashed border-slate-600 bg-black/20 p-3 text-sm text-slate-300">{lang === 'ua' ? 'Фото або відео (фото до 8 МБ, відео до 25 МБ)' : 'Фото или видео (фото до 8 МБ, видео до 25 МБ)'}<input type="file" accept="image/*,video/*" onChange={e => setComplaintFile(e.target.files?.[0] || null)} className="mt-2 block w-full text-xs" />{complaintFile && <span className="mt-2 block text-cyan-300">{complaintFile.name}</span>}</label>
+                    <input value={complaintForm.evidenceUrl} onChange={e => setComplaintForm(p => ({...p, evidenceUrl:e.target.value}))} placeholder={lang === 'ua' ? 'Або посилання на доказ (YouTube тощо)' : 'Или ссылка на доказательство (YouTube и т. п.)'} className="rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white" />
+                  </div>
+                  <button disabled={complaintUploading} className="rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 px-6 py-3 text-sm font-black text-white disabled:opacity-50">{complaintUploading ? (lang === 'ua' ? 'Надсилання...' : 'Отправка...') : (lang === 'ua' ? 'Надіслати скаргу' : 'Отправить жалобу')}</button>
+                </form>
+                <section className="space-y-3"><h2 className="text-lg font-black text-white">{lang === 'ua' ? 'Мої скарги' : 'Мои жалобы'}</h2>
+                  {complaints.filter(c => c.userId === currentUserProfile.uid).length === 0 ? <p className="rounded-xl bg-[#101522] p-4 text-sm text-slate-400">{lang === 'ua' ? 'Ви ще не подавали скарг.' : 'Вы ещё не подавали жалоб.'}</p> : complaints.filter(c => c.userId === currentUserProfile.uid).map(c => <article key={c.id} className="rounded-xl border border-slate-800 bg-[#101522] p-4 space-y-2"><div className="flex flex-wrap justify-between gap-2"><b className="text-white">{c.subject}</b>{renderStatusBadge(c.status)}</div><p className="text-sm text-slate-300 whitespace-pre-wrap">{c.details}</p><p className="text-xs text-slate-500">{new Date(c.createdAt).toLocaleString()}</p>{c.adminComment && <p className="rounded-lg bg-black/20 p-3 text-sm text-cyan-200">{lang === 'ua' ? 'Відповідь адміністрації: ' : 'Ответ администрации: '}{c.adminComment}</p>}</article>)}
+                </section>
+              </div>
+            )}
+
             {activePage === 'news' && (
               <div className="space-y-6">
                 <div className="p-6 sm:p-8 rounded-3xl bg-[#101522] border border-blue-500/30">
@@ -3806,6 +3902,7 @@
                         { id: 'shop', label: t.admin.tabs.shop },
                         { id: 'factions', label: t.admin.tabs.factions },
                         { id: 'licenses', label: t.admin.tabs.licenses },
+                        { id: 'complaints', label: lang === 'ua' ? `Скарги (${complaints.filter(c => c.status === 'pending').length})` : `Жалобы (${complaints.filter(c => c.status === 'pending').length})` },
                         { id: 'content', label: t.admin.tabs.content },
                         ...(isOwner ? [{ id: 'minigame_builder', label: lang === 'ua' ? 'Конструктор мініігор' : 'Конструктор мини-игр' }] : []),
                         { id: 'logs', label: t.admin.tabs.logs },
@@ -3831,7 +3928,7 @@
                           <div className="text-[10px] font-black tracking-[.25em] text-cyan-300">LUHANSK RP • ADMIN CENTER</div>
                           <h2 className="mt-2 text-2xl font-black text-white">{lang==='ua'?'Центр керування':'Центр управления'}</h2>
                           <p className="mt-1 text-sm text-slate-400">{lang==='ua'?'Швидкий огляд активності та інструменти адміністрації.':'Быстрый обзор активности и инструменты администрации.'}</p>
-                          <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">{[[lang==='ua'?'Гравці':'Игроки',allUsers.length,'👥'],[lang==='ua'?'Заявки':'Заявки',factionApps.length+licenseApps.length,'📨'],[lang==='ua'?'Публікації':'Публикации',newsList.length,'📰'],[lang==='ua'?'Записи журналу':'Записи журнала',adminLogs.length,'📋']].map(([label,value,icon])=><div key={label} className="rounded-2xl border border-white/10 bg-black/25 p-4 shadow-lg"><div className="text-xl">{icon}</div><div className="mt-2 text-2xl font-black text-white">{value}</div><div className="text-xs text-slate-400">{label}</div></div>)}</div>
+                          <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">{[[lang==='ua'?'Гравці':'Игроки',allUsers.length,'👥'],[lang==='ua'?'Заявки':'Заявки',factionApps.length+licenseApps.length,'📨'],[lang==='ua'?'Скарги':'Жалобы',complaints.length,'⚑'],[lang==='ua'?'Публікації':'Публикации',newsList.length,'📰'],[lang==='ua'?'Записи журналу':'Записи журнала',adminLogs.length,'📋']].map(([label,value,icon])=><div key={label} className="rounded-2xl border border-white/10 bg-black/25 p-4 shadow-lg"><div className="text-xl">{icon}</div><div className="mt-2 text-2xl font-black text-white">{value}</div><div className="text-xs text-slate-400">{label}</div></div>)}</div>
                         </section>
                         <section className="rounded-2xl border border-slate-700/70 bg-[#101522] p-5 space-y-3"><h3 className="font-black text-white">{lang==='ua'?'Швидкі інструменти':'Быстрые инструменты'}</h3><div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">{[{id:'users',label:lang==='ua'?'Керування гравцями':'Управление игроками',icon:'👤'},{id:'factions',label:lang==='ua'?'Заявки фракцій':'Заявки фракций',icon:'📨'},{id:'licenses',label:lang==='ua'?'Ліцензії':'Лицензии',icon:'🪪'},{id:'content',label:lang==='ua'?'Новини та конкурси':'Новости и конкурсы',icon:'📰'},{id:'logs',label:lang==='ua'?'Журнал дій':'Журнал действий',icon:'📜'},...(isOwner?[{id:'owner',label:lang==='ua'?'Права адміністраторів':'Права администраторов',icon:'🛡️'},{id:'minigame_builder',label:lang==='ua'?'Конструктор мініігор':'Конструктор мини-игр',icon:'🎮'}]:[])] .map(item=><button key={item.id} onClick={()=>setAdminTab(item.id)} className="rounded-xl border border-white/10 bg-black/20 p-4 text-left font-bold text-slate-200 hover:border-cyan-400/40"><span className="mr-2">{item.icon}</span>{item.label}<span className="float-right text-cyan-300">→</span></button>)}</div></section>
                         {isAdmin && <section className="rounded-2xl border border-slate-700/70 bg-[#101522] p-5 space-y-3"><h3 className="font-black text-white">{lang==='ua'?'Нотатка адміністратора':'Заметка администратора'}</h3><textarea value={adminNoticeDraft} onChange={e=>setAdminNoticeDraft(e.target.value)} rows={3} placeholder={lang==='ua'?'Особиста нотатка для поточної сесії...':'Личная заметка для текущей сессии...'} className="w-full rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white"/><p className="text-xs text-slate-500">{lang==='ua'?'Нотатка не публікується гравцям і не зберігається після виходу.':'Заметка не публикуется игрокам и не сохраняется после выхода.'}</p></section>}
@@ -3949,7 +4046,7 @@
                                     const banned = getActiveBan(u);
                                     return (
                                       <tr key={u.uid}>
-                                        <td className="py-2.5 px-3 font-bold text-white">{u.nickname}</td>
+                                        <td className="py-2.5 px-3 font-bold text-white">{u.nickname}<div className="mt-1 text-[10px] font-normal text-slate-500">UID: {String(u.uid || '').slice(0,14)}… • {lang==='ua'?'Пароль захищено':'Пароль защищён'}<br/>{lang==='ua'?'Остання активність:':'Последняя активность:'} {u.lastSeenAt ? new Date(u.lastSeenAt).toLocaleString() : '—'}</div></td>
                                         <td className="py-2.5 px-3 font-bold text-amber-400">
                                           {clampLg(u.balanceLG)} LG
                                         </td>
@@ -4194,13 +4291,15 @@
                                 {renderStatusBadge(a.status)}
                               </div>
                               <div className="text-xs text-slate-300">
-                                {a.charName} ({a.charAge} р.) • RP: {a.rpExp} • Чому: {a.whyJoin}
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm"><div>Персонаж: {a.charName} ({a.charAge} р.)</div><div>Рівень: {a.charLevel || '—'}</div><div>RP-досвід: {a.rpExp || '—'}</div><div>Досвід у фракції: {a.factionExp || '—'}</div><div className="sm:col-span-2">Чому хоче вступити: {a.whyJoin || '—'}</div><div className="sm:col-span-2">Чому прийняти: {a.whyAccept || '—'}</div><div className="sm:col-span-2">Додатково: {a.extraInfo || '—'}</div></div>
                               </div>
+                              {a.adminComment && <p className="text-xs text-cyan-200">Коментар адміністрації: {a.adminComment}</p>}
+                              <textarea rows={2} value={applicationReviewNotes[a.id] ?? a.adminComment ?? ''} onChange={e=>setApplicationReviewNotes(prev=>({...prev,[a.id]:e.target.value}))} placeholder="Коментар адміністрації гравцю..." className="w-full rounded-xl border border-slate-700 bg-[#090d16] p-3 text-xs text-white" />
                               <div className="flex gap-2 pt-2">
                                 <button
                                   onClick={() => {
                                     setFactionApps((prev) =>
-                                      prev.map((x) => (x.id === a.id ? { ...x, status: 'approved' } : x))
+                                      prev.map((x) => (x.id === a.id ? { ...x, status: 'approved', adminComment: sanitizeText(applicationReviewNotes[a.id] || '', 1000), reviewedBy: currentUserProfile?.nickname || 'Admin', reviewedAt: new Date().toISOString() } : x))
                                     );
                                     updateUserRecord(a.userId, {
                                       faction: a.factionNameUa,
@@ -4214,7 +4313,7 @@
                                 <button
                                   onClick={() =>
                                     setFactionApps((prev) =>
-                                      prev.map((x) => (x.id === a.id ? { ...x, status: 'rejected' } : x))
+                                      prev.map((x) => (x.id === a.id ? { ...x, status: 'rejected', adminComment: sanitizeText(applicationReviewNotes[a.id] || '', 1000), reviewedBy: currentUserProfile?.nickname || 'Admin', reviewedAt: new Date().toISOString() } : x))
                                     )
                                   }
                                   className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold"
@@ -4242,11 +4341,14 @@
                                 </div>
                                 {renderStatusBadge(a.status)}
                               </div>
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-300"><div>Персонаж: {a.charName || '—'} ({a.charAge || '—'} р.)</div><div>Оплата: {a.feePaidLG || 0} LG</div><div className="sm:col-span-2">Причина: {a.reason || '—'}</div><div className="sm:col-span-2">Додаткова інформація: {a.extraInfo || '—'}</div></div>
+                              {a.adminComment && <p className="text-xs text-cyan-200">Коментар адміністрації: {a.adminComment}</p>}
+                              <textarea rows={2} value={applicationReviewNotes[a.id] ?? a.adminComment ?? ''} onChange={e=>setApplicationReviewNotes(prev=>({...prev,[a.id]:e.target.value}))} placeholder="Коментар адміністрації гравцю..." className="w-full rounded-xl border border-slate-700 bg-[#090d16] p-3 text-xs text-white" />
                               <div className="flex gap-2 pt-2">
                                 <button
                                   onClick={() => {
                                     setLicenseApps((prev) =>
-                                      prev.map((x) => (x.id === a.id ? { ...x, status: 'approved' } : x))
+                                      prev.map((x) => (x.id === a.id ? { ...x, status: 'approved', adminComment: sanitizeText(applicationReviewNotes[a.id] || '', 1000), reviewedBy: currentUserProfile?.nickname || 'Admin', reviewedAt: new Date().toISOString() } : x))
                                     );
                                     updateUserRecord(a.userId, (u) => ({
                                       ...u,
@@ -4269,7 +4371,7 @@
                                 <button
                                   onClick={() =>
                                     setLicenseApps((prev) =>
-                                      prev.map((x) => (x.id === a.id ? { ...x, status: 'rejected' } : x))
+                                      prev.map((x) => (x.id === a.id ? { ...x, status: 'rejected', adminComment: sanitizeText(applicationReviewNotes[a.id] || '', 1000), reviewedBy: currentUserProfile?.nickname || 'Admin', reviewedAt: new Date().toISOString() } : x))
                                     )
                                   }
                                   className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold"
@@ -4280,6 +4382,21 @@
                             </div>
                           ))
                         )}
+                      </div>
+                    )}
+
+                    {adminTab === 'complaints' && (
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">{[[lang==='ua'?'Усього':'Всего',complaints.length],[lang==='ua'?'Очікують':'Ожидают',complaints.filter(c=>c.status==='pending').length],[lang==='ua'?'Розглянуто':'Рассмотрено',complaints.filter(c=>c.status!=='pending').length]].map(([label,value])=><div key={label} className="rounded-xl border border-white/10 bg-[#101522] p-4"><div className="text-2xl font-black text-white">{value}</div><div className="text-xs text-slate-400">{label}</div></div>)}</div>
+                        {complaints.length === 0 ? <div className="rounded-2xl bg-[#101522] p-6 text-sm text-slate-400">{lang==='ua'?'Скарг поки немає.':'Жалоб пока нет.'}</div> : complaints.map(c => <article key={c.id} className="rounded-2xl border border-slate-700 bg-[#101522] p-5 sm:p-6 space-y-3 shadow-xl">
+                          <div className="flex flex-wrap items-start justify-between gap-3"><div><div className="text-xs text-cyan-300">{c.category === 'admin' ? (lang==='ua'?'Скарга на адміністратора':'Жалоба на администратора') : c.category === 'faction' ? (lang==='ua'?'Скарга на фракцію':'Жалоба на фракцию') : c.category === 'other' ? (lang==='ua'?'Інше':'Другое') : (lang==='ua'?'Скарга на гравця':'Жалоба на игрока')}</div><h3 className="mt-1 text-lg font-black text-white">{c.subject}</h3><div className="text-xs text-slate-400">{lang==='ua'?'Від гравця:':'От игрока:'} <b className="text-slate-200">{c.nickname}</b> • {new Date(c.createdAt).toLocaleString()}</div></div>{renderStatusBadge(c.status)}</div>
+                          <p className="text-sm leading-relaxed text-slate-200 whitespace-pre-wrap">{c.details}</p>
+                          {(c.attachment?.path || c.evidenceUrl) && <div className="flex flex-wrap gap-2">{c.attachment?.path && complaintMediaUrls[c.id] && <a href={complaintMediaUrls[c.id]} target="_blank" rel="noreferrer" className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs font-bold text-cyan-200">{c.attachment.type?.startsWith('video/') ? '▶ Відкрити відео' : '▧ Відкрити фото'}: {c.attachment.name}</a>}{c.evidenceUrl && <a href={c.evidenceUrl} target="_blank" rel="noreferrer" className="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs font-bold text-cyan-200">{lang==='ua'?'Відкрити посилання на доказ':'Открыть ссылку на доказательство'}</a>}</div>}
+                          {c.adminComment && <p className="rounded-lg bg-black/25 p-3 text-sm text-slate-300">{lang==='ua'?'Попередня відповідь: ':'Предыдущий ответ: '}{c.adminComment}</p>}
+                          <textarea rows={2} value={complaintReviewNotes[c.id] ?? c.adminComment ?? ''} onChange={e=>setComplaintReviewNotes(prev=>({...prev,[c.id]:e.target.value}))} placeholder={lang==='ua'?'Коментар адміністрації гравцю...':'Комментарий администрации игроку...'} className="w-full rounded-xl border border-slate-700 bg-[#090d16] p-3 text-sm text-white" />
+                          <div className="flex flex-wrap gap-2"><button onClick={()=>updateComplaintStatus(c,'approved')} className="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-black text-white">{lang==='ua'?'Одобрити':'Одобрить'}</button><button onClick={()=>updateComplaintStatus(c,'rejected')} className="rounded-lg bg-rose-600 px-4 py-2 text-xs font-black text-white">{lang==='ua'?'Відхилити':'Отклонить'}</button><button onClick={()=>{if(!window.confirm(lang==='ua'?'Видалити цю скаргу?':'Удалить эту жалобу?'))return;setComplaints(prev=>prev.filter(x=>x.id!==c.id));logAdmin(`Видалив скаргу ${c.id}`,`Удалил жалобу ${c.id}`,c.nickname);}} className="rounded-lg border border-slate-600 px-4 py-2 text-xs font-bold text-slate-300">{lang==='ua'?'Видалити':'Удалить'}</button></div>
+                          {c.reviewedBy && <div className="text-[11px] text-slate-500">{lang==='ua'?'Розглянув:':'Рассмотрел:'} {c.reviewedBy} • {new Date(c.reviewedAt).toLocaleString()}</div>}
+                        </article>)}
                       </div>
                     )}
 
@@ -4516,10 +4633,38 @@
 <div className="flex flex-col sm:flex-row gap-2">
 <input value={ownerAddAdminNick} onChange={e=>setOwnerAddAdminNick(e.target.value)} placeholder={lang==='ua'?'Введи точний нікнейм гравця':'Введи точный ник игрока'} className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-[#090d16] px-3 py-3 text-sm text-white"/>
 <button onClick={()=>{const nick=sanitizeText(ownerAddAdminNick,24);const target=allUsers.find(u=>String(u.nickname||'').toLowerCase()===nick.toLowerCase());if(!nick||!target){addToast(lang==='ua'?'Гравця з таким нікнеймом не знайдено.':'Игрок с таким ником не найден.','error');return;}if(target.uid===currentUserProfile.uid||target.nickname.toLowerCase()==='lost'){addToast(lang==='ua'?'Не можна змінювати права власника.':'Нельзя менять права владельца.','error');return;}if(target.role==='ADMIN'||target.role==='admin'){addToast(lang==='ua'?'Цей гравець уже адміністратор.':'Этот игрок уже администратор.','info');return;}updateUserRecord(target.uid,{role:'ADMIN'});logAdmin(`Призначив адміністратора: ${target.nickname}`,`Назначил администратора: ${target.nickname}`,target.nickname);setOwnerAddAdminNick('');addToast(lang==='ua'?` ${target.nickname} призначено адміністратором.`:`${target.nickname} назначен администратором.`,'success');}} className="rounded-xl bg-emerald-600 px-5 py-3 text-sm font-black text-white">{lang==='ua'?'Додати адміна':'Добавить админа'}</button>
-</div>{allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').length ? allUsers.filter(u => u.role === 'ADMIN' || u.role === 'admin').map(u => <div key={u.uid} className="flex items-center justify-between gap-3 rounded-xl bg-black/20 p-3">
-<span className="font-bold text-white">{u.nickname}</span>
-<button onClick={() => {updateUserRecord(u.uid,{role:'player'});logAdmin(`Зняв адміністратора: ${u.nickname}`,`Снял администратора: ${u.nickname}`,u.nickname);}} className="rounded-lg bg-rose-600 px-3 py-2 text-xs font-bold">{lang==='ua'?'Зняти права':'Снять права'}</button>
-</div>) : <p className="text-sm text-slate-400">{lang==='ua'?'Адміністраторів поки немає.':'Администраторов пока нет.'}</p>}</section>
+</div>
+<div className="space-y-2 pt-2">
+  <h4 className="text-sm font-black text-slate-200">{lang==='ua'?'Усі акаунти та їхні ролі':'Все аккаунты и их роли'}</h4>
+  {allUsers.filter(u => String(u.nickname || '').toLowerCase() !== 'lost' && u.uid !== currentUserProfile?.uid).length === 0
+    ? <p className="text-sm text-slate-400">{lang==='ua'?'Інших акаунтів поки немає.':'Других аккаунтов пока нет.'}</p>
+    : allUsers.filter(u => String(u.nickname || '').toLowerCase() !== 'lost' && u.uid !== currentUserProfile?.uid).map(u => {
+      const isTargetAdmin = ['ADMIN','admin'].includes(u.role);
+      return <div key={u.uid} className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-white/10 bg-black/25 p-3">
+        <div className="min-w-0">
+          <div className="font-bold text-white">{u.nickname}</div>
+          <div className="text-xs text-slate-400">{lang==='ua'?'Роль:':'Роль:'} <span className={isTargetAdmin?'text-amber-300':'text-slate-300'}>{isTargetAdmin?'ADMIN':'PLAYER'}</span> • UID: {String(u.uid || '').slice(0,12)}…</div><div className="text-[11px] text-slate-500">{lang==='ua'?'Пароль: приховано з міркувань безпеки':'Пароль: скрыт из соображений безопасности'} • {lang==='ua'?'Останній вхід:':'Последний вход:'} {u.lastSeenAt ? new Date(u.lastSeenAt).toLocaleString() : '—'}</div>
+        </div>
+        <button onClick={() => {
+          const nextRole = isTargetAdmin ? 'player' : 'ADMIN';
+          if (!updateUserRecord(u.uid, { role: nextRole })) {
+            addToast(lang==='ua'?'Не вдалося знайти акаунт.':'Не удалось найти аккаунт.','error');
+            return;
+          }
+          logAdmin(
+            `${nextRole === 'ADMIN' ? 'Призначив адміністратором' : 'Повернув роль гравця'}: ${u.nickname}`,
+            `${nextRole === 'ADMIN' ? 'Назначил администратором' : 'Вернул роль игрока'}: ${u.nickname}`,
+            u.nickname
+          );
+          addToast(lang==='ua'
+            ? `${u.nickname}: роль змінено на ${nextRole === 'ADMIN' ? 'АДМІНІСТРАТОР' : 'ГРАВЕЦЬ'}.`
+            : `${u.nickname}: роль изменена на ${nextRole === 'ADMIN' ? 'АДМИНИСТРАТОР' : 'ИГРОК'}.`, 'success');
+        }} className={`rounded-lg px-4 py-2 text-xs font-black text-white ${isTargetAdmin?'bg-rose-600':'bg-emerald-600'}`}>
+          {isTargetAdmin ? (lang==='ua'?'Зняти адміна':'Снять админа') : (lang==='ua'?'Зробити адміном':'Сделать админом')}
+        </button>
+      </div>;
+    })}
+</div></section>
                       </div>
                     )}
 
