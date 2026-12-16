@@ -144,7 +144,41 @@
       box-shadow: 0 12px 35px rgba(0,0,0,.18);
     }
     header nav button { white-space: nowrap; }
-    main { animation: portalPageIn .32s ease both; }
+    /* Навігація відкрита на екрані: непрацюючу кнопку меню прибрано. */
+    header .desktop-full-nav {
+      display: flex !important;
+      flex: 1 1 100%;
+      order: 3;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .35rem;
+      min-width: 0;
+      padding: .15rem 0 .55rem;
+    }
+    header .desktop-full-nav button { padding: .5rem .65rem; font-size: .72rem; }
+    header .header-menu-toggle { display: none !important; }
+    header > div > div {
+      height: auto !important;
+      min-height: 4rem;
+      flex-wrap: wrap;
+      row-gap: .35rem;
+      padding-top: .45rem;
+      padding-bottom: .35rem;
+    }
+    header > div > div > button:first-child { order: 1; min-width: 0; }
+    header > div > div > nav { order: 3; }
+    header > div > div > div { order: 2; }
+    main { width: 100%; min-width: 0; animation: portalPageIn .32s ease both; }
+    @media (min-width: 768px) and (max-width: 1899px) {
+      header > div { max-width: 100%; }
+      header > div > div { gap: .65rem; }
+      header > div > div > button:first-child { min-width: 0; }
+    }
+    @media (max-width: 767px) {
+      header .desktop-full-nav { justify-content: flex-start; }
+      header .desktop-full-nav button { padding: .45rem .55rem; font-size: .68rem; }
+    }
+    html, body, #root { max-width: 100%; overflow-x: clip; }
     @keyframes portalPageIn {
       from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
@@ -1012,12 +1046,14 @@
       const reactionTimerRef = useRef(null);
       const [numberHuntDone, setNumberHuntDone] = useState(false);
       const [ownerAddAdminNick, setOwnerAddAdminNick] = useState('');
+      const [ownerHrSearch, setOwnerHrSearch] = useState('');
       const [portalSettings, setPortalSettings] = useState({ announcement: '', maintenanceMode: false, registrationsOpen: true });
       const [ownerAnnouncementDraft, setOwnerAnnouncementDraft] = useState('');
 
       const supabaseClient = useMemo(() => createSupabaseClientSafe(), []);
       const cloudSaveTimerRef = useRef(null);
       const hasHydratedCloudRef = useRef(false);
+      const chatSendCooldownRef = useRef(0);
 
       useEffect(() => {
         const onResize = () => setIsMobile(window.innerWidth < 768);
@@ -1089,6 +1125,9 @@
         initialDb.helpList && initialDb.helpList.length > 0 ? initialDb.helpList : INITIAL_HELP
       );
       const [forumTopics, setForumTopics] = useState(() => initialDb.forumTopics || []);
+      const [chatMessages, setChatMessages] = useState(() => Array.isArray(initialDb.chatMessages) ? initialDb.chatMessages : []);
+      const [chatUpdatedAt, setChatUpdatedAt] = useState(() => initialDb.chatUpdatedAt || '1970-01-01T00:00:00.000Z');
+      const [chatDraft, setChatDraft] = useState('');
       const [adminLogs, setAdminLogs] = useState(() => initialDb.adminLogs || []);
       // Ігри, створені власником, зберігаються у спільному знімку порталу.
       const [customMiniGames, setCustomMiniGames] = useState(() => Array.isArray(initialDb.customMiniGames) ? initialDb.customMiniGames : []);
@@ -1185,6 +1224,8 @@
               if (Array.isArray(p.newsList)) setNewsList(p.newsList);
               if (Array.isArray(p.helpList) && p.helpList.length > 0) setHelpList(p.helpList);
               if (Array.isArray(p.forumTopics)) setForumTopics(p.forumTopics);
+              if (Array.isArray(p.chatMessages)) setChatMessages(p.chatMessages);
+              if (p.chatUpdatedAt) setChatUpdatedAt(p.chatUpdatedAt);
               if (Array.isArray(p.adminLogs)) setAdminLogs(p.adminLogs);
               // Не дозволяємо порожньому/старому cloud payload стерти локальний інвентар.
               const localKitchen = localDb.kitchenData && typeof localDb.kitchenData === 'object' ? localDb.kitchenData : {};
@@ -1218,6 +1259,8 @@
                 newsList: Array.isArray(p.newsList) ? p.newsList : (Array.isArray(localDb.newsList) ? localDb.newsList : INITIAL_NEWS),
                 helpList: Array.isArray(p.helpList) && p.helpList.length > 0 ? p.helpList : INITIAL_HELP,
                 forumTopics: Array.isArray(p.forumTopics) ? p.forumTopics : [],
+                chatMessages: Array.isArray(p.chatMessages) ? p.chatMessages : (Array.isArray(localDb.chatMessages) ? localDb.chatMessages : []),
+                chatUpdatedAt: p.chatUpdatedAt || localDb.chatUpdatedAt || '1970-01-01T00:00:00.000Z',
                 adminLogs: Array.isArray(p.adminLogs) ? p.adminLogs : [],
                 kitchenData: mergedKitchen,
                 portalSettings: p.portalSettings && typeof p.portalSettings === 'object' ? p.portalSettings : (localDb.portalSettings || { announcement: '', maintenanceMode: false, registrationsOpen: true }),
@@ -1236,6 +1279,28 @@
           cancelled = true;
         };
       }, [supabaseClient]);
+
+      // Оновлюємо загальний чат з глобального знімка, щоб повідомлення бачили інші гравці.
+      useEffect(() => {
+        if (!supabaseClient) return;
+        let cancelled = false;
+        const refreshChat = async () => {
+          try {
+            const { data, error } = await supabaseClient.from(SUPABASE_CONFIG.stateTable)
+              .select('payload').eq('id', SUPABASE_CONFIG.stateRowId).maybeSingle();
+            if (cancelled || error || !Array.isArray(data?.payload?.chatMessages)) return;
+            const remote = data.payload.chatMessages.slice(-300);
+            const remoteVersion = Date.parse(data.payload.chatUpdatedAt || '') || 0;
+            const localVersion = Date.parse(chatUpdatedAt || '') || 0;
+            if (remoteVersion > localVersion) {
+              setChatMessages(remote);
+              setChatUpdatedAt(data.payload.chatUpdatedAt);
+            }
+          } catch (err) { console.warn('Chat refresh warning:', err); }
+        };
+        const timer = window.setInterval(refreshChat, 5000);
+        return () => { cancelled = true; window.clearInterval(timer); };
+      }, [supabaseClient, chatUpdatedAt]);
 
       /**
        * Зберігає стан у localStorage та з дебаунсом синхронізує із Supabase.
@@ -1276,6 +1341,8 @@
           newsList,
           helpList,
           forumTopics,
+          chatMessages,
+          chatUpdatedAt,
           adminLogs,
           kitchenData: kitchenDataForSave,
           portalSettings,
@@ -1306,6 +1373,8 @@
         newsList,
         helpList,
         forumTopics,
+        chatMessages,
+        chatUpdatedAt,
         adminLogs,
         kitchenData,
         portalSettings,
@@ -1443,6 +1512,7 @@
       const [crReason, setLgReason] = useState('');
       const [leaderFactionId, setLeaderFactionId] = useState(factions[0]?.id || '');
       const [leaderTgInput, setLeaderTgInput] = useState(factions[0]?.leaderTg || '');
+      const [leaderNicknameInput, setLeaderNicknameInput] = useState(factions[0]?.leaderNickname || '');
       const [newShopForm, setNewShopForm] = useState({
         category: 'animations',
         price: 300,
@@ -1903,6 +1973,10 @@
         String(currentUserProfile?.role || '').toUpperCase() === 'OWNER' ||
         String(currentUserProfile?.nickname || '').trim().toLowerCase() === 'lost';
       const isAdmin = isOwner || ['ADMIN', 'admin'].includes(currentUserProfile?.role);
+      const myOwnedFaction = currentUserProfile ? factions.find((f) =>
+        (f.leaderUserId && f.leaderUserId === currentUserProfile.uid) ||
+        String(f.leaderNickname || '').trim().toLowerCase() === String(currentUserProfile.nickname || '').trim().toLowerCase()
+      ) : null;
 
       const activeUserTheme = useMemo(() => {
         if (!currentUserProfile?.activeThemeId) return null;
@@ -2480,9 +2554,11 @@
         { id: 'music', label: lang === 'ua' ? 'Музика' : 'Музыка' },
         { id: 'bonuses', label: t.nav.bonuses },
         { id: 'rules', label: t.nav.rules },
+        { id: 'factionApp', label: t.nav.factionApp },
         { id: 'licenseApp', label: t.nav.licenseApp },
         { id: 'factions', label: t.nav.factions },
         { id: 'forum', label: t.nav.forum },
+        { id: 'chat', label: lang === 'ua' ? 'Загальний чат' : 'Общий чат' },
         { id: 'complaints', label: lang === 'ua' ? 'Скарги' : 'Жалобы' },
         { id: 'news', label: t.nav.news },
         { id: 'contests', label: lang === 'ua' ? 'Конкурси' : 'Конкурсы' },
@@ -2513,8 +2589,8 @@
             }
             className="sticky top-0 z-40 bg-[#090c14]/90 border-b border-blue-500/20"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6">
-              <div className="flex items-center justify-between h-16 md:h-20">
+            <div className="max-w-7xl mx-auto px-3 sm:px-5 lg:px-4">
+              <div className="flex items-center justify-between gap-3 h-16 md:h-20 min-w-0">
                 <button onClick={() => setActivePage('home')} className="flex items-center gap-3 text-left">
                   <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center">
                     <Shield className="w-5 h-5 text-white" />
@@ -2527,7 +2603,7 @@
                   </div>
                 </button>
 
-                <nav className="hidden xl:flex items-center gap-1">
+                <nav className="desktop-full-nav hidden items-center gap-1">
                   {navItems.map((item) => (
                     <button
                       key={item.id}
@@ -2545,8 +2621,8 @@
                   ))}
                 </nav>
 
-                <div className="flex items-center gap-2">
-                  <div className="flex items-center bg-[#121724] p-1 rounded-xl border border-slate-700/70">
+                <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center bg-[#121724] p-1 rounded-xl border border-slate-700/70 shrink-0">
                     <button
                       onClick={() => setLang('ua')}
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold ${
@@ -2567,43 +2643,15 @@
 
                   <button
                     onClick={() => setActivePage('cabinet')}
-                    className="px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-cyan-200 text-xs font-bold flex items-center gap-1.5"
+                    className="max-w-[min(34vw,190px)] shrink-0 px-2.5 sm:px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/35 border border-blue-500/40 text-cyan-200 text-xs font-bold flex items-center gap-1.5"
                   >
                     <User className="w-4 h-4" />
-                    <span className="hidden sm:inline">{currentUserProfile.nickname}</span>
+                    <span className="hidden sm:inline truncate">{currentUserProfile.nickname}</span>
                   </button>
 
-                  <button
-                    onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                    className="xl:hidden p-2 rounded-xl bg-[#131824] border border-slate-700/70 text-slate-200"
-                  >
-                    {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-                  </button>
                 </div>
               </div>
 
-              {mobileMenuOpen && (
-                <div className="xl:hidden pb-4 pt-2 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[70vh] overflow-y-auto overscroll-contain">
-                  {[{ id: 'home', label: t.nav.home }, { id: 'cabinet', label: t.nav.cabinet }, ...navItems.slice(1)].map((item) => (
-                    <button
-                      key={item.id}
-                      onClick={() => {
-                        setActivePage(item.id);
-                        setMobileMenuOpen(false);
-                      }}
-                      className={`px-3 py-2.5 rounded-xl text-left text-xs font-semibold ${
-                        activePage === item.id
-                          ? 'bg-blue-600/25 text-cyan-300 border border-blue-500/40'
-                          : item.id === 'bonuses'
-                          ? 'bg-amber-500/15 text-amber-200 border border-amber-500/30'
-                          : 'bg-[#131824] text-slate-300'
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              )}
             </div>
           </header>
 
@@ -3071,6 +3119,7 @@
                           <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-blue-500/30 border border-cyan-300/40 text-cyan-100">
                             {isAdmin ? t.cabinet.roleAdmin : t.cabinet.rolePlayer}
                           </span>
+                          {myOwnedFaction && <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 border border-amber-400/40 text-amber-200">{lang === 'ua' ? 'Власник фракції' : 'Владелец фракции'}: {lang === 'ua' ? myOwnedFaction.nameUa : myOwnedFaction.nameRu}</span>}
                         </div>
                         <div className="text-xs sm:text-sm text-slate-200 flex flex-wrap gap-4">
                           <span>
@@ -3157,6 +3206,7 @@
                           <span className="text-slate-400">{t.cabinet.rank}:</span>{' '}
                           <strong>{currentUserProfile.rank || t.cabinet.noRank}</strong>
                         </div>
+                        {myOwnedFaction && <div className="pt-2 text-amber-200"><span className="text-slate-400">{lang === 'ua' ? 'Статус:' : 'Статус:'}</span> <strong>{lang === 'ua' ? 'Власник фракції' : 'Владелец фракции'} — {lang === 'ua' ? myOwnedFaction.nameUa : myOwnedFaction.nameRu}</strong></div>}
                       </div>
                     </div>
                     <div className="p-6 rounded-2xl bg-[#101522] border border-slate-800 space-y-3">
@@ -3611,6 +3661,40 @@
               </div>
             )}
 
+            {activePage === 'factionApp' && (
+              <form
+                onSubmit={handleSubmitFactionApp}
+                className="max-w-3xl mx-auto w-full p-6 sm:p-8 rounded-3xl bg-[#101522] border border-cyan-500/30 space-y-5 shadow-2xl"
+              >
+                <div>
+                  <h1 className="text-2xl sm:text-3xl font-black text-white">{t.factionApp.title}</h1>
+                  <p className="mt-2 text-sm text-slate-300">{t.factionApp.subtitle}</p>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-300 mb-1.5">{t.factionApp.selectFaction}</label>
+                  <select required value={fAppForm.factionId} onChange={(e) => setFAppForm({ ...fAppForm, factionId: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                    <option value="">{t.factionApp.selectFaction}</option>
+                    {factions.map((fac) => <option key={fac.id} value={fac.id}>{lang === 'ua' ? fac.nameUa : fac.nameRu}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-slate-300 mb-1.5">{t.factionApp.f1}</label>
+                  <input readOnly value={currentUserProfile?.nickname || ''} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-800 text-sm text-cyan-200 font-bold" />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input required maxLength={80} placeholder={t.factionApp.f2} value={fAppForm.charName} onChange={(e) => setFAppForm({ ...fAppForm, charName: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white" />
+                  <input required type="number" min="1" max="120" placeholder={t.factionApp.f3} value={fAppForm.charAge} onChange={(e) => setFAppForm({ ...fAppForm, charAge: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white" />
+                  <input maxLength={20} placeholder={t.factionApp.f4} value={fAppForm.charLevel} onChange={(e) => setFAppForm({ ...fAppForm, charLevel: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white" />
+                  <input required maxLength={300} placeholder={t.factionApp.f5} value={fAppForm.rpExp} onChange={(e) => setFAppForm({ ...fAppForm, rpExp: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white" />
+                </div>
+                <textarea required rows={2} maxLength={300} placeholder={t.factionApp.f6} value={fAppForm.factionExp} onChange={(e) => setFAppForm({ ...fAppForm, factionExp: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white" />
+                <textarea required rows={3} maxLength={400} placeholder={t.factionApp.f7} value={fAppForm.whyJoin} onChange={(e) => setFAppForm({ ...fAppForm, whyJoin: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white" />
+                <textarea required rows={3} maxLength={400} placeholder={t.factionApp.f8} value={fAppForm.whyAccept} onChange={(e) => setFAppForm({ ...fAppForm, whyAccept: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white" />
+                <textarea rows={2} maxLength={400} placeholder={t.factionApp.f9} value={fAppForm.extraInfo} onChange={(e) => setFAppForm({ ...fAppForm, extraInfo: e.target.value })} className="w-full px-4 py-3 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white" />
+                <button type="submit" className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-black text-sm shadow-lg hover:brightness-110">{t.factionApp.submitBtn}</button>
+              </form>
+            )}
+
             {activePage === 'licenseApp' && (
               <form
                 onSubmit={handleSubmitLicenseApp}
@@ -3752,9 +3836,9 @@
                     <div key={fac.id} className="p-6 rounded-2xl bg-[#101522] border border-slate-800 space-y-3">
                       <div className="flex justify-between items-center">
                         <h3 className="text-xl font-bold text-white">{lang === 'ua' ? fac.nameUa : fac.nameRu}</h3>
-                        {fac.leaderTg && <span className="text-xs font-bold text-cyan-300">{fac.leaderTg}</span>}
                       </div>
                       <p className="text-sm text-slate-300">{lang === 'ua' ? fac.descUa : fac.descRu}</p>
+                      <div className="rounded-xl border border-cyan-500/15 bg-cyan-500/5 px-3 py-2 text-xs text-slate-300">{lang === 'ua' ? 'Власник фракції:' : 'Владелец фракции:'} <b className="text-cyan-200">{fac.leaderNickname || (lang === 'ua' ? 'Не призначено' : 'Не назначен')}</b></div>
 
                     </div>
                   ))}
@@ -3905,6 +3989,33 @@
                   })}
                 </div>
               </div>
+            )}
+
+            {activePage === 'chat' && (
+              <section className="mx-auto max-w-4xl space-y-5">
+                <div className="rounded-3xl border border-cyan-500/25 bg-gradient-to-r from-[#101b30] to-[#17132b] p-6 sm:p-8">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div><h1 className="text-2xl sm:text-3xl font-black text-white">{lang === 'ua' ? 'Загальний чат' : 'Общий чат'}</h1><p className="mt-1 text-sm text-slate-300">{lang === 'ua' ? 'Спілкування гравців LUHANSK RP' : 'Общение игроков LUHANSK RP'}</p></div>
+                    <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-xs font-bold text-emerald-300">{lang === 'ua' ? 'Спільний чат' : 'Общий чат'}</span>
+                  </div>
+                </div>
+                <div className="overflow-hidden rounded-3xl border border-slate-700/70 bg-[#0d1320] shadow-2xl">
+                  <div className="flex items-center justify-between border-b border-white/10 px-4 py-3"><b className="text-sm text-white">{lang === 'ua' ? 'Повідомлення' : 'Сообщения'}</b><span className="text-[11px] text-slate-500">{chatMessages.length} / 300</span></div>
+                  <div className="flex max-h-[55vh] min-h-[280px] flex-col gap-3 overflow-y-auto p-4" aria-live="polite">
+                    {chatMessages.length === 0 ? <div className="m-auto text-center text-sm text-slate-500">{lang === 'ua' ? 'Поки повідомлень немає. Напиши першим.' : 'Пока сообщений нет. Напиши первым.'}</div> : [...chatMessages].sort((a,b) => (Date.parse(a.createdAt)||0) - (Date.parse(b.createdAt)||0)).map((message) => (
+                      <article key={message.id} className="max-w-full rounded-2xl border border-white/10 bg-white/[.035] p-3">
+                        <div className="mb-1 flex flex-wrap items-center justify-between gap-2"><div className="text-xs font-black text-cyan-200">{message.nickname || 'Player'}</div><div className="flex items-center gap-2"><time className="text-[10px] text-slate-500">{message.createdAt ? new Date(message.createdAt).toLocaleString() : ''}</time>{isAdmin && <button type="button" onClick={() => { setChatMessages(prev => prev.filter(x => x.id !== message.id)); setChatUpdatedAt(new Date().toISOString()); }} className="rounded-md px-2 py-1 text-[10px] font-bold text-rose-300 hover:bg-rose-500/10">{lang === 'ua' ? 'Видалити' : 'Удалить'}</button>}</div></div>
+                        <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-slate-200">{message.text}</p>
+                      </article>
+                    ))}
+                  </div>
+                  <form onSubmit={(e) => { e.preventDefault(); const text = sanitizeText(chatDraft, 300); if (!text || !currentUserProfile?.nickname) return; const now = Date.now(); if (now - (chatSendCooldownRef.current || 0) < 1200) { addToast(lang === 'ua' ? 'Зачекай трохи перед наступним повідомленням.' : 'Подожди немного перед следующим сообщением.', 'error'); return; } chatSendCooldownRef.current = now; setChatUpdatedAt(new Date(now).toISOString()); setChatMessages(prev => [...prev, { id: `chat_${currentUserProfile.uid}_${now}`, userId: currentUserProfile.uid, nickname: sanitizeText(currentUserProfile.nickname, 32), text, createdAt: new Date(now).toISOString() }].slice(-300)); setChatDraft(''); }} className="flex flex-col gap-2 border-t border-white/10 bg-black/20 p-3 sm:flex-row sm:p-4">
+                    <input value={chatDraft} onChange={(e) => setChatDraft(e.target.value)} maxLength={300} placeholder={lang === 'ua' ? 'Напиши повідомлення...' : 'Напиши сообщение...'} className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-[#080d16] px-4 py-3 text-sm text-white" />
+                    <button type="submit" disabled={!chatDraft.trim()} className="rounded-xl bg-cyan-600 px-5 py-3 text-sm font-black text-white disabled:opacity-40">{lang === 'ua' ? 'Надіслати' : 'Отправить'}</button>
+                  </form>
+                  <p className="px-4 pb-3 text-[10px] leading-relaxed text-slate-500">{lang === 'ua' ? 'Не публікуй особисті дані та образливі повідомлення. Адміністрація може видаляти повідомлення.' : 'Не публикуй личные данные и оскорбления. Администрация может удалять сообщения.'}</p>
+                </div>
+              </section>
             )}
 
             {activePage === 'complaints' && (
@@ -4503,46 +4614,56 @@
                         <form
                           onSubmit={(e) => {
                             e.preventDefault();
-                            const raw = sanitizeText(leaderTgInput, 64);
-                            const tg = raw ? (raw.startsWith('@') ? raw : `@${raw}`) : '';
-                            setFactions((prev) =>
-                              prev.map((f) => (f.id === leaderFactionId ? { ...f, leaderTg: tg } : f))
-                            );
-                            logAdmin(`Лідер фракції -> ${tg}`, `Лидер фракции -> ${tg}`, leaderFactionId);
-                            addToast('ТГ лідера фракції збережено!', 'success');
+                            const leaderNickname = sanitizeText(leaderNicknameInput, 32).replace(/[^a-zA-Z0-9_]/g, '');
+                            const leaderTgRaw = sanitizeText(leaderTgInput, 64);
+                            const leaderTg = leaderTgRaw ? (leaderTgRaw.startsWith('@') ? leaderTgRaw : `@${leaderTgRaw}`) : '';
+                            if (!leaderNickname) {
+                              addToast(lang === 'ua' ? 'Вкажи RP-нік власника фракції.' : 'Укажи RP-ник владельца фракции.', 'error');
+                              return;
+                            }
+                            const leaderAccount = allUsers.find((u) => String(u.nickname || '').trim().toLowerCase() === leaderNickname.toLowerCase());
+                            if (!leaderAccount) {
+                              addToast(lang === 'ua' ? 'Акаунт із таким RP-ніком не знайдено. Спочатку гравець має зареєструватися.' : 'Аккаунт с таким RP-ником не найден. Сначала игрок должен зарегистрироваться.', 'error');
+                              return;
+                            }
+                            setFactions((prev) => prev.map((f) => f.id === leaderFactionId ? { ...f, leaderNickname: leaderAccount.nickname, leaderUserId: leaderAccount.uid, leaderTg } : f));
+                            logAdmin(`Власник фракції -> ${leaderAccount.nickname}`, `Владелец фракции -> ${leaderAccount.nickname}`, leaderFactionId);
+                            addToast(lang === 'ua' ? `${leaderAccount.nickname} призначено власником фракції. У його кабінеті з’явиться відповідний статус.` : `${leaderAccount.nickname} назначен владельцем фракции. В его кабинете появится соответствующий статус.`, 'success');
                           }}
                           className="p-6 rounded-2xl bg-[#101522] border border-cyan-500/30 space-y-3"
                         >
-                          <h3 className="text-lg font-bold text-white">
-                            {lang === 'ua'
-                              ? 'Лідер фракції (Telegram @username)'
-                              : 'Лидер фракции (Telegram @username)'}
-                          </h3>
+                          <h3 className="text-lg font-bold text-white">{lang === 'ua' ? 'Призначення власника фракції' : 'Назначение владельца фракции'}</h3>
+                          <p className="text-xs leading-relaxed text-slate-400">{lang === 'ua' ? 'Вкажи точний RP-нік гравця. Він буде показаний усім у розділі «Фракції».' : 'Укажи точный RP-ник игрока. Он будет показан всем в разделе «Фракции».'}</p>
                           <select
                             value={leaderFactionId}
                             onChange={(e) => {
                               setLeaderFactionId(e.target.value);
                               const f = factions.find((x) => x.id === e.target.value);
+                              setLeaderNicknameInput(f?.leaderNickname || '');
                               setLeaderTgInput(f?.leaderTg || '');
                             }}
                             className="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-xs text-white"
                           >
-                            {factions.map((f) => (
-                              <option key={f.id} value={f.id}>
-                                {lang === 'ua' ? f.nameUa : f.nameRu} {f.leaderTg ? `(${f.leaderTg})` : ''}
-                              </option>
-                            ))}
+                            {factions.map((f) => <option key={f.id} value={f.id}>{lang === 'ua' ? f.nameUa : f.nameRu}</option>)}
                           </select>
                           <input
                             required
+                            maxLength={32}
+                            value={leaderNicknameInput}
+                            onChange={(e) => setLeaderNicknameInput(e.target.value)}
+                            placeholder={lang === 'ua' ? 'RP-нік власника, наприклад Lost' : 'RP-ник владельца, например Lost'}
+                            className="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-sm text-white"
+                          />
+                          <input
                             value={leaderTgInput}
                             onChange={(e) => setLeaderTgInput(e.target.value)}
-                            placeholder="@username"
+                            placeholder="Telegram @username (необов’язково)"
                             className="w-full px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-slate-700 text-xs text-white"
                           />
-                          <button type="submit" className="px-4 py-2.5 rounded-xl bg-cyan-600 text-white text-xs font-bold">
-                            Зберегти
-                          </button>
+                          <div className="flex flex-wrap gap-2">
+                            <button type="submit" className="px-4 py-2.5 rounded-xl bg-cyan-600 text-white text-xs font-bold">{lang === 'ua' ? 'Призначити / зберегти' : 'Назначить / сохранить'}</button>
+                            <button type="button" onClick={() => { setLeaderNicknameInput(''); setLeaderTgInput(''); setFactions(prev => prev.map(f => f.id === leaderFactionId ? {...f, leaderNickname: '', leaderUserId: '', leaderTg: ''} : f)); logAdmin('Зняв власника фракції', 'Снял владельца фракции', leaderFactionId); addToast(lang === 'ua' ? 'Власника фракції знято.' : 'Владелец фракции снят.', 'success'); }} className="px-4 py-2.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-200 text-xs font-bold">{lang === 'ua' ? 'Зняти власника' : 'Снять владельца'}</button>
+                          </div>
                         </form>
 
                         <form
@@ -4763,6 +4884,28 @@
       </div>;
     })}
 </div></section>
+                        <section className="rounded-2xl border border-amber-400/25 bg-[#101522] p-5 space-y-4">
+                          <div className="flex flex-wrap items-center justify-between gap-3">
+                            <div><h3 className="text-lg font-black text-white">{lang === 'ua' ? 'Відділ кадрів гравців' : 'Отдел кадров игроков'}</h3><p className="mt-1 text-xs text-slate-400">{lang === 'ua' ? 'Перегляд акаунтів, балансу та аватарок усіх гравців.' : 'Просмотр аккаунтов, баланса и аватаров всех игроков.'}</p></div>
+                            <span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1 text-xs font-bold text-amber-200">{allUsers.length} {lang === 'ua' ? 'акаунтів' : 'аккаунтов'}</span>
+                          </div>
+                          <input value={ownerHrSearch} onChange={e => setOwnerHrSearch(e.target.value)} placeholder={lang === 'ua' ? 'Пошук за RP-ніком...' : 'Поиск по RP-нику...'} className="w-full rounded-xl border border-slate-700 bg-[#090d16] px-3 py-3 text-sm text-white" />
+                          <div className="space-y-2">
+                            {allUsers.filter(u => String(u.nickname || '').toLowerCase().includes(ownerHrSearch.trim().toLowerCase())).map(u => (
+                              <article key={u.uid} className="flex flex-col sm:flex-row sm:items-center gap-3 rounded-xl border border-white/10 bg-black/20 p-3">
+                                <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-white/10 bg-slate-800 flex items-center justify-center">
+                                  {u.avatarUrl ? <img src={sanitizeAvatarUrl(u.avatarUrl)} alt="Avatar" className="h-full w-full object-cover" /> : <User className="h-5 w-5 text-slate-400" />}
+                                </div>
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex flex-wrap items-center gap-2"><b className="text-sm text-white">{u.nickname || 'Player'}</b><span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-bold text-slate-300">{['OWNER','ADMIN','admin'].includes(String(u.role || '').toUpperCase()) ? String(u.role).toUpperCase() : 'PLAYER'}</span></div>
+                                  <div className="mt-1 text-xs text-slate-400">{lang === 'ua' ? 'Баланс:' : 'Баланс:'} <b className="text-amber-300">{clampLg(u.balanceLG ?? u.balanceCR)} LG</b>{u.faction ? <span> • {lang === 'ua' ? 'Фракція:' : 'Фракция:'} {u.faction}</span> : null}</div>
+                                </div>
+                                <div className="text-[11px] text-slate-500 sm:text-right">{lang === 'ua' ? 'Пароль не відображається з міркувань безпеки' : 'Пароль скрыт из соображений безопасности'}</div>
+                              </article>
+                            ))}
+                            {allUsers.filter(u => String(u.nickname || '').toLowerCase().includes(ownerHrSearch.trim().toLowerCase())).length === 0 && <p className="rounded-xl bg-black/20 p-4 text-sm text-slate-400">{lang === 'ua' ? 'Гравців за таким запитом не знайдено.' : 'Игроков по такому запросу не найдено.'}</p>}
+                          </div>
+                        </section>
                       </div>
                     )}
 
